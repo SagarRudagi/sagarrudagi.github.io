@@ -24,39 +24,6 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
-  <style>
-    /* Sticky navbar improvements */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 2px 12px rgba(0, 255, 136, 0.15);
-      animation: slideDown 0.3s ease-out;
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
-    }
-
-    .site-header.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    @keyframes slideDown {
-      from {
-        transform: translateY(-100%);
-        opacity: 0;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -86,7 +53,7 @@
   <header class="site-header" role="banner">
     <div class="container">
         <div class="brand">
-          <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#00FF88,#00FF41);display:flex;align-items:center;justify-content:center;color:#111111;font-weight:800" aria-label="Sagar Rudagi Logo">SR</div>
+          <div class="brand-mark" aria-label="Sagar Rudagi Logo">SR</div>
           <div class="name">Sagar Rudagi</div>
         </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>

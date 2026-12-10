@@ -142,7 +142,7 @@
   .site-nav a{padding:10px 8px}
   .timeline-item{flex-direction:column;gap:6px}
   .timeline-item .meta{min-width:0}
-  main{padding-top:72px}
+  main{padding-top:0}
 }
 
 /* Laptop cleanliness pass */

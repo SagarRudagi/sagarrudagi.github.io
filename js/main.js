@@ -33,56 +33,6 @@ document.querySelectorAll('.site-nav a[href^="#"]').forEach(function(a){
   })
 });
 
-// Simple navbar hide/show on scroll
-(function() {
-  const header = document.querySelector('.site-header');
-  if (!header) return;
-  
-  let lastScrollTop = 0;
-  const heroHeight = 600;
-  
-  // Function to show navbar
-  function showNavbar() {
-    header.classList.remove('hidden');
-  }
-  
-  // Function to hide navbar
-  function hideNavbar() {
-    header.classList.add('hidden');
-  }
-  
-  // Scroll event listener
-  window.addEventListener('scroll', function() {
-    const currentScroll = window.scrollY || window.pageYOffset;
-    
-    // Always show navbar in hero section
-    if (currentScroll < heroHeight) {
-      showNavbar();
-      lastScrollTop = currentScroll;
-      return;
-    }
-    
-    // Past hero section - hide on scroll down, show on scroll up
-    if (currentScroll > lastScrollTop) {
-      hideNavbar();
-    } else {
-      showNavbar();
-    }
-    
-    lastScrollTop = currentScroll;
-  }, { passive: true });
-  
-  // Mouse move event listener - show navbar when mouse near top
-  document.addEventListener('mousemove', function(e) {
-    const currentScroll = window.scrollY || window.pageYOffset;
-    
-    // Show navbar if mouse is near the top of the page and scrolled past hero
-    if (currentScroll > heroHeight && e.clientY < 100) {
-      showNavbar();
-    }
-  }, { passive: true });
-})();
-
 // Fade-in-up on scroll
 (function() {
   const observerOptions = {
