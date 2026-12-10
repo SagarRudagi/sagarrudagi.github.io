@@ -206,3 +206,5 @@
 .cert-view-btn{margin-top:auto;align-self:flex-start}
 
 .card.project,.experience-card,.cert-card{cursor:pointer}
+
+[hidden]{display:none!important}
