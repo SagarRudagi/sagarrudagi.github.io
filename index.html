@@ -56,31 +56,6 @@
       }
     }
 
-    .site-nav {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .site-nav a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.3s, border-bottom 0.3s;
-      border-bottom: 2px solid transparent;
-      padding-bottom: 4px;
-    }
-
-    .site-nav a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .site-nav a.cta {
-      border-bottom: none;
-    }
   </style>
   <script type="application/ld+json">
   {
@@ -116,13 +91,11 @@
         </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
-        <a href="#hero">Home</a>
-        <a href="#projects">Featured</a>
+        <a href="#now">Now</a>
+        <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#projects-all">All Projects</a>
         <a href="#education">Education</a>
-        <a href="#now">Now</a>
         <a href="#certificates">Certifications</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -135,13 +108,13 @@
         <p class="eyebrow">AI Engineer / LLM Engineer</p>
         <h1>Hi — I'm <strong>Sagar Rudagi</strong></h1>
         <p class="lead">Software engineer building toward AI Engineer roles. My strongest recent project is a movie recommender that uses Ollama embeddings and FAISS for sub-second search over about 23k titles.</p>
-        <p class="hero-proof">Currently learning LangGraph, RAG and LLM evals in public. Production background in Python, GCP and AWS.</p>
+        <p class="hero-proof">Currently learning LangGraph, RAG and LLM evals in public.</p>
         <div class="hero-actions">
           <a href="#projects" class="cta">View Projects</a>
           <a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer" class="cta cta-secondary">LinkedIn</a>
           <a href="mailto:sagarrudagi@gmail.com" class="cta cta-secondary">Email</a>
         </div>
-        <div class="hero-meta">Masters in Computer Science — Arizona State University<br><span>Last updated December 2026</span></div>
+        <div class="hero-meta">Masters in Computer Science — Arizona State University</div>
       </div>
       <div class="container hero-visual">
         <img src="assets/images/dev-ed-wave.png" alt="wave illustration" style="max-width:320px;border-radius:12px;">
