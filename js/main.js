@@ -29,7 +29,7 @@ document.querySelectorAll('.site-nav a[href^="#"]').forEach(function(a){
   a.addEventListener('click', function(e){
     e.preventDefault();
     var t = document.querySelector(this.getAttribute('href'));
-    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    if(t) t.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
   })
 });
 
@@ -155,21 +155,11 @@ function closeProjectModal() {
   currentModal = null;
 }
 
-// Add click listeners to all project cards
-document.querySelectorAll('.card.project').forEach(card => {
-  card.addEventListener('click', function(e) {
-    // Don't open modal if clicking on a link inside the card
-    if(e.target.tagName === 'A' || e.target.closest('a')) return;
-    openProjectModal(this);
-  });
-  // Make keyboard accessible
-  card.setAttribute('role', 'button');
-  card.setAttribute('tabindex', '0');
-  card.addEventListener('keydown', function(e) {
-    if(e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openProjectModal(this);
-    }
+// Project details open from the explicit Details button only,
+// so cards never nest links inside a button role.
+document.querySelectorAll('.card.project .details-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    openProjectModal(this.closest('.card.project'));
   });
 });
 
@@ -234,21 +224,9 @@ function closeExperienceModal() {
   currentModal = null;
 }
 
-// Add click listeners to all experience cards
-document.querySelectorAll('.experience-card').forEach(card => {
-  card.addEventListener('click', function(e) {
-    // Don't open modal if clicking on a link inside the card
-    if(e.target.tagName === 'A' || e.target.closest('a')) return;
-    openExperienceModal(this);
-  });
-  // Make keyboard accessible
-  card.setAttribute('role', 'button');
-  card.setAttribute('tabindex', '0');
-  card.addEventListener('keydown', function(e) {
-    if(e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openExperienceModal(this);
-    }
+document.querySelectorAll('.experience-card .details-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    openExperienceModal(this.closest('.experience-card'));
   });
 });
 
@@ -266,26 +244,26 @@ if(experienceModal) {
   });
 }
 
-// Certificate card click handlers
-document.querySelectorAll('#certificates .card').forEach(card => {
-  const pdfUrl = card.getAttribute('data-cert-href');
-  if(!pdfUrl) return;
-
-  card.addEventListener('click', function(e) {
-    // Prevent navigation if clicking on links inside card
-    if(e.target.tagName === 'A' || e.target.closest('a')) return;
-    expandCertificate(this, pdfUrl);
-  });
-
-  card.setAttribute('role', 'button');
-  card.setAttribute('tabindex', '0');
-  card.addEventListener('keydown', function(e) {
-    if(e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      expandCertificate(this, pdfUrl);
-    }
+// Certificate modal opens from the explicit View certificate button only.
+document.querySelectorAll('#certificates .cert-card .cert-view-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    var card = this.closest('.cert-card');
+    expandCertificate(card, card.getAttribute('data-cert-href'));
   });
 });
+
+// Show-all certifications toggle
+(function(){
+  var toggle=document.getElementById('cert-toggle');
+  var more=document.getElementById('cert-grid-more');
+  if(!toggle||!more) return;
+  toggle.addEventListener('click',function(){
+    var open=more.hidden;
+    more.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'Show fewer certifications':'Show all certifications';
+  });
+})();
 
 function expandCertificate(certCard, pdfUrl) {
   // Get certificate name for image lookup

@@ -21,9 +21,9 @@
   <meta name="twitter:image" content="https://sagarrudagi.github.io/assets/images/og-card.png">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;700&display=swap' rel='stylesheet'>
-  <link rel="stylesheet" href="css/base.css?v=20261209-1848">
-  <link rel="stylesheet" href="css/layout.css?v=20261209-1848">
-  <link rel="stylesheet" href="css/components.css?v=20261209-1848">
+  <link rel="stylesheet" href="css/base.css?v=20261209-1910">
+  <link rel="stylesheet" href="css/layout.css?v=20261209-1910">
+  <link rel="stylesheet" href="css/components.css?v=20261209-1910">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -59,11 +59,9 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
         <a href="#now">Now</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#certificates">Certifications</a>
+        <a href="#writing">Writing</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -76,15 +74,19 @@
         <h1>Hi — I'm <strong>Sagar Rudagi</strong></h1>
         <p class="lead">Software engineer building toward AI Engineer roles. My strongest recent project is a movie recommender that uses Ollama embeddings and FAISS for sub-second search over about 23k titles.</p>
         <p class="hero-proof">Currently learning LangGraph, RAG and LLM evals in public.</p>
+        <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to AI Engineer roles</p>
         <div class="hero-actions">
-          <a href="#projects" class="cta">View Projects</a>
+          <a href="#projects" class="cta">View Work</a>
+          <a href="assets/documents/resume/SagarRudagi_Resume.pdf" download class="cta cta-secondary">Download Resume</a>
           <a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer" class="cta cta-secondary">LinkedIn</a>
           <a href="mailto:sagarrudagi@gmail.com" class="cta cta-secondary">Email</a>
         </div>
-        <div class="hero-meta">Masters in Computer Science — Arizona State University</div>
-      </div>
-      <div class="container hero-visual">
-        <img src="assets/images/dev-ed-wave.png" alt="wave illustration" style="max-width:320px;border-radius:12px;">
+        <dl class="stat-strip">
+          <div><dt>22,998</dt><dd>titles indexed</dd></div>
+          <div><dt>Sub-second</dt><dd>FAISS search</dd></div>
+          <div><dt>Production Python</dt><dd>on GCP and AWS</dd></div>
+          <div><dt>MS Computer Science</dt><dd>Arizona State University</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -102,62 +104,63 @@
 
     <section id="projects" class="section">
       <div class="container">
-        <h2 class="section-title">Featured Projects</h2>
-        <div class="card-grid">
+        <h2 class="section-title">Selected Work</h2>
+        <div class="selected-grid">
 
-          <article class="card project" data-title="Movie Recommender System" data-description="<li>Indexed approximately <strong>23,000 movie titles</strong> into <strong>FAISS vector database</strong> for sub-second similarity search</li><li>Implemented local <strong>Ollama embeddings</strong> to generate semantic representations of movies</li><li>Built frontend with <strong>Streamlit</strong> featuring automated data pipelines</li><li>Deployed via <strong>ngrok</strong> for public access</li><li>Optimized vector search performance for real-time movie recommendations</li>" data-tech="FAISS,Ollama,Streamlit,Python,Vector Database" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Movie-Recommender-System"}]'>
+          <article class="card project project-wide" data-title="Movie Recommender System" data-description="<li>Indexed <strong>22,998 titles</strong> from five catalogs into persisted <strong>FAISS</strong> vector stores for sub-second similarity search</li><li>Built an <strong>Ollama</strong> embedding pipeline with L2-normalized vectors</li><li>Replaced an O(N) per-item loop with a single-query embed plus FAISS search, eliminating about 23k model calls and cutting preparation from minutes to seconds</li><li>Streamlit frontend for searching similar titles</li>" data-tech="FAISS,Ollama,Streamlit,Python,Vector Search" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/Movie-Recommender-System"}]'>
             <h3>Movie Recommender System</h3>
-            <p class="muted">Python · Ollama · FAISS · Streamlit</p>
-            <p>Full-stack movie recommender indexing ~23k titles into FAISS for sub-second similarity search using local Ollama embeddings. Streamlit frontend with automated pipelines and ngrok deployment.</p>
-            <div class="proof-chips"><span>22,998 titles indexed</span><span>Sub-second search</span><span>Local embeddings</span></div>
-            <div class="tech-tags"><span class="tag">FAISS</span><span class="tag">Ollama</span><span class="tag">Streamlit</span></div>
-            <div class="links">
-              <a href="https://github.com/SagarRudagi/Movie-Recommender-System" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
+            <p class="outcome">Semantic movie search over five catalogs with local embeddings</p>
+            <p class="metric-line">22,998 titles indexed · sub-second search · preparation cut from minutes to seconds</p>
+            <p>Full-stack recommender indexing titles from Netflix, Amazon, Hulu and Disney catalogs into FAISS. One query embed plus a FAISS lookup replaced about 23k per-item model calls.</p>
+            <svg class="arch-diagram" viewBox="0 0 560 120" role="img" aria-label="Architecture diagram: five movie catalogs feed an Ollama embedding pipeline into a FAISS index that a Streamlit app queries">
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3a3a3"/></marker></defs>
+              <g font-family="ui-monospace, monospace" font-size="11" fill="#ffffff">
+                <rect x="2" y="38" width="104" height="44" rx="8" fill="#1c1c1c" stroke="rgba(255,255,255,.18)"/>
+                <text x="54" y="57" text-anchor="middle">5 catalogs</text>
+                <text x="54" y="72" text-anchor="middle" fill="#a3a3a3">22,998 titles</text>
+                <rect x="146" y="38" width="104" height="44" rx="8" fill="#1c1c1c" stroke="rgba(255,255,255,.18)"/>
+                <text x="198" y="57" text-anchor="middle">Ollama</text>
+                <text x="198" y="72" text-anchor="middle" fill="#a3a3a3">embeddings</text>
+                <rect x="290" y="38" width="104" height="44" rx="8" fill="#1c1c1c" stroke="rgba(0,255,136,.45)"/>
+                <text x="342" y="57" text-anchor="middle">FAISS index</text>
+                <text x="342" y="72" text-anchor="middle" fill="#00FF88">sub-second</text>
+                <rect x="434" y="38" width="104" height="44" rx="8" fill="#1c1c1c" stroke="rgba(255,255,255,.18)"/>
+                <text x="486" y="57" text-anchor="middle">Streamlit</text>
+                <text x="486" y="72" text-anchor="middle" fill="#a3a3a3">search UI</text>
+              </g>
+              <g stroke="#a3a3a3" stroke-width="1.5">
+                <line x1="108" y1="60" x2="142" y2="60" marker-end="url(#arr)"/>
+                <line x1="252" y1="60" x2="286" y2="60" marker-end="url(#arr)"/>
+                <line x1="396" y1="60" x2="430" y2="60" marker-end="url(#arr)"/>
+              </g>
+            </svg>
+            <p class="status-label">Personal project</p>
+            <p class="stack-line">Python · Ollama · FAISS · Streamlit</p>
+            <div class="links"><a href="https://github.com/SagarRudagi/Movie-Recommender-System" target="_blank" rel="noopener noreferrer">Code</a><button type="button" class="details-btn" aria-label="View details for Movie Recommender System">Details</button></div>
           </article>
 
-          <article class="card project" data-title="Quora Question Pairs" data-description="<li>Identified duplicate questions on Quora platform using advanced <strong>NLP techniques</strong></li><li>Applied extensive <strong>feature engineering</strong> to extract meaningful signals from question text</li><li>Built and compared multiple models including <strong>XGBoost ensemble methods</strong></li><li>Implemented <strong>LSTM networks</strong> for deep learning approach</li><li>Achieved <strong>79.29% accuracy</strong> combining classical ML with neural networks</li>" data-tech="NLP,NLTK,Spacy,XGBoost,TensorFlow,LSTM,Machine Learning" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/QuoraQuestionPairs"}]'>
+          <article class="card project" data-title="Quora Question Pairs" data-description="<li>Identified duplicate questions on Quora using feature engineering and multiple ML models</li><li>Compared classical models including <strong>XGBoost</strong> ensembles</li><li>Implemented <strong>LSTM networks</strong> for a deep learning approach</li><li>Achieved <strong>79.29% accuracy</strong></li>" data-tech="NLP,NLTK,Spacy,XGBoost,TensorFlow,LSTM" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/QuoraQuestionPairs"}]'>
             <h3>Quora Question Pairs</h3>
-            <p class="muted">NLTK · Spacy · XGBoost · TensorFlow</p>
-            <p>Identified duplicate questions on Quora using feature engineering and multiple ML models. Achieved 79.29% accuracy through ensemble methods and deep learning with LSTM networks.</p>
-            <div class="proof-chips"><span>79.29% accuracy</span></div>
-            <div class="tech-tags"><span class="tag">NLP</span><span class="tag">XGBoost</span><span class="tag">ML</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/QuoraQuestionPairs" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+            <p class="outcome">Spotting duplicate questions before they split answers</p>
+            <p class="metric-line">79.29% accuracy</p>
+            <p>Duplicate question detection with feature engineering, XGBoost ensembles and LSTM networks. Classical ML and deep learning compared on the same task.</p>
+            <p class="status-label">Coursework</p>
+            <p class="stack-line">NLTK · Spacy · XGBoost · TensorFlow</p>
+            <div class="links"><a href="https://github.com/SagarRudagi/QuoraQuestionPairs" target="_blank" rel="noopener noreferrer">Code</a><button type="button" class="details-btn" aria-label="View details for Quora Question Pairs">Details</button></div>
           </article>
 
-          <article class="card project" data-title="Blind Vision" data-description="<li>Developed assistive technology providing real-time object detection for visually impaired users</li><li>Implemented on-device computer vision using <strong>YOLO model</strong> on <strong>Raspberry Pi</strong></li><li>Created audio alerts for detected objects with <strong>GPS tracking integration</strong></li><li>Built emergency <strong>SOS messaging</strong> system for user safety</li><li>Deployed companion web application on <strong>Heroku</strong> for caretaker monitoring</li>" data-tech="Python,Computer Vision,YOLO,OpenCV,Raspberry Pi,IoT,Heroku,Web App" data-links='[]'>
+          <article class="card project" data-title="Blind Vision" data-description="<li>On-device object detection for visually impaired users using <strong>YOLO</strong> on a <strong>Raspberry Pi</strong></li><li>Real-time audio alerts with <strong>GPS tracking</strong></li><li>Emergency <strong>SMS SOS</strong> messaging</li><li>Caretaker web app for monitoring</li>" data-tech="Python,Computer Vision,YOLO,OpenCV,Raspberry Pi,IoT" data-links='[]'>
             <h3>Blind Vision</h3>
-            <p class="muted">Python · Computer Vision · YOLO · Raspberry Pi</p>
-            <p>On-device object detection system assisting visually impaired users with real-time alerts, GPS tracking, SMS SOS messages and caretaker web app monitoring via Heroku.</p>
-            <div class="tech-tags"><span class="tag">YOLO</span><span class="tag">OpenCV</span><span class="tag">IoT</span></div>
-            <div class="links"><span class="case-study-note">Case study — no public repo</span></div>
-          </article>
-
-          <article class="card project" data-title="Stock Trading Assist" data-description="<li>Built predictive system for stock price forecasting using <strong>LSTM networks</strong></li><li>Incorporated <strong>sentiment analysis</strong> of financial news and fundamental analysis of company metrics</li><li>Deployed backend infrastructure on <strong>AWS</strong> using <strong>SageMaker</strong> for model training</li><li>Implemented <strong>Lambda functions</strong> for inference API</li><li>Developed mobile frontend with <strong>React Native</strong> for real-time predictions</li>" data-tech="LSTM,Deep Learning,AWS,SageMaker,Lambda,React Native,Python,Financial Analysis" data-links='[{"text":"Notebook","url":"https://github.com/SagarRudagi/Basic-Stock-Prediction/blob/master/StockPrediction.ipynb"}]'>
-            <h3>Stock Trading Assist</h3>
-            <p class="muted">LSTM · AWS · Flutter · Python</p>
-            <p>Predictive system using LSTM networks for stock price forecasting with sentiment analysis and fundamental analysis. AWS Sagemaker/Lambda backend with React Native mobile frontend.</p>
-            <div class="tech-tags"><span class="tag">LSTM</span><span class="tag">AWS</span><span class="tag">ML</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Basic-Stock-Prediction/blob/master/StockPrediction.ipynb" target="_blank" rel="noopener noreferrer">Notebook</a></div>
-          </article>
-
-          <article class="card project" data-title="MNIST Handwritten Digit Recognition" data-description="<li>Trained <strong>convolutional neural network (CNN)</strong> on <strong>MNIST dataset</strong> for digit classification</li><li>Implemented using <strong>TensorFlow</strong> and <strong>Keras</strong> with comprehensive preprocessing pipeline</li><li>Designed network architecture with optimization for training performance</li><li>Validated model with robust testing on external samples beyond training set</li><li>Achieved high accuracy demonstrating effective generalization</li>" data-tech="TensorFlow,Keras,CNN,Deep Learning,Image Processing,Computer Vision" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Handwritten-Digit-Recognition"}]'>
-            <h3>MNIST Handwritten Digit Recognition</h3>
-            <p class="muted">TensorFlow · Keras · Image Processing</p>
-            <p>Neural network trained on preprocessed MNIST digit images with robust testing on external samples. Implemented with TensorFlow and meticulous data preprocessing.</p>
-            <div class="tech-tags"><span class="tag">TensorFlow</span><span class="tag">CNN</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Handwritten-Digit-Recognition" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-title="Face Recognition" data-description="<li>Built real-time face detection and recognition system with <strong>OpenCV</strong></li><li>Implemented <strong>Cascade Classifier</strong> for face detection in images and video streams</li><li>Used <strong>LBPH (Local Binary Patterns Histograms)</strong> for person identification</li><li>Handled multiple simultaneous faces with precise bounding box coordinates</li><li>Created training pipeline for learning new faces and optimizing recognition accuracy</li>" data-tech="OpenCV,LBPH,Computer Vision,Python,Image Processing,Face Detection" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Face-Recognition-using-OpenCV"}]'>
-            <h3>Face Recognition</h3>
-            <p class="muted">OpenCV · LBPH · Python</p>
-            <p>Real-time face detection and recognition pipeline using OpenCV Cascade Classifier and LBPH Face Recognizer. Multi-face detection with precise coordinate bounding.</p>
-            <div class="tech-tags"><span class="tag">OpenCV</span><span class="tag">Computer Vision</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Face-Recognition-using-OpenCV" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+            <p class="outcome">On-device object detection that speaks what it sees</p>
+            <p class="metric-line">Real-time alerts on Raspberry Pi hardware</p>
+            <p>Assistive system for visually impaired users with object alerts, GPS tracking and SMS SOS messages. A caretaker web app handles monitoring.</p>
+            <p class="status-label">Coursework</p>
+            <p class="stack-line">Python · Computer Vision · YOLO · Raspberry Pi</p>
+            <div class="links"><span class="private-label">Private project</span><button type="button" class="details-btn" aria-label="View details for Blind Vision">Details</button></div>
           </article>
 
         </div>
+        <p class="archive-link"><a href="projects.html">View all projects</a></p>
       </div>
     </section>
 
@@ -166,23 +169,26 @@
         <h2 class="section-title">Experience</h2>
         <div class="timeline">
 
-          <div class="timeline-item card experience-card" 
+          <div class="timeline-item card experience-card"
                data-title="Software Engineer"
                data-company="Prodapt (Client: Verizon)"
                data-location="Irving, TX"
                data-period="May 2024 — Present"
-               data-tech="Python · Jenkins · Grafana · SQL · Ansible"
-               data-description="<li>Designed and implemented automation and monitoring solutions for Verizon's network operations</li><li>Built comprehensive <strong>Jenkins CI/CD pipelines</strong> for automated deployments</li><li>Developed robust alerting systems using <strong>Grafana</strong> for real-time monitoring</li><li>Implemented data validation frameworks to ensure operational data integrity</li><li>Created <strong>Ansible playbooks</strong> for infrastructure automation, reducing manual intervention by <strong>60%</strong></li><li>Collaborated with cross-functional teams to improve system reliability and operational efficiency</li>">
+               data-tech="Python · Jenkins · Grafana · SQL · Ansible · Selenium"
+               data-description="<li>Deployed Grafana monitoring through Python scripts for application health, mitigating major incidents and eliminating downtime without customer impact</li><li>Installed Jenkins pipelines, Ansible fixes and auto-start scripts so patching restarts run with zero-touch recovery and no onshore dependency</li><li>Automated ticket workflows with Selenium for production-grade auditable access management</li><li>Built re-ingestion logic for multi-vendor telecom data streams, resolving anomalies during multi-source transfers and improving KPI accuracy</li><li>Developed a Python load-aware workload scheduler that offloads file-processing jobs to underutilized Linux servers</li><li>Authored Confluence runbooks and task plans that cut triage and handoff delays</li>">
             <div class="meta">May 2024 — Present<br>Irving, TX</div>
             <div>
               <h3>Software Engineer — Prodapt (Client: Verizon)</h3>
-              <p class="muted">Python · Jenkins · Grafana · SQL · Ansible</p>
-              <p>Designed automation and monitoring solutions for Verizon systems at Prodapt.</p>
+              <p class="muted">Python · Jenkins · Grafana · SQL · Ansible · Selenium</p>
               <ul class="exp-bullets">
-                <li>Built Grafana monitoring with Python scripts for application health and faster incident response.</li>
-                <li>Set up Jenkins pipelines and Ansible fixes so patching restarts run without manual recovery.</li>
-                <li>Automated ticket workflows with Selenium for auditable access management.</li>
+                <li>Grafana monitoring through Python scripts for application health, mitigating major incidents with no customer impact.</li>
+                <li>Jenkins pipelines and Ansible fixes for zero-touch restarts during patching, eliminating manual recovery and onshore dependency.</li>
+                <li>Selenium automation for ticket workflows, giving auditable access management and faster response.</li>
+                <li>Re-ingestion logic for multi-vendor telecom data streams, resolving transfer anomalies and improving KPI accuracy.</li>
+                <li>Python load-aware scheduler that offloads file-processing jobs to underutilized Linux servers.</li>
+                <li>Confluence runbooks and task plans that reduced triage and handoff delays.</li>
               </ul>
+              <button type="button" class="details-btn" aria-label="View details for Software Engineer at Prodapt">Details</button>
             </div>
           </div>
 
@@ -192,13 +198,13 @@
                data-location="Tempe, AZ"
                data-period="Oct 2023 — May 2024"
                data-tech="PostgreSQL · AWS · Odoo"
-               data-description="<li>Developed and optimized <strong>PostgreSQL</strong> database views on top of <strong>Odoo ERP</strong> system tables</li><li>Designed and documented comprehensive data flow mappings across multiple business processes</li><li>Created custom <strong>SQL queries</strong> and stored procedures for cross-departmental reporting</li><li>Collaborated with operations, sales and finance teams to deliver actionable insights</li><li>Improved query performance by <strong>40%</strong> through indexing strategies and optimization</li>">
+               data-description="<li>Created PostgreSQL views on Odoo tables and mapped business processes into dataflows</li><li>Enabled cross-team reporting for operations, sales and finance</li>">
             <div class="meta">Oct 2023 — May 2024<br>Tempe, AZ</div>
             <div>
               <h3>SQL Developer — Local Grown Salads</h3>
               <p class="muted">PostgreSQL · AWS · Odoo</p>
-              <p>Created PostgreSQL views on Odoo tables and mapped business processes into dataflows.</p>
-              <ul class="exp-bullets"><li>Enabled cross-team reporting for operations, sales and finance.</li></ul>
+              <ul class="exp-bullets"><li>PostgreSQL views on Odoo tables enabling cross-team reporting for operations, sales and finance.</li></ul>
+              <button type="button" class="details-btn" aria-label="View details for SQL Developer at Local Grown Salads">Details</button>
             </div>
           </div>
 
@@ -207,18 +213,18 @@
                data-company="TE Connectivity"
                data-location="Bangalore, India"
                data-period="Jan 2021 — Jul 2021"
-               data-tech="Redshift · Athena · DevOps"
-               data-description="<li>Led validation phase of cloud migration project moving on-premise data warehouses to <strong>AWS Redshift</strong></li><li>Designed and implemented automated <strong>ETL pipelines</strong> using <strong>AWS Glue</strong> and <strong>Lambda</strong></li><li>Developed comprehensive data quality frameworks and validation scripts for data integrity</li><li>Built monitoring dashboards and alerting systems for pipeline health and data freshness</li><li>Collaborated with <strong>DevOps</strong> teams to implement <strong>CI/CD practices</strong> for data pipeline deployments</li><li>Created documentation and training materials for internal teams on new cloud infrastructure</li>">
+               data-tech="Redshift · Athena · MySQL · Jenkins"
+               data-description="<li>Improved data accuracy by <strong>60%</strong> by restructuring Oracle data with MySQL</li><li>Cut validation time from <strong>10 hours a day to seconds</strong> with automated Python data-quality checks</li><li>Migrated on-prem data to AWS Redshift for large-scale analytical workloads</li><li>Ran CI/CD for validated datasets with CodeBuild, CodePipeline and Jenkins</li>">
             <div class="meta">Jan 2021 — Jul 2021<br>Bangalore, India</div>
             <div>
               <h3>Data Insights & Analytics Engineer — TE Connectivity</h3>
-              <p class="muted">Redshift · Athena · DevOps</p>
-              <p>Led cloud migration validation to Redshift and built data quality tooling for reliable ETL.</p>
+              <p class="muted">Redshift · Athena · MySQL · Jenkins</p>
               <ul class="exp-bullets">
-                <li>Restructured Oracle data with MySQL and improved data accuracy by 60%.</li>
-                <li>Automated data quality checks and cut validation time from 10 hours a day to seconds.</li>
-                <li>Ran CI/CD for validated datasets with CodeBuild, CodePipeline and Jenkins.</li>
+                <li>60% data accuracy improvement from restructuring Oracle data with MySQL.</li>
+                <li>Validation time cut from 10 hours a day to seconds through automated data-quality checks.</li>
+                <li>On-prem to AWS Redshift migration with CI/CD through CodeBuild, CodePipeline and Jenkins.</li>
               </ul>
+              <button type="button" class="details-btn" aria-label="View details for Data Insights and Analytics Engineer at TE Connectivity">Details</button>
             </div>
           </div>
 
@@ -228,15 +234,40 @@
                data-location="Kharagpur, India"
                data-period="June 2019 — July 2019"
                data-tech="Python · MySQL · BeautifulSoup · Excel"
-               data-description="<li>Conducted comprehensive analysis of Indian stock market data from <strong>National Stock Exchange (NSE)</strong></li><li>Developed <strong>web scraping</strong> solutions using <strong>BeautifulSoup</strong> to gather historical and real-time data</li><li>Preprocessed and cleaned large-scale financial datasets for machine learning applications</li><li>Applied supervised learning algorithms including <strong>Random Forest</strong> and <strong>Linear Regression</strong></li><li>Performed <strong>statistical hypothesis testing</strong> to identify market patterns and anomalies</li><li>Created visualization dashboards using <strong>Matplotlib</strong> and <strong>Excel</strong> for research presentations</li>">
+               data-description="<li>Gathered stock market data from NSE and applied ML algorithms for return prediction</li><li>Ran statistical tests for market analysis</li>">
             <div class="meta">June 2019 — July 2019<br>Kharagpur, India</div>
             <div>
               <h3>Data Analyst — Indian Institute of Technology</h3>
               <p class="muted">Python · MySQL · BeautifulSoup · Excel</p>
-              <p>Gathered stock market data from NSE, applied ML algorithms for return prediction and ran statistical tests for market analysis.</p>
+              <ul class="exp-bullets"><li>NSE stock data analysis with ML return prediction and statistical testing.</li></ul>
+              <button type="button" class="details-btn" aria-label="View details for Data Analyst at Indian Institute of Technology">Details</button>
             </div>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <section id="writing" class="section">
+      <div class="container">
+        <h2 class="section-title">Writing</h2>
+        <p class="section-intro">Learning in public, one topic at a time. Posts live on LinkedIn for now.</p>
+        <div class="writing-list">
+          <article class="writing-entry">
+            <div class="writing-meta"><time datetime="2026-12">December 2026</time><span class="maturity-label">Published</span></div>
+            <h3><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">Word2Vec and how word vectors carry meaning</a></h3>
+            <p>First learning-in-public post. How embeddings place similar words near each other and why that idea sits under modern retrieval systems.</p>
+          </article>
+          <article class="writing-entry">
+            <div class="writing-meta"><time datetime="2026-12">December 2026</time><span class="maturity-label">Learning notes</span></div>
+            <h3><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">LangGraph state and checkpointing</a></h3>
+            <p>Notes on graph state, reducers and checkpointed runs. What persistence really saves and where shared state can lose updates.</p>
+          </article>
+          <article class="writing-entry">
+            <div class="writing-meta"><time datetime="2026-12">December 2026</time><span class="maturity-label">In progress</span></div>
+            <h3><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">RAG and LLM evals</a></h3>
+            <p>Working notes on retrieval quality, Self-RAG patterns and guardrails. How to measure a RAG system before trusting it.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -244,251 +275,124 @@
     <section id="skills" class="section">
       <div class="container">
         <h2 class="section-title">Skills</h2>
-        <div class="skills-groups">
-          <div class="skill-group"><h3>Languages</h3><div class="skill-chips"><span>Python</span><span>SQL</span><span>Shell</span></div></div>
-          <div class="skill-group"><h3>AI / ML</h3><div class="skill-chips"><span>FAISS</span><span>Ollama</span><span>FastAPI</span><span>TensorFlow</span><span>Embeddings</span></div>
-            <p class="skill-sublabel">Currently building and learning</p>
-            <div class="skill-chips skill-chips-learning"><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>LLM evals</span><span>Prompt engineering</span></div></div>
-          <div class="skill-group"><h3>Data</h3><div class="skill-chips"><span>Spark</span><span>MySQL</span><span>PostgreSQL</span><span>Tableau</span><span>Looker</span></div></div>
-          <div class="skill-group"><h3>Cloud</h3><p class="skill-sublabel">GCP</p><div class="skill-chips"><span>Pub/Sub</span><span>Cloud Run</span><span>Cloud Storage</span><span>BigQuery</span><span>Composer</span><span>Cloud Monitoring</span></div>
-            <p class="skill-sublabel">AWS</p><div class="skill-chips"><span>Redshift</span><span>Athena</span><span>S3</span><span>CodeBuild</span><span>CodePipeline</span></div></div>
-          <div class="skill-group"><h3>Tools</h3><div class="skill-chips"><span>Jenkins</span><span>Ansible</span><span>Grafana</span><span>Git</span><span>GitLab</span><span>Linux</span><span>Selenium</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects-all" class="section">
-      <div class="container">
-        <h2 class="section-title">All Projects</h2>
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-chip" data-filter="nlp" aria-pressed="false">NLP</button>
-          <button type="button" class="filter-chip" data-filter="cv" aria-pressed="false">Computer Vision</button>
-          <button type="button" class="filter-chip" data-filter="ml" aria-pressed="false">ML</button>
-          <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">Web</button>
-          <button type="button" class="filter-chip" data-filter="mobile" aria-pressed="false">Mobile</button>
-        </div>
-        <p class="filter-status" aria-live="polite"></p>
-        <div class="card-grid" id="all-projects-grid">
-
-          <article class="card project" data-category="cv ml" data-title="Flower Classification (HackerEarth Challenge)" data-description="<li>Competed in <strong>HackerEarth</strong> challenge for flower classification using deep learning</li><li>Organized image dataset and applied <strong>data augmentation techniques</strong> for training diversity</li><li>Implemented <strong>transfer learning</strong> using <strong>VGG16 pre-trained model</strong></li><li>Achieved robust classification performance through rigorous training and evaluation</li>" data-tech="Keras,VGG16,CNN,Deep Learning,Image Processing,Data Augmentation" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Flower-Classification"}]'>
-            <h3>Flower Classification (HackerEarth Challenge)</h3>
-            <p class="muted">Keras · Image Processing · VGG16</p>
-            <p>Organized dataset, applied data augmentation and VGG16 transfer learning to classify flowers. Achieved robust performance through rigorous training and testing.</p>
-            <div class="tech-tags"><span class="tag">Deep Learning</span><span class="tag">CNN</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Flower-Classification" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="cv ml" data-title="Emotion Detection using CNN" data-description="<li>Built real-time emotion recognition system classifying facial expressions using <strong>CNNs</strong></li><li>Implemented end-to-end pipeline with <strong>Keras</strong> for model training</li><li>Used <strong>OpenCV</strong> for image preprocessing and face detection</li><li>Handled multiple emotion classes with high accuracy using transfer learning</li><li>Processed live video feeds for real-time emotion detection in webcam streams</li>" data-tech="CNN,Keras,OpenCV,Deep Learning,Computer Vision,Face Detection" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Emotion-Detection-using-CNN"}]'>
-            <h3>Emotion Detection using CNN</h3>
-            <p class="muted">Keras · OpenCV · Deep Learning</p>
-            <p>Real-time emotion recognition system using CNNs for facial expression classification. Implemented with Keras and OpenCV preprocessing for end-to-end solution.</p>
-            <div class="tech-tags"><span class="tag">CNN</span><span class="tag">Computer Vision</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Emotion-Detection-using-CNN" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="ml" data-title="COVID-19 Analytics" data-description="<li>Analyzed COVID-19 pandemic trends specifically focused on <strong>Indian data</strong></li><li>Created interactive visualizations using <strong>Plotly</strong> for dynamic exploration</li><li>Implemented geographic visualizations with <strong>Folium</strong> showing regional distribution</li><li>Performed data manipulation using <strong>Pandas</strong> for cleaning and aggregation</li><li>Demonstrated data storytelling and exploratory data analysis techniques</li>" data-tech="Pandas,Plotly,Folium,Data Analysis,Data Visualization,Python" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/COVID-19-Analysis"}]'>
-            <h3>COVID-19 Analytics</h3>
-            <p class="muted">Pandas · Plotly · Folium · Data Visualization</p>
-            <p>Comprehensive COVID-19 analytics project focusing on Indian data. Interactive visualizations of infection rates, mortality trends with dynamic Plotly plots and geographic Folium maps.</p>
-            <div class="tech-tags"><span class="tag">Data Analysis</span><span class="tag">Visualization</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/COVID-19-Analysis" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="ml" data-title="Clustering Geographical Data" data-description="<li>Explored multiple clustering algorithms for geographical spatial analysis</li><li>Compared traditional <strong>K-Means</strong>, density-based <strong>DBSCAN</strong> and advanced <strong>HDBSCAN</strong></li><li>Identified taxi rank regions and natural geographic clusters</li><li>Developed hybrid approach combining <strong>K-NN with HDBSCAN</strong> for improved outlier detection</li><li>Implemented using <strong>Scikit-learn</strong> for efficient clustering on spatial data</li>" data-tech="Scikit-learn,HDBSCAN,K-Means,DBSCAN,Machine Learning,Clustering,Python" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Clustering-Geological-Data"}]'>
-            <h3>Clustering Geographical Data</h3>
-            <p class="muted">Scikit-learn · HDBSCAN · Machine Learning</p>
-            <p>Explored clustering algorithms (K-Means, DBSCAN, HDBSCAN) to identify taxi rank regions. Hybrid K-NN + HDBSCAN approach for accurate outlier handling and clustering.</p>
-            <div class="tech-tags"><span class="tag">ML</span><span class="tag">Clustering</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Clustering-Geological-Data" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="web" data-title="Flask Blog" data-description="<li>Built full-featured blogging platform with <strong>Flask web framework</strong></li><li>Implemented secure user authentication with <strong>password hashing</strong> and session management</li><li>Created <strong>role-based authorization</strong> for post creation, editing and deletion</li><li>Enabled users to create rich blog posts and manage profiles</li><li>Developed admin capabilities for content moderation with intuitive UI</li>" data-tech="Flask,Python,Web Development,Authentication,Authorization,SQLAlchemy,Backend" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Flask-Blog"}]'>
-            <h3>Flask Blog</h3>
-            <p class="muted">Flask · Python · Authentication</p>
-            <p>Dynamic blog platform built with Flask featuring robust user authentication, authorization and post management. User-friendly interface with sleek design for knowledge sharing.</p>
-            <div class="tech-tags"><span class="tag">Web Development</span><span class="tag">Backend</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Flask-Blog" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="web" data-title="Attendance Management" data-description="<li>Developed desktop application for automated tracking of online class attendance</li><li>Recorded detailed attendance data including login times, session duration and frequency</li><li>Created comprehensive data visualization with <strong>bar graphs</strong> showing patterns</li><li>Built detailed tables for granular attendance record review</li><li>Designed for educational institutions managing remote learning sessions</li>" data-tech="Java,Swing,CSV,Data Visualization,Desktop Application,File I/O" data-links='[]'>
-            <h3>Attendance Management</h3>
-            <p class="muted">Java · CSV · Data Visualization</p>
-            <p>Desktop application for tracking online class attendance. Records login duration, frequency and dates with visualization through bar graphs and detailed tables.</p>
-            <div class="tech-tags"><span class="tag">Java</span><span class="tag">Desktop App</span></div>
-            <div class="links"><span class="case-study-note">Case study — no public repo</span></div>
-          </article>
-
-          <article class="card project" data-category="nlp ml" data-title="Python Voice Assistant" data-description="<li>Built intelligent voice interaction system for computer control via natural voice commands</li><li>Implemented <strong>speech-to-text conversion</strong> for understanding and <strong>text-to-speech</strong> for responses</li><li>Integrated with <strong>Google Calendar API</strong> to check schedules and set reminders</li><li>Performed timezone calculations for global time management</li><li>Used <strong>HTTP requests</strong> to fetch real-time information from external services</li>" data-tech="Python,Speech Recognition,Text-to-Speech,Google Calendar API,APIs,Natural Language Processing" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Python-Voice-Assistant"}]'>
-            <h3>Python Voice Assistant</h3>
-            <p class="muted">Python · Speech Recognition · APIs</p>
-            <p>Voice interaction system with speech-to-text and text-to-speech capabilities. Integrates Google Calendar API, timezone calculations and HTTP requests for smart assistance.</p>
-            <div class="tech-tags"><span class="tag">AI</span><span class="tag">Voice Processing</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Python-Voice-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="mobile" data-title="WhatsNext" data-description="<li>Designed virtual assistant specifically for professors to manage academic schedules</li><li>Automatically parsed <strong>PDF timetable documents</strong> extracting class schedules</li><li>Stored parsed schedule data in <strong>SQL database</strong> for reliable persistence</li><li>Provided timely reminder notifications for upcoming classes and events</li><li>Built with <strong>Kivy framework</strong> as cross-platform desktop application</li>" data-tech="Python,Kivy,SQL,PDF Parsing,Automation,Desktop Application" data-links='[]'>
-            <h3>WhatsNext</h3>
-            <p class="muted">Python · SQL · Kivy · PDF Parsing</p>
-            <p>Virtual assistant for professors providing personalized class schedules. Parses PDF timetables, stores in SQL, delivers timely reminders with voice command functionality.</p>
-            <div class="tech-tags"><span class="tag">Desktop App</span><span class="tag">Automation</span></div>
-            <div class="links"><span class="case-study-note">Case study — no public repo</span></div>
-          </article>
-
-          <article class="card project" data-category="mobile" data-title="Stick Hero" data-description="<li>Created engaging mobile game inspired by popular Stick Hero mechanics</li><li>Players navigate through progressively challenging levels by controlling extending stick</li><li>Implemented <strong>randomized platform widths</strong> requiring adaptive strategy</li><li>Built <strong>touch-based controls</strong> responsive to player input for precise stick control</li><li>Features progressive difficulty, score tracking and engaging <strong>game physics</strong></li>" data-tech="Java,Game Development,Touchscreen Input,Graphics,Game Physics" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Stick-Hero"}]'>
-            <h3>Stick Hero</h3>
-            <p class="muted">Java · Game Development</p>
-            <p>Java-based game inspired by Stick Hero. Players control an extending stick between platforms using touchscreen interactions with random platform widths for gameplay unpredictability.</p>
-            <div class="tech-tags"><span class="tag">Java</span><span class="tag">Gaming</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Stick-Hero" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="web" data-title="MarAts (Marks & Attendance Portal)" data-description="<li>Built comprehensive web-based educational management portal</li><li>Professors can input and manage student marks and attendance data</li><li>Students can view individual performance metrics organized by subject</li><li>Implemented <strong>role-based access control</strong> with robust authentication</li><li><strong>MySQL backend</strong> for reliable storage and <strong>PHP/JavaScript</strong> responsive frontend</li>" data-tech="PHP,JavaScript,MySQL,HTML,CSS,Web Development,Full Stack,Authentication" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Student-Faculty-Portal"}]'>
-            <h3>MarAts (Marks & Attendance Portal)</h3>
-            <p class="muted">PHP · JavaScript · MySQL · HTML/CSS</p>
-            <p>Web portal for recording and viewing marks and attendance. Professors record data, students view individual marks by subject. Features robust authentication and user segregation.</p>
-            <div class="tech-tags"><span class="tag">Web Development</span><span class="tag">Full Stack</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Student-Faculty-Portal" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="web" data-title="Varsity Admission System" data-description="<li>Automated college admission processing with complex <strong>merit-based allocation algorithms</strong></li><li>Processed large volumes of student data including rank scores and preferences</li><li>Determined stream and college allocation based on exam ranks and available seats</li><li>Used efficient <strong>sorting and matching algorithms</strong> to optimize seat allocation</li><li>Implemented file-based data storage with robust error handling</li>" data-tech="C++,Algorithms,File I/O,Data Processing,Sorting" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Varsity-Admission-Test-Result"}]'>
-            <h3>Varsity Admission System</h3>
-            <p class="muted">C++ · File I/O · Algorithms</p>
-            <p>Automated college admission system processing student rankings and preferences. Determines stream eligibility based on exam ranks and management seat criteria using file-based data.</p>
-            <div class="tech-tags"><span class="tag">C++</span><span class="tag">Algorithms</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Varsity-Admission-Test-Result" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="" data-title="Dining Philosophers" data-description="<li>Implemented classic <strong>Dining Philosophers Problem</strong> demonstrating concurrency concepts</li><li>Created multiple philosopher threads competing for limited shared resources</li><li>Implemented synchronization mechanisms to prevent <strong>race conditions and deadlocks</strong></li><li>Explored solutions including <strong>Dijkstra's solution</strong> and resource hierarchy</li><li>Demonstrated <strong>semaphores, mutexes and condition variables</strong></li>" data-tech="C,Multithreading,Synchronization,Semaphores,Mutex,Concurrency,Operating Systems" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Dining-Philosophers-Problem---OS-AAT"}]'>
-            <h3>Dining Philosophers</h3>
-            <p class="muted">C · Multithreading · Operating Systems</p>
-            <p>Multithreading simulation of the Dining Philosophers Problem demonstrating synchronization techniques and deadlock prevention in resource-sharing scenarios.</p>
-            <div class="tech-tags"><span class="tag">C</span><span class="tag">Concurrency</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/Dining-Philosophers-Problem---OS-AAT" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
-          <article class="card project" data-category="mobile" data-title="NewsFlix" data-description="<li>Built mobile news aggregation application delivering real-time news content</li><li>Integrated with <strong>News API</strong> to fetch current headlines and articles</li><li>Created dynamic category-based navigation for filtering news by interests</li><li>Displayed article metadata including images, titles, summaries and publication details</li><li>Built with <strong>Flutter</strong> for cross-platform iOS and Android with material design UI</li>" data-tech="Flutter,Dart,News API,Mobile Development,REST API,UI Design" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/NewsFlix"}]'>
-            <h3>NewsFlix</h3>
-            <p class="muted">Flutter · News API · Mobile Development</p>
-            <p>News discovery mobile app with categorized content from News API. Features dynamic category tiles, headline display with images and integrated web view for full article reading.</p>
-            <div class="tech-tags"><span class="tag">Flutter</span><span class="tag">Mobile</span></div>
-            <div class="links"><a href="https://github.com/SagarRudagi/NewsFlix" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-          </article>
-
+        <p class="section-intro">Appendix. Production skills first with the evidence behind them, then what I am currently learning.</p>
+        <div class="skills-table-wrap">
+        <table class="skills-table">
+          <thead><tr><th scope="col">Area</th><th scope="col">Skills</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Languages</th><td>Python · SQL · Shell</td><td>Production automation at Prodapt and data work at TE Connectivity</td></tr>
+            <tr><th scope="row">AI and ML</th><td>FAISS · Ollama · Embeddings · TensorFlow · FastAPI</td><td>Movie recommender with 22,998 indexed titles and sub-second search</td></tr>
+            <tr><th scope="row">Data</th><td>Spark · MySQL · PostgreSQL · Tableau · Looker</td><td>Redshift migration and reporting views on Odoo tables</td></tr>
+            <tr><th scope="row">Cloud</th><td>GCP Pub/Sub, Cloud Run, Cloud Storage, BigQuery, Composer and Cloud Monitoring · AWS Redshift, Athena, S3, CodeBuild and CodePipeline</td><td>Production systems on GCP at Verizon and AWS analytics at TE Connectivity</td></tr>
+            <tr><th scope="row">Tools</th><td>Jenkins · Ansible · Grafana · Git · GitLab · Linux · Selenium</td><td>Zero-touch patching restarts and auditable ticket automation</td></tr>
+            <tr class="skills-learning"><th scope="row">Currently learning</th><td>LangGraph · LangChain · RAG · LLM evals · Prompt engineering</td><td>Learning in public, not production experience yet</td></tr>
+          </tbody>
+        </table>
         </div>
       </div>
     </section>
 
     <section id="education" class="section">
       <div class="container">
-        <h2 class="section-title">Education</h2>
-        <div class="card-grid">
-          <div class="card">
-            <h3>Masters in Computer Science</h3>
-            <p class="muted">Arizona State University — Tempe, Arizona</p>
-            <p><a href="assets/documents/transcripts/Unofficial Transcript Masters.pdf" target="_blank" rel="noopener noreferrer">View Transcript</a></p>
-          </div>
-          <div class="card">
-            <h3>Bachelor of Engineering — Computer Science</h3>
-            <p class="muted">BMS College of Engineering — Bangalore, India</p>
-            <p><a href="assets/documents/transcripts/Undergrad Transcript.pdf" target="_blank" rel="noopener noreferrer">View Transcript</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="certificates" class="section">
-      <div class="container">
-        <h2 class="section-title">Certifications</h2>
-        <div class="card-grid">
-          <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Google Data Analytics.pdf">
-            <h3>Google Data Analytics Professional Certificate</h3>
-            <div class="cert-meta">
-              <span class="cert-source">Google · Coursera</span>
-              <span class="cert-date">October 2023</span>
-            </div>
-          </div>
-
-          <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Google Advanced Data Analytics Specialization.pdf">
-            <h3>Google Advanced Data Analytics</h3>
-            <div class="cert-meta">
-              <span class="cert-source">Google · Coursera</span>
-              <span class="cert-date">October 2023</span>
-            </div>
-          </div>
-
-          <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Data Visualization with Tableau Specialization.pdf">
-            <h3>Data Visualization with Tableau</h3>
-            <div class="cert-meta">
-              <span class="cert-source">UC Davis · Coursera</span>
-              <span class="cert-date">September 2023</span>
-            </div>
-          </div>
-
-          <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Creating Business Value with Data and Looker.pdf">
-            <h3>Creating Business Value with Data and Looker</h3>
-            <div class="cert-meta">
-              <span class="cert-source">Google Cloud · Coursera</span>
-              <span class="cert-date">August 2023</span>
-            </div>
-          </div>
-
+        <h2 class="section-title">Education and Certifications</h2>
+        <ul class="education-list">
+          <li><strong>MS Computer Science</strong> — Arizona State University, Tempe · <a href="assets/documents/transcripts/Unofficial Transcript Masters.pdf" target="_blank" rel="noopener noreferrer">Transcript</a></li>
+          <li><strong>Bachelor of Engineering, Computer Science</strong> — BMS College of Engineering, Bangalore · <a href="assets/documents/transcripts/Undergrad Transcript.pdf" target="_blank" rel="noopener noreferrer">Transcript</a></li>
+        </ul>
+        <div id="certificates">
+        <div class="card-grid cert-grid">
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Deep Learning Specialization Certificate.pdf">
             <h3>Deep Learning Specialization</h3>
             <div class="cert-meta">
               <span class="cert-source">DeepLearning.AI · Coursera</span>
               <span class="cert-date">October 2019</span>
             </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Deep Learning Specialization">View certificate</button>
           </div>
-
+          <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Google Advanced Data Analytics Specialization.pdf">
+            <h3>Google Advanced Data Analytics</h3>
+            <div class="cert-meta">
+              <span class="cert-source">Google · Coursera</span>
+              <span class="cert-date">October 2023</span>
+            </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Google Advanced Data Analytics">View certificate</button>
+          </div>
+          <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Data Visualization with Tableau Specialization.pdf">
+            <h3>Data Visualization with Tableau</h3>
+            <div class="cert-meta">
+              <span class="cert-source">UC Davis · Coursera</span>
+              <span class="cert-date">September 2023</span>
+            </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Data Visualization with Tableau">View certificate</button>
+          </div>
+        </div>
+        <div class="card-grid cert-grid cert-grid-more" id="cert-grid-more" hidden>
+          <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Google Data Analytics.pdf">
+            <h3>Google Data Analytics Professional Certificate</h3>
+            <div class="cert-meta">
+              <span class="cert-source">Google · Coursera</span>
+              <span class="cert-date">October 2023</span>
+            </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Google Data Analytics Professional Certificate">View certificate</button>
+          </div>
+          <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Creating Business Value with Data and Looker.pdf">
+            <h3>Creating Business Value with Data and Looker</h3>
+            <div class="cert-meta">
+              <span class="cert-source">Google Cloud · Coursera</span>
+              <span class="cert-date">August 2023</span>
+            </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Creating Business Value with Data and Looker">View certificate</button>
+          </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/IBM Introduction to Data Science Specialization.pdf">
             <h3>Introduction to Data Science</h3>
             <div class="cert-meta">
               <span class="cert-source">IBM · Coursera</span>
               <span class="cert-date">March 2022</span>
             </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Introduction to Data Science">View certificate</button>
           </div>
-
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/AWS Fundamentals Specialization.pdf">
             <h3>AWS Fundamentals Specialization</h3>
             <div class="cert-meta">
               <span class="cert-source">Amazon Web Services · Coursera</span>
               <span class="cert-date">May 2020</span>
             </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: AWS Fundamentals Specialization">View certificate</button>
           </div>
-
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Python for Everybody Specialization.pdf">
             <h3>Python for Everybody Specialization</h3>
             <div class="cert-meta">
               <span class="cert-source">University of Michigan · Coursera</span>
               <span class="cert-date">August 2020</span>
             </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Python for Everybody Specialization">View certificate</button>
           </div>
-
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Introduction to ML into Production.pdf">
             <h3>Introduction to Machine Learning in Production</h3>
             <div class="cert-meta">
               <span class="cert-source">DeepLearning.AI · Coursera</span>
               <span class="cert-date">July 2022</span>
             </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Introduction to Machine Learning in Production">View certificate</button>
           </div>
-
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Clustering Geolocation Data Intelligently in Python.pdf">
             <h3>Clustering Geolocation Data Intelligently in Python</h3>
             <div class="cert-meta">
               <span class="cert-source">Coursera Project Network</span>
               <span class="cert-date">May 2020</span>
             </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Clustering Geolocation Data Intelligently in Python">View certificate</button>
           </div>
-
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Neural Network Visualizer Web App.pdf">
             <h3>Neural Network Visualizer Web App with Python</h3>
             <div class="cert-meta">
               <span class="cert-source">Coursera Project Network</span>
               <span class="cert-date">June 2020</span>
             </div>
+                      <button type="button" class="cert-view-btn" aria-label="View certificate: Neural Network Visualizer Web App with Python">View certificate</button>
           </div>
-
+        </div>
+        <p class="cert-toggle-wrap"><button type="button" class="cert-toggle" id="cert-toggle" aria-expanded="false" aria-controls="cert-grid-more">Show all certifications</button></p>
         </div>
       </div>
     </section>
@@ -552,6 +456,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=20261209-1848"></script>
+  <script src="js/main.js?v=20261209-1910"></script>
 </body>
 </html>
