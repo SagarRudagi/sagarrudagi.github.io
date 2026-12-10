@@ -3,15 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sagar Rudagi — Data Scientist</title>
-  <meta name="description" content="Sagar Rudagi — Data Scientist & Engineer. Portfolio showcasing projects, experience, skills and certifications.">
+  <title>Sagar Rudagi — AI Engineer / LLM Engineer</title>
+  <meta name="description" content="Sagar Rudagi is a software engineer building toward AI Engineer roles. Projects include a FAISS and Ollama movie recommender with sub-second search over about 23k titles.">
+  <link rel="canonical" href="https://sagarrudagi.github.io/">
   <meta name="theme-color" content="#111111">
-  <meta property="og:title" content="Sagar Rudagi — Data Scientist">
-  <meta property="og:description" content="Data Scientist & Engineer who builds production-ready analytics and ML systems.">
+  <meta property="og:title" content="Sagar Rudagi — AI Engineer / LLM Engineer">
+  <meta property="og:description" content="Software engineer building LLM and RAG systems. FAISS plus Ollama recommender with sub-second search over about 23k titles.">
+  <meta property="og:url" content="https://sagarrudagi.github.io/">
+  <meta property="og:image" content="https://sagarrudagi.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sagar Rudagi — AI Engineer / LLM Engineer">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sagar Rudagi — Data Scientist">
-  <meta name="twitter:description" content="Portfolio of projects, experience, and expertise in data science.">
+  <meta name="twitter:title" content="Sagar Rudagi — AI Engineer / LLM Engineer">
+  <meta name="twitter:description" content="Software engineer building LLM and RAG systems. Projects, experience and current learning.">
+  <meta name="twitter:image" content="https://sagarrudagi.github.io/assets/images/og-card.png">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;700&display=swap' rel='stylesheet'>
   <link rel="stylesheet" href="css/base.css">
@@ -80,7 +87,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Sagar Rudagi",
-    "description": "Data Scientist & Engineer",
+    "description": "Software engineer building toward AI Engineer and LLM Engineer roles",
     "url": "https://sagarrudagi.github.io",
     "email": "sagarrudagi@gmail.com",
     "sameAs": [
@@ -88,8 +95,8 @@
       "https://github.com/SagarRudagi",
       "https://twitter.com/RudagiSagar"
     ],
-    "jobTitle": "Data Scientist",
-    "knowsAbout": ["Data Science", "Machine Learning", "Python", "SQL", "AWS", "Analytics"],
+    "jobTitle": "Software Engineer",
+    "knowsAbout": ["LLM applications", "RAG", "LangGraph", "FAISS", "Machine Learning", "Python", "SQL", "GCP", "AWS"],
     "alumniOf": [
       {
         "@type": "EducationalOrganization",
@@ -107,14 +114,17 @@
           <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#00FF88,#00FF41);display:flex;align-items:center;justify-content:center;color:#111111;font-weight:800" aria-label="Sagar Rudagi Logo">SR</div>
           <div class="name">Sagar Rudagi</div>
         </div>
-      <nav class="site-nav" aria-label="Main Navigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
         <a href="#hero">Home</a>
         <a href="#projects">Featured</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#projects-all">All Projects</a>
         <a href="#education">Education</a>
+        <a href="#now">Now</a>
         <a href="#certificates">Certifications</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -122,15 +132,31 @@
   <main role="main">
     <section class="hero" id="hero">
       <div class="container hero-inner">
+        <p class="eyebrow">AI Engineer / LLM Engineer</p>
         <h1>Hi — I'm <strong>Sagar Rudagi</strong></h1>
-        <p class="lead">Data Scientist & Engineer who builds production-ready analytics and ML systems — turning complex data into actionable insights.</p>
+        <p class="lead">Software engineer building toward AI Engineer roles. My strongest recent project is a movie recommender that uses Ollama embeddings and FAISS for sub-second search over about 23k titles.</p>
+        <p class="hero-proof">Currently learning LangGraph, RAG and LLM evals in public. Production background in Python, GCP and AWS.</p>
         <div class="hero-actions">
-          <a href="mailto:sagarrudagi@gmail.com" class="cta" style="background:#1A1A1A;color:#00FF88">Email</a>
+          <a href="#projects" class="cta">View Projects</a>
+          <a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer" class="cta cta-secondary">LinkedIn</a>
+          <a href="mailto:sagarrudagi@gmail.com" class="cta cta-secondary">Email</a>
         </div>
-        <div style="margin-top:8px;color:var(--muted);font-size:0.95rem">Masters in Computer Science — Arizona State University</div>
+        <div class="hero-meta">Masters in Computer Science — Arizona State University<br><span>Last updated December 2026</span></div>
       </div>
       <div class="container hero-visual">
         <img src="assets/images/dev-ed-wave.png" alt="wave illustration" style="max-width:320px;border-radius:12px;">
+      </div>
+    </section>
+
+
+    <section id="now" class="section now-section">
+      <div class="container">
+        <h2 class="section-title">Now learning</h2>
+        <div class="now-grid">
+          <article class="card now-card"><h3>LangGraph</h3><p>Graph-based LLM workflows with state, checkpointing and tool use for RAG systems.</p></article>
+          <article class="card now-card"><h3>RAG and LLM evals</h3><p>Retrieval quality, Self-RAG patterns, evaluation and guardrails for LLM applications.</p></article>
+          <article class="card now-card"><h3>Learning in public</h3><p>Writing up what I build as I learn it. Recent topic: Word2Vec and how word vectors carry meaning.</p><p><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">Follow along on LinkedIn</a></p></article>
+        </div>
       </div>
     </section>
 
@@ -143,6 +169,7 @@
             <h3>Movie Recommender System</h3>
             <p class="muted">Python · Ollama · FAISS · Streamlit</p>
             <p>Full-stack movie recommender indexing ~23k titles into FAISS for sub-second similarity search using local Ollama embeddings. Streamlit frontend with automated pipelines and ngrok deployment.</p>
+            <div class="proof-chips"><span>22,998 titles indexed</span><span>Sub-second search</span><span>Local embeddings</span></div>
             <div class="tech-tags"><span class="tag">FAISS</span><span class="tag">Ollama</span><span class="tag">Streamlit</span></div>
             <div class="links">
               <a href="https://github.com/SagarRudagi/Movie-Recommender-System" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -153,6 +180,7 @@
             <h3>Quora Question Pairs</h3>
             <p class="muted">NLTK · Spacy · XGBoost · TensorFlow</p>
             <p>Identified duplicate questions on Quora using feature engineering and multiple ML models. Achieved 79.29% accuracy through ensemble methods and deep learning with LSTM networks.</p>
+            <div class="proof-chips"><span>79.29% accuracy</span></div>
             <div class="tech-tags"><span class="tag">NLP</span><span class="tag">XGBoost</span><span class="tag">ML</span></div>
             <div class="links"><a href="https://github.com/SagarRudagi/QuoraQuestionPairs" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
@@ -160,8 +188,9 @@
           <article class="card project" data-title="Blind Vision" data-description="<li>Developed assistive technology providing real-time object detection for visually impaired users</li><li>Implemented on-device computer vision using <strong>YOLO model</strong> on <strong>Raspberry Pi</strong></li><li>Created audio alerts for detected objects with <strong>GPS tracking integration</strong></li><li>Built emergency <strong>SOS messaging</strong> system for user safety</li><li>Deployed companion web application on <strong>Heroku</strong> for caretaker monitoring</li>" data-tech="Python,Computer Vision,YOLO,OpenCV,Raspberry Pi,IoT,Heroku,Web App" data-links='[]'>
             <h3>Blind Vision</h3>
             <p class="muted">Python · Computer Vision · YOLO · Raspberry Pi</p>
-            <p>On-device object detection system assisting visually impaired users with real-time alerts, GPS tracking, SMS SOS messages, and caretaker web app monitoring via Heroku.</p>
+            <p>On-device object detection system assisting visually impaired users with real-time alerts, GPS tracking, SMS SOS messages and caretaker web app monitoring via Heroku.</p>
             <div class="tech-tags"><span class="tag">YOLO</span><span class="tag">OpenCV</span><span class="tag">IoT</span></div>
+            <div class="links"><span class="case-study-note">Case study — no public repo</span></div>
           </article>
 
           <article class="card project" data-title="Stock Trading Assist" data-description="<li>Built predictive system for stock price forecasting using <strong>LSTM networks</strong></li><li>Incorporated <strong>sentiment analysis</strong> of financial news and fundamental analysis of company metrics</li><li>Deployed backend infrastructure on <strong>AWS</strong> using <strong>SageMaker</strong> for model training</li><li>Implemented <strong>Lambda functions</strong> for inference API</li><li>Developed mobile frontend with <strong>React Native</strong> for real-time predictions</li>" data-tech="LSTM,Deep Learning,AWS,SageMaker,Lambda,React Native,Python,Financial Analysis" data-links='[{"text":"Notebook","url":"https://github.com/SagarRudagi/Basic-Stock-Prediction/blob/master/StockPrediction.ipynb"}]'>
@@ -208,7 +237,12 @@
             <div>
               <h3>Software Engineer — Prodapt (Client: Verizon)</h3>
               <p class="muted">Python · Jenkins · Grafana · SQL · Ansible</p>
-              <p>Designed automation and monitoring solutions, built Jenkins pipelines, and implemented robust alerting and data validation systems to improve operational resilience.</p>
+              <p>Designed automation and monitoring solutions for Verizon systems at Prodapt.</p>
+              <ul class="exp-bullets">
+                <li>Built Grafana monitoring with Python scripts for application health and faster incident response.</li>
+                <li>Set up Jenkins pipelines and Ansible fixes so patching restarts run without manual recovery.</li>
+                <li>Automated ticket workflows with Selenium for auditable access management.</li>
+              </ul>
             </div>
           </div>
 
@@ -218,12 +252,13 @@
                data-location="Tempe, AZ"
                data-period="Oct 2023 — May 2024"
                data-tech="PostgreSQL · AWS · Odoo"
-               data-description="<li>Developed and optimized <strong>PostgreSQL</strong> database views on top of <strong>Odoo ERP</strong> system tables</li><li>Designed and documented comprehensive data flow mappings across multiple business processes</li><li>Created custom <strong>SQL queries</strong> and stored procedures for cross-departmental reporting</li><li>Collaborated with operations, sales, and finance teams to deliver actionable insights</li><li>Improved query performance by <strong>40%</strong> through indexing strategies and optimization</li>">
+               data-description="<li>Developed and optimized <strong>PostgreSQL</strong> database views on top of <strong>Odoo ERP</strong> system tables</li><li>Designed and documented comprehensive data flow mappings across multiple business processes</li><li>Created custom <strong>SQL queries</strong> and stored procedures for cross-departmental reporting</li><li>Collaborated with operations, sales and finance teams to deliver actionable insights</li><li>Improved query performance by <strong>40%</strong> through indexing strategies and optimization</li>">
             <div class="meta">Oct 2023 — May 2024<br>Tempe, AZ</div>
             <div>
               <h3>SQL Developer — Local Grown Salads</h3>
               <p class="muted">PostgreSQL · AWS · Odoo</p>
-              <p>Created PostgreSQL views on Odoo tables, mapped processes into dataflows, and enabled cross-team reporting and analytics.</p>
+              <p>Created PostgreSQL views on Odoo tables and mapped business processes into dataflows.</p>
+              <ul class="exp-bullets"><li>Enabled cross-team reporting for operations, sales and finance.</li></ul>
             </div>
           </div>
 
@@ -238,7 +273,12 @@
             <div>
               <h3>Data Insights & Analytics Engineer — TE Connectivity</h3>
               <p class="muted">Redshift · Athena · DevOps</p>
-              <p>Led cloud migration validation to Redshift, automated pipelines, and developed data quality tooling for reliable ETL.</p>
+              <p>Led cloud migration validation to Redshift and built data quality tooling for reliable ETL.</p>
+              <ul class="exp-bullets">
+                <li>Restructured Oracle data with MySQL and improved data accuracy by 60%.</li>
+                <li>Automated data quality checks and cut validation time from 10 hours a day to seconds.</li>
+                <li>Ran CI/CD for validated datasets with CodeBuild, CodePipeline and Jenkins.</li>
+              </ul>
             </div>
           </div>
 
@@ -253,7 +293,7 @@
             <div>
               <h3>Data Analyst — Indian Institute of Technology</h3>
               <p class="muted">Python · MySQL · BeautifulSoup · Excel</p>
-              <p>Gathered and preprocessed stock market data from NSE, applied ML algorithms for return prediction, and conducted statistical tests for market analysis.</p>
+              <p>Gathered stock market data from NSE, applied ML algorithms for return prediction and ran statistical tests for market analysis.</p>
             </div>
           </div>
 
@@ -263,14 +303,16 @@
 
     <section id="skills" class="section">
       <div class="container">
-        <h2 class="section-title">Frameworks & Tools</h2>
-        <div class="skills-grid">
-          <div class="skill"><img src="assets/skills/Python.png" alt="Python"><div>Python</div></div>
-          <div class="skill"><img src="assets/skills/Spark.png" alt="Spark"><div>Spark</div></div>
-          <div class="skill"><img src="assets/skills/MySQL.png" alt="MySQL"><div>MySQL</div></div>
-          <div class="skill"><img src="assets/skills/Tableau.png" alt="Tableau"><div>Tableau</div></div>
-          <div class="skill"><img src="assets/skills/Tensorflow.png" alt="TensorFlow"><div>TensorFlow</div></div>
-          <div class="skill"><img src="assets/skills/GCP.png" alt="GCP"><div>GCP</div></div>
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-groups">
+          <div class="skill-group"><h3>Languages</h3><div class="skill-chips"><span>Python</span><span>SQL</span><span>Shell</span></div></div>
+          <div class="skill-group"><h3>AI / ML</h3><div class="skill-chips"><span>FAISS</span><span>Ollama</span><span>FastAPI</span><span>TensorFlow</span><span>Embeddings</span></div>
+            <p class="skill-sublabel">Currently building and learning</p>
+            <div class="skill-chips skill-chips-learning"><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>LLM evals</span><span>Prompt engineering</span></div></div>
+          <div class="skill-group"><h3>Data</h3><div class="skill-chips"><span>Spark</span><span>MySQL</span><span>PostgreSQL</span><span>Tableau</span><span>Looker</span></div></div>
+          <div class="skill-group"><h3>Cloud</h3><p class="skill-sublabel">GCP</p><div class="skill-chips"><span>Pub/Sub</span><span>Cloud Run</span><span>Cloud Storage</span><span>BigQuery</span><span>Composer</span><span>Cloud Monitoring</span></div>
+            <p class="skill-sublabel">AWS</p><div class="skill-chips"><span>Redshift</span><span>Athena</span><span>S3</span><span>CodeBuild</span><span>CodePipeline</span></div></div>
+          <div class="skill-group"><h3>Tools</h3><div class="skill-chips"><span>Jenkins</span><span>Ansible</span><span>Grafana</span><span>Git</span><span>GitLab</span><span>Linux</span><span>Selenium</span></div></div>
         </div>
       </div>
     </section>
@@ -278,9 +320,18 @@
     <section id="projects-all" class="section">
       <div class="container">
         <h2 class="section-title">All Projects</h2>
-        <div class="card-grid">
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="nlp" aria-pressed="false">NLP</button>
+          <button type="button" class="filter-chip" data-filter="cv" aria-pressed="false">Computer Vision</button>
+          <button type="button" class="filter-chip" data-filter="ml" aria-pressed="false">ML</button>
+          <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="filter-chip" data-filter="mobile" aria-pressed="false">Mobile</button>
+        </div>
+        <p class="filter-status" aria-live="polite"></p>
+        <div class="card-grid" id="all-projects-grid">
 
-          <article class="card project" data-title="Flower Classification (HackerEarth Challenge)" data-description="<li>Competed in <strong>HackerEarth</strong> challenge for flower classification using deep learning</li><li>Organized image dataset and applied <strong>data augmentation techniques</strong> for training diversity</li><li>Implemented <strong>transfer learning</strong> using <strong>VGG16 pre-trained model</strong></li><li>Achieved robust classification performance through rigorous training and evaluation</li>" data-tech="Keras,VGG16,CNN,Deep Learning,Image Processing,Data Augmentation" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Flower-Classification"}]'>
+          <article class="card project" data-category="cv ml" data-title="Flower Classification (HackerEarth Challenge)" data-description="<li>Competed in <strong>HackerEarth</strong> challenge for flower classification using deep learning</li><li>Organized image dataset and applied <strong>data augmentation techniques</strong> for training diversity</li><li>Implemented <strong>transfer learning</strong> using <strong>VGG16 pre-trained model</strong></li><li>Achieved robust classification performance through rigorous training and evaluation</li>" data-tech="Keras,VGG16,CNN,Deep Learning,Image Processing,Data Augmentation" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Flower-Classification"}]'>
             <h3>Flower Classification (HackerEarth Challenge)</h3>
             <p class="muted">Keras · Image Processing · VGG16</p>
             <p>Organized dataset, applied data augmentation and VGG16 transfer learning to classify flowers. Achieved robust performance through rigorous training and testing.</p>
@@ -288,7 +339,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Flower-Classification" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="Emotion Detection using CNN" data-description="<li>Built real-time emotion recognition system classifying facial expressions using <strong>CNNs</strong></li><li>Implemented end-to-end pipeline with <strong>Keras</strong> for model training</li><li>Used <strong>OpenCV</strong> for image preprocessing and face detection</li><li>Handled multiple emotion classes with high accuracy using transfer learning</li><li>Processed live video feeds for real-time emotion detection in webcam streams</li>" data-tech="CNN,Keras,OpenCV,Deep Learning,Computer Vision,Face Detection" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Emotion-Detection-using-CNN"}]'>
+          <article class="card project" data-category="cv ml" data-title="Emotion Detection using CNN" data-description="<li>Built real-time emotion recognition system classifying facial expressions using <strong>CNNs</strong></li><li>Implemented end-to-end pipeline with <strong>Keras</strong> for model training</li><li>Used <strong>OpenCV</strong> for image preprocessing and face detection</li><li>Handled multiple emotion classes with high accuracy using transfer learning</li><li>Processed live video feeds for real-time emotion detection in webcam streams</li>" data-tech="CNN,Keras,OpenCV,Deep Learning,Computer Vision,Face Detection" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Emotion-Detection-using-CNN"}]'>
             <h3>Emotion Detection using CNN</h3>
             <p class="muted">Keras · OpenCV · Deep Learning</p>
             <p>Real-time emotion recognition system using CNNs for facial expression classification. Implemented with Keras and OpenCV preprocessing for end-to-end solution.</p>
@@ -296,7 +347,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Emotion-Detection-using-CNN" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="COVID-19 Analytics" data-description="<li>Analyzed COVID-19 pandemic trends specifically focused on <strong>Indian data</strong></li><li>Created interactive visualizations using <strong>Plotly</strong> for dynamic exploration</li><li>Implemented geographic visualizations with <strong>Folium</strong> showing regional distribution</li><li>Performed data manipulation using <strong>Pandas</strong> for cleaning and aggregation</li><li>Demonstrated data storytelling and exploratory data analysis techniques</li>" data-tech="Pandas,Plotly,Folium,Data Analysis,Data Visualization,Python" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/COVID-19-Analysis"}]'>
+          <article class="card project" data-category="ml" data-title="COVID-19 Analytics" data-description="<li>Analyzed COVID-19 pandemic trends specifically focused on <strong>Indian data</strong></li><li>Created interactive visualizations using <strong>Plotly</strong> for dynamic exploration</li><li>Implemented geographic visualizations with <strong>Folium</strong> showing regional distribution</li><li>Performed data manipulation using <strong>Pandas</strong> for cleaning and aggregation</li><li>Demonstrated data storytelling and exploratory data analysis techniques</li>" data-tech="Pandas,Plotly,Folium,Data Analysis,Data Visualization,Python" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/COVID-19-Analysis"}]'>
             <h3>COVID-19 Analytics</h3>
             <p class="muted">Pandas · Plotly · Folium · Data Visualization</p>
             <p>Comprehensive COVID-19 analytics project focusing on Indian data. Interactive visualizations of infection rates, mortality trends with dynamic Plotly plots and geographic Folium maps.</p>
@@ -304,7 +355,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/COVID-19-Analysis" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="Clustering Geographical Data" data-description="<li>Explored multiple clustering algorithms for geographical spatial analysis</li><li>Compared traditional <strong>K-Means</strong>, density-based <strong>DBSCAN</strong>, and advanced <strong>HDBSCAN</strong></li><li>Identified taxi rank regions and natural geographic clusters</li><li>Developed hybrid approach combining <strong>K-NN with HDBSCAN</strong> for improved outlier detection</li><li>Implemented using <strong>Scikit-learn</strong> for efficient clustering on spatial data</li>" data-tech="Scikit-learn,HDBSCAN,K-Means,DBSCAN,Machine Learning,Clustering,Python" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Clustering-Geological-Data"}]'>
+          <article class="card project" data-category="ml" data-title="Clustering Geographical Data" data-description="<li>Explored multiple clustering algorithms for geographical spatial analysis</li><li>Compared traditional <strong>K-Means</strong>, density-based <strong>DBSCAN</strong> and advanced <strong>HDBSCAN</strong></li><li>Identified taxi rank regions and natural geographic clusters</li><li>Developed hybrid approach combining <strong>K-NN with HDBSCAN</strong> for improved outlier detection</li><li>Implemented using <strong>Scikit-learn</strong> for efficient clustering on spatial data</li>" data-tech="Scikit-learn,HDBSCAN,K-Means,DBSCAN,Machine Learning,Clustering,Python" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Clustering-Geological-Data"}]'>
             <h3>Clustering Geographical Data</h3>
             <p class="muted">Scikit-learn · HDBSCAN · Machine Learning</p>
             <p>Explored clustering algorithms (K-Means, DBSCAN, HDBSCAN) to identify taxi rank regions. Hybrid K-NN + HDBSCAN approach for accurate outlier handling and clustering.</p>
@@ -312,31 +363,31 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Clustering-Geological-Data" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="Flask Blog" data-description="<li>Built full-featured blogging platform with <strong>Flask web framework</strong></li><li>Implemented secure user authentication with <strong>password hashing</strong> and session management</li><li>Created <strong>role-based authorization</strong> for post creation, editing, and deletion</li><li>Enabled users to create rich blog posts and manage profiles</li><li>Developed admin capabilities for content moderation with intuitive UI</li>" data-tech="Flask,Python,Web Development,Authentication,Authorization,SQLAlchemy,Backend" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Flask-Blog"}]'>
+          <article class="card project" data-category="web" data-title="Flask Blog" data-description="<li>Built full-featured blogging platform with <strong>Flask web framework</strong></li><li>Implemented secure user authentication with <strong>password hashing</strong> and session management</li><li>Created <strong>role-based authorization</strong> for post creation, editing and deletion</li><li>Enabled users to create rich blog posts and manage profiles</li><li>Developed admin capabilities for content moderation with intuitive UI</li>" data-tech="Flask,Python,Web Development,Authentication,Authorization,SQLAlchemy,Backend" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Flask-Blog"}]'>
             <h3>Flask Blog</h3>
             <p class="muted">Flask · Python · Authentication</p>
-            <p>Dynamic blog platform built with Flask featuring robust user authentication, authorization, and post management. User-friendly interface with sleek design for knowledge sharing.</p>
+            <p>Dynamic blog platform built with Flask featuring robust user authentication, authorization and post management. User-friendly interface with sleek design for knowledge sharing.</p>
             <div class="tech-tags"><span class="tag">Web Development</span><span class="tag">Backend</span></div>
             <div class="links"><a href="https://github.com/SagarRudagi/Flask-Blog" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="Attendance Management" data-description="<li>Developed desktop application for automated tracking of online class attendance</li><li>Recorded detailed attendance data including login times, session duration, and frequency</li><li>Created comprehensive data visualization with <strong>bar graphs</strong> showing patterns</li><li>Built detailed tables for granular attendance record review</li><li>Designed for educational institutions managing remote learning sessions</li>" data-tech="Java,Swing,CSV,Data Visualization,Desktop Application,File I/O" data-links='[{"text":"GitHub","url":"https://github.com/ujlagarg/CSE563-AttedanceManagement"}]'>
+          <article class="card project" data-category="web" data-title="Attendance Management" data-description="<li>Developed desktop application for automated tracking of online class attendance</li><li>Recorded detailed attendance data including login times, session duration and frequency</li><li>Created comprehensive data visualization with <strong>bar graphs</strong> showing patterns</li><li>Built detailed tables for granular attendance record review</li><li>Designed for educational institutions managing remote learning sessions</li>" data-tech="Java,Swing,CSV,Data Visualization,Desktop Application,File I/O" data-links='[{"text":"GitHub","url":"https://github.com/ujlagarg/CSE563-AttedanceManagement"}]'>
             <h3>Attendance Management</h3>
             <p class="muted">Java · CSV · Data Visualization</p>
-            <p>Desktop application for tracking online class attendance. Records login duration, frequency, and dates with visualization through bar graphs and detailed tables.</p>
+            <p>Desktop application for tracking online class attendance. Records login duration, frequency and dates with visualization through bar graphs and detailed tables.</p>
             <div class="tech-tags"><span class="tag">Java</span><span class="tag">Desktop App</span></div>
             <div class="links"><a href="https://github.com/ujlagarg/CSE563-AttedanceManagement" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="Python Voice Assistant" data-description="<li>Built intelligent voice interaction system for computer control via natural voice commands</li><li>Implemented <strong>speech-to-text conversion</strong> for understanding and <strong>text-to-speech</strong> for responses</li><li>Integrated with <strong>Google Calendar API</strong> to check schedules and set reminders</li><li>Performed timezone calculations for global time management</li><li>Used <strong>HTTP requests</strong> to fetch real-time information from external services</li>" data-tech="Python,Speech Recognition,Text-to-Speech,Google Calendar API,APIs,Natural Language Processing" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Python-Voice-Assistant"}]'>
+          <article class="card project" data-category="nlp ml" data-title="Python Voice Assistant" data-description="<li>Built intelligent voice interaction system for computer control via natural voice commands</li><li>Implemented <strong>speech-to-text conversion</strong> for understanding and <strong>text-to-speech</strong> for responses</li><li>Integrated with <strong>Google Calendar API</strong> to check schedules and set reminders</li><li>Performed timezone calculations for global time management</li><li>Used <strong>HTTP requests</strong> to fetch real-time information from external services</li>" data-tech="Python,Speech Recognition,Text-to-Speech,Google Calendar API,APIs,Natural Language Processing" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Python-Voice-Assistant"}]'>
             <h3>Python Voice Assistant</h3>
             <p class="muted">Python · Speech Recognition · APIs</p>
-            <p>Voice interaction system with speech-to-text and text-to-speech capabilities. Integrates Google Calendar API, timezone calculations, and HTTP requests for smart assistance.</p>
+            <p>Voice interaction system with speech-to-text and text-to-speech capabilities. Integrates Google Calendar API, timezone calculations and HTTP requests for smart assistance.</p>
             <div class="tech-tags"><span class="tag">AI</span><span class="tag">Voice Processing</span></div>
             <div class="links"><a href="https://github.com/SagarRudagi/Python-Voice-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="WhatsNext" data-description="<li>Designed virtual assistant specifically for professors to manage academic schedules</li><li>Automatically parsed <strong>PDF timetable documents</strong> extracting class schedules</li><li>Stored parsed schedule data in <strong>SQL database</strong> for reliable persistence</li><li>Provided timely reminder notifications for upcoming classes and events</li><li>Built with <strong>Kivy framework</strong> as cross-platform desktop application</li>" data-tech="Python,Kivy,SQL,PDF Parsing,Automation,Desktop Application" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/WhatsNext"}]'>
+          <article class="card project" data-category="mobile" data-title="WhatsNext" data-description="<li>Designed virtual assistant specifically for professors to manage academic schedules</li><li>Automatically parsed <strong>PDF timetable documents</strong> extracting class schedules</li><li>Stored parsed schedule data in <strong>SQL database</strong> for reliable persistence</li><li>Provided timely reminder notifications for upcoming classes and events</li><li>Built with <strong>Kivy framework</strong> as cross-platform desktop application</li>" data-tech="Python,Kivy,SQL,PDF Parsing,Automation,Desktop Application" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/WhatsNext"}]'>
             <h3>WhatsNext</h3>
             <p class="muted">Python · SQL · Kivy · PDF Parsing</p>
             <p>Virtual assistant for professors providing personalized class schedules. Parses PDF timetables, stores in SQL, delivers timely reminders with voice command functionality.</p>
@@ -344,7 +395,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/WhatsNext" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="Stick Hero" data-description="<li>Created engaging mobile game inspired by popular Stick Hero mechanics</li><li>Players navigate through progressively challenging levels by controlling extending stick</li><li>Implemented <strong>randomized platform widths</strong> requiring adaptive strategy</li><li>Built <strong>touch-based controls</strong> responsive to player input for precise stick control</li><li>Features progressive difficulty, score tracking, and engaging <strong>game physics</strong></li>" data-tech="Java,Game Development,Touchscreen Input,Graphics,Game Physics" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Stick-Hero"}]'>
+          <article class="card project" data-category="mobile" data-title="Stick Hero" data-description="<li>Created engaging mobile game inspired by popular Stick Hero mechanics</li><li>Players navigate through progressively challenging levels by controlling extending stick</li><li>Implemented <strong>randomized platform widths</strong> requiring adaptive strategy</li><li>Built <strong>touch-based controls</strong> responsive to player input for precise stick control</li><li>Features progressive difficulty, score tracking and engaging <strong>game physics</strong></li>" data-tech="Java,Game Development,Touchscreen Input,Graphics,Game Physics" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Stick-Hero"}]'>
             <h3>Stick Hero</h3>
             <p class="muted">Java · Game Development</p>
             <p>Java-based game inspired by Stick Hero. Players control an extending stick between platforms using touchscreen interactions with random platform widths for gameplay unpredictability.</p>
@@ -352,7 +403,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Stick-Hero" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="MarAts (Marks & Attendance Portal)" data-description="<li>Built comprehensive web-based educational management portal</li><li>Professors can input and manage student marks and attendance data</li><li>Students can view individual performance metrics organized by subject</li><li>Implemented <strong>role-based access control</strong> with robust authentication</li><li><strong>MySQL backend</strong> for reliable storage and <strong>PHP/JavaScript</strong> responsive frontend</li>" data-tech="PHP,JavaScript,MySQL,HTML,CSS,Web Development,Full Stack,Authentication" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Student-Faculty-Portal"}]'>
+          <article class="card project" data-category="web" data-title="MarAts (Marks & Attendance Portal)" data-description="<li>Built comprehensive web-based educational management portal</li><li>Professors can input and manage student marks and attendance data</li><li>Students can view individual performance metrics organized by subject</li><li>Implemented <strong>role-based access control</strong> with robust authentication</li><li><strong>MySQL backend</strong> for reliable storage and <strong>PHP/JavaScript</strong> responsive frontend</li>" data-tech="PHP,JavaScript,MySQL,HTML,CSS,Web Development,Full Stack,Authentication" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Student-Faculty-Portal"}]'>
             <h3>MarAts (Marks & Attendance Portal)</h3>
             <p class="muted">PHP · JavaScript · MySQL · HTML/CSS</p>
             <p>Web portal for recording and viewing marks and attendance. Professors record data, students view individual marks by subject. Features robust authentication and user segregation.</p>
@@ -360,7 +411,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Student-Faculty-Portal" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="Varsity Admission System" data-description="<li>Automated college admission processing with complex <strong>merit-based allocation algorithms</strong></li><li>Processed large volumes of student data including rank scores and preferences</li><li>Determined stream and college allocation based on exam ranks and available seats</li><li>Used efficient <strong>sorting and matching algorithms</strong> to optimize seat allocation</li><li>Implemented file-based data storage with robust error handling</li>" data-tech="C++,Algorithms,File I/O,Data Processing,Sorting" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Varsity-Admission-Test-Result"}]'>
+          <article class="card project" data-category="web" data-title="Varsity Admission System" data-description="<li>Automated college admission processing with complex <strong>merit-based allocation algorithms</strong></li><li>Processed large volumes of student data including rank scores and preferences</li><li>Determined stream and college allocation based on exam ranks and available seats</li><li>Used efficient <strong>sorting and matching algorithms</strong> to optimize seat allocation</li><li>Implemented file-based data storage with robust error handling</li>" data-tech="C++,Algorithms,File I/O,Data Processing,Sorting" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Varsity-Admission-Test-Result"}]'>
             <h3>Varsity Admission System</h3>
             <p class="muted">C++ · File I/O · Algorithms</p>
             <p>Automated college admission system processing student rankings and preferences. Determines stream eligibility based on exam ranks and management seat criteria using file-based data.</p>
@@ -368,7 +419,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Varsity-Admission-Test-Result" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="Dining Philosophers" data-description="<li>Implemented classic <strong>Dining Philosophers Problem</strong> demonstrating concurrency concepts</li><li>Created multiple philosopher threads competing for limited shared resources</li><li>Implemented synchronization mechanisms to prevent <strong>race conditions and deadlocks</strong></li><li>Explored solutions including <strong>Dijkstra's solution</strong> and resource hierarchy</li><li>Demonstrated <strong>semaphores, mutexes, and condition variables</strong></li>" data-tech="C,Multithreading,Synchronization,Semaphores,Mutex,Concurrency,Operating Systems" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Dining-Philosophers-Problem---OS-AAT"}]'>
+          <article class="card project" data-category="" data-title="Dining Philosophers" data-description="<li>Implemented classic <strong>Dining Philosophers Problem</strong> demonstrating concurrency concepts</li><li>Created multiple philosopher threads competing for limited shared resources</li><li>Implemented synchronization mechanisms to prevent <strong>race conditions and deadlocks</strong></li><li>Explored solutions including <strong>Dijkstra's solution</strong> and resource hierarchy</li><li>Demonstrated <strong>semaphores, mutexes and condition variables</strong></li>" data-tech="C,Multithreading,Synchronization,Semaphores,Mutex,Concurrency,Operating Systems" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/Dining-Philosophers-Problem---OS-AAT"}]'>
             <h3>Dining Philosophers</h3>
             <p class="muted">C · Multithreading · Operating Systems</p>
             <p>Multithreading simulation of the Dining Philosophers Problem demonstrating synchronization techniques and deadlock prevention in resource-sharing scenarios.</p>
@@ -376,10 +427,10 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Dining-Philosophers-Problem---OS-AAT" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
 
-          <article class="card project" data-title="NewsFlix" data-description="<li>Built mobile news aggregation application delivering real-time news content</li><li>Integrated with <strong>News API</strong> to fetch current headlines and articles</li><li>Created dynamic category-based navigation for filtering news by interests</li><li>Displayed article metadata including images, titles, summaries, and publication details</li><li>Built with <strong>Flutter</strong> for cross-platform iOS and Android with material design UI</li>" data-tech="Flutter,Dart,News API,Mobile Development,REST API,UI Design" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/NewsFlix"}]'>
+          <article class="card project" data-category="mobile" data-title="NewsFlix" data-description="<li>Built mobile news aggregation application delivering real-time news content</li><li>Integrated with <strong>News API</strong> to fetch current headlines and articles</li><li>Created dynamic category-based navigation for filtering news by interests</li><li>Displayed article metadata including images, titles, summaries and publication details</li><li>Built with <strong>Flutter</strong> for cross-platform iOS and Android with material design UI</li>" data-tech="Flutter,Dart,News API,Mobile Development,REST API,UI Design" data-links='[{"text":"GitHub","url":"https://github.com/SagarRudagi/NewsFlix"}]'>
             <h3>NewsFlix</h3>
             <p class="muted">Flutter · News API · Mobile Development</p>
-            <p>News discovery mobile app with categorized content from News API. Features dynamic category tiles, headline display with images, and integrated web view for full article reading.</p>
+            <p>News discovery mobile app with categorized content from News API. Features dynamic category tiles, headline display with images and integrated web view for full article reading.</p>
             <div class="tech-tags"><span class="tag">Flutter</span><span class="tag">Mobile</span></div>
             <div class="links"><a href="https://github.com/SagarRudagi/NewsFlix" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </article>
@@ -458,7 +509,7 @@
             </div>
           </div>
 
-          <div class="card cert-card" data-cert-href="assets/pdfs/AWS Fundmentals Specialization.pdf">
+          <div class="card cert-card" data-cert-href="assets/pdfs/AWS Fundamentals Specialization.pdf">
             <h3>AWS Fundamentals Specialization</h3>
             <div class="cert-meta">
               <span class="cert-source">Amazon Web Services · Coursera</span>
@@ -505,54 +556,18 @@
     <section id="contact" class="section contact-section">
       <div class="container">
         <h2 class="section-title">Let's Connect!</h2>
-        <p class="contact-subtitle">Open to opportunities, collaborations, and conversations</p>
+        <p class="contact-subtitle">Open to AI Engineer roles and good conversations about LLM systems</p>
         
-        <div class="contact-grid">
-          <div class="contact-group">
-            <h3 class="contact-group-title">Professional</h3>
-            <div class="contact-links">
-              <a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="LinkedIn">
-                <img src="assets/icons/icons8-linkedin-48.png" alt="LinkedIn">
-                <span>LinkedIn</span>
-              </a>
-              <a href="mailto:sagarrudagi@gmail.com" class="contact-link" aria-label="Email">
-                <img src="assets/icons/icons8-gmail-48.png" alt="Email">
-                <span>Email</span>
-              </a>
-              <a href="https://github.com/SagarRudagi" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="GitHub">
-                <img src="assets/icons/icons8-github-48.png" alt="GitHub">
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-group">
-            <h3 class="contact-group-title">Technical Profiles</h3>
-            <div class="contact-links">
-              <a href="https://public.tableau.com/app/profile/sagar.rudagi3488/vizzes" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Tableau">
-                <img src="assets/icons/icons8-tableau-software-48.png" alt="Tableau">
-                <span>Tableau</span>
-              </a>
-              <a href="https://leetcode.com/CodingRook/" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="LeetCode">
-                <img src="assets/icons/icons8-level-up-your-coding-skills-and-quickly-land-a-job-48.png" alt="LeetCode">
-                <span>LeetCode</span>
-              </a>
-              <a href="https://www.hackerrank.com/profile/sagarrudagi" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="HackerRank">
-                <img src="assets/icons/icons8-hackerrank-is-a-technology-company-that-focuses-on-competitive-programming-48.png" alt="HackerRank">
-                <span>HackerRank</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-group">
-            <h3 class="contact-group-title">Social</h3>
-            <div class="contact-links">
-              <a href="https://twitter.com/RudagiSagar" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Twitter">
-                <img src="assets/icons/icons8-twitter-48.png" alt="Twitter">
-                <span>Twitter</span>
-              </a>
-            </div>
-          </div>
+        <div class="contact-primary">
+          <a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer" class="contact-link contact-link-primary"><img src="assets/icons/icons8-linkedin-48.png" alt=""><span>LinkedIn</span></a>
+          <a href="mailto:sagarrudagi@gmail.com" class="contact-link contact-link-primary"><img src="assets/icons/icons8-gmail-48.png" alt=""><span>Email</span></a>
+          <a href="https://github.com/SagarRudagi" target="_blank" rel="noopener noreferrer" class="contact-link contact-link-primary"><img src="assets/icons/icons8-github-48.png" alt=""><span>GitHub</span></a>
+        </div>
+        <div class="contact-secondary" aria-label="More profiles">
+          <a href="https://public.tableau.com/app/profile/sagar.rudagi3488/vizzes" target="_blank" rel="noopener noreferrer">Tableau</a>
+          <a href="https://leetcode.com/CodingRook/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+          <a href="https://www.hackerrank.com/profile/sagarrudagi" target="_blank" rel="noopener noreferrer">HackerRank</a>
+          <a href="https://twitter.com/RudagiSagar" target="_blank" rel="noopener noreferrer">Twitter</a>
         </div>
       </div>
     </section>
@@ -561,7 +576,7 @@
   <footer class="footer" role="contentinfo">
     <div class="container">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>&copy; Sagar Rudagi 2026</div>
+        <div>&copy; Sagar Rudagi 2026 · Last updated December 2026</div>
         <div style="color:var(--muted)">Email: <a href="mailto:sagarrudagi@gmail.com">sagarrudagi@gmail.com</a></div>
       </div>
     </div>
