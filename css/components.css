@@ -204,3 +204,5 @@
 .cert-grid-more{margin-top:18px}
 .cert-toggle-wrap{margin:20px 0 0}
 .cert-view-btn{margin-top:auto;align-self:flex-start}
+
+.card.project,.experience-card,.cert-card{cursor:pointer}

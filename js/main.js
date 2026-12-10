@@ -155,11 +155,12 @@ function closeProjectModal() {
   currentModal = null;
 }
 
-// Project details open from the explicit Details button only,
-// so cards never nest links inside a button role.
-document.querySelectorAll('.card.project .details-btn').forEach(btn => {
-  btn.addEventListener('click', function() {
-    openProjectModal(this.closest('.card.project'));
+// Clicking anywhere on a project card opens its details.
+// Links and buttons inside the card keep their own behavior.
+document.querySelectorAll('.card.project').forEach(card => {
+  card.addEventListener('click', function(e) {
+    if(e.target.closest('a')) return;
+    openProjectModal(card);
   });
 });
 
@@ -224,9 +225,10 @@ function closeExperienceModal() {
   currentModal = null;
 }
 
-document.querySelectorAll('.experience-card .details-btn').forEach(btn => {
-  btn.addEventListener('click', function() {
-    openExperienceModal(this.closest('.experience-card'));
+document.querySelectorAll('.experience-card').forEach(card => {
+  card.addEventListener('click', function(e) {
+    if(e.target.closest('a')) return;
+    openExperienceModal(card);
   });
 });
 
@@ -244,10 +246,10 @@ if(experienceModal) {
   });
 }
 
-// Certificate modal opens from the explicit View certificate button only.
-document.querySelectorAll('#certificates .cert-card .cert-view-btn').forEach(btn => {
-  btn.addEventListener('click', function() {
-    var card = this.closest('.cert-card');
+// Clicking anywhere on a certificate card opens the certificate.
+document.querySelectorAll('#certificates .cert-card').forEach(card => {
+  card.addEventListener('click', function(e) {
+    if(e.target.closest('a')) return;
     expandCertificate(card, card.getAttribute('data-cert-href'));
   });
 });
