@@ -21,9 +21,9 @@
   <meta name="twitter:image" content="https://sagarrudagi.github.io/assets/images/og-card.png">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;700&display=swap' rel='stylesheet'>
-  <link rel="stylesheet" href="css/base.css?v=20261210-2215">
-  <link rel="stylesheet" href="css/layout.css?v=20261210-2215">
-  <link rel="stylesheet" href="css/components.css?v=20261210-2215">
+  <link rel="stylesheet" href="css/base.css?v=20261211-1350">
+  <link rel="stylesheet" href="css/layout.css?v=20261211-1350">
+  <link rel="stylesheet" href="css/components.css?v=20261211-1350">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,10 +58,10 @@
         </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
-        <a href="#now">Now</a>
+        <a href="#now">Learning</a>
         <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#writing">Writing</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -88,16 +88,18 @@
     </section>
 
 
-    <section id="now" class="section now-section">
-      <div class="container">
-        <h2 class="section-title">Now learning</h2>
-        <div class="now-grid">
-          <article class="card now-card"><h3>LangGraph</h3><p>Graph-based LLM workflows with state, checkpointing and tool use for RAG systems.</p></article>
-          <article class="card now-card"><h3>RAG and LLM evals</h3><p>Retrieval quality, Self-RAG patterns, evaluation and guardrails for LLM applications.</p></article>
-          <article class="card now-card"><h3>Learning in public</h3><p>Writing up what I build as I learn it. Recent topic: Word2Vec and how word vectors carry meaning.</p><p><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">Follow along on LinkedIn</a></p></article>
-        </div>
-      </div>
-    </section>
+    <section id="now" class="section now-section"><div class="container">
+<h2 class="section-title">Currently learning</h2>
+<p class="section-intro">Learning AI engineering in public in my <a href="https://github.com/SagarRudagi/NLP-Learning" target="_blank" rel="noopener noreferrer">NLP-Learning repo</a>. Each stage built on the one before it. Expand any stage to see the topics inside.</p>
+<div class="recent-strip" aria-label="Recent learning"><ul class="recent-track"><li class="recent-slide"><span class="recent-label">Recent learning</span><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/HITL" target="_blank" rel="noopener noreferrer">Human in the loop with LangGraph</a><time>December 2026</time></li><li class="recent-slide"><span class="recent-label">Recent learning</span><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Memory" target="_blank" rel="noopener noreferrer">Short-term and long-term memory</a><time>December 2026</time></li><li class="recent-slide"><span class="recent-label">Recent learning</span><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/MCP" target="_blank" rel="noopener noreferrer">MCP chatbots</a><time>December 2026</time></li><li class="recent-slide"><span class="recent-label">Recent learning</span><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangSmith" target="_blank" rel="noopener noreferrer">RAG iterations traced in LangSmith</a><time>December 2026</time></li><li class="recent-slide"><span class="recent-label">Recent learning</span><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">Word2Vec and how word vectors carry meaning</a><time>December 2026</time></li></ul><div class="recent-controls"><button type="button" class="recent-prev" aria-label="Previous recent learning">‹</button><button type="button" class="recent-next" aria-label="Next recent learning">›</button></div></div><ol class="roadmap"><li class="done"><span class="roadmap-dot"></span><div><p class="roadmap-status">September to October 2026</p><h3>LLM internals, built from scratch</h3><p>Word2Vec, self-attention and the Transformer blocks in NumPy and PyTorch, before touching any framework.</p>
+<details class="learn-expand"><summary>Show topics</summary><ul><li><strong>NLP foundations</strong><span>Tokenization, stemming, lemmatization and Bag of Words with NLTK.</span></li><li><strong>Word2Vec</strong><span>Skip-gram in NumPy with manual backpropagation and cosine similarity.</span></li><li><strong>Self-attention</strong><span>Attention from scratch in PyTorch with causal masking, then MultiheadAttention.</span></li><li><strong>Positional encoding, layer norm and FFN</strong><span>The blocks that keep the attention signal stable.</span></li><li><strong>Bigram language model</strong><span>Character-level model with batching, loss estimation and generation.</span></li><li><strong>Vector search</strong><span>SentenceTransformers ranking, bi-encoder vs cross-encoder.</span></li></ul></details>
+<p class="roadmap-link"><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/Transformer%20Basics" target="_blank" rel="noopener noreferrer">Code</a></p></div></li><li class="done"><span class="roadmap-dot"></span><div><p class="roadmap-status">October 2026</p><h3>RAG applications end to end</h3><p>Loaders, splitters, embeddings, vector stores and retrievers in LangChain, assembled into a working chatbot with tools.</p>
+<details class="learn-expand"><summary>Show topics</summary><ul><li><strong>Models and embeddings</strong><span>OpenAI, Anthropic, Gemini and Hugging Face, local and API.</span></li><li><strong>Prompts and structured output</strong><span>Templates, chat history, Pydantic and function calling.</span></li><li><strong>Chains and runnables</strong><span>Sequential, parallel and conditional pipelines, including chains from scratch.</span></li><li><strong>Loaders, splitters and vector stores</strong><span>PDF, web and CSV loaders, semantic splitting and Chroma.</span></li><li><strong>Retrievers</strong><span>BM25, MMR, multi-query and contextual compression.</span></li><li><strong>YouTube RAG chatbot and tools</strong><span>Streamlit app with FAISS, then custom tools and a ReAct agent.</span></li></ul></details>
+<p class="roadmap-link"><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangChain" target="_blank" rel="noopener noreferrer">Code</a></p></div></li><li class="current"><span class="roadmap-dot"></span><div><p class="roadmap-status">November to December 2026</p><h3>Stateful AI agents with memory</h3><p>LangGraph graphs that branch, loop, pause for human approval and resume with checkpointed state.</p>
+<details class="learn-expand"><summary>Show topics</summary><ul><li><strong>Workflow shapes</strong><span>Sequential, parallel, conditional and iterative graphs.</span></li><li><strong>Tools and MCP</strong><span>ToolNode, tool calling and MCP chatbots.</span></li><li><strong>Persistence and streaming</strong><span>Checkpointing so a chatbot can resume where it stopped.</span></li><li><strong>Chatbot in seven variants</strong><span>Vanilla to streaming, threads, tools, database, MCP and RAG.</span></li><li><strong>Human in the loop and subgraphs</strong><span>Approval pauses with interrupt and Command, shared and separate state.</span></li><li><strong>Memory</strong><span>Short-term trimming and summarization, long-term memory with Postgres.</span></li></ul></details>
+<p class="roadmap-link"><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph" target="_blank" rel="noopener noreferrer">Code</a></p></div></li><li class="current"><span class="roadmap-dot"></span><div><p class="roadmap-status">December 2026</p><h3>Observability for reliable agents</h3><p>LangSmith tracing across RAG iterations, so failures are seen in the run instead of guessed at.</p>
+<details class="learn-expand"><summary>Show topics</summary><ul><li><strong>LangSmith tracing</strong><span>Simple calls, sequential chains, agents and LangGraph runs.</span></li><li><strong>RAG iterations V1 to V4</strong><span>Traced helpers, FAISS index caching and fingerprint keys.</span></li><li><strong>Vector DB basics</strong><span>Cosine similarity from scratch.</span></li></ul></details>
+<p class="roadmap-link"><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangSmith" target="_blank" rel="noopener noreferrer">Code</a></p></div></li></ol></div></section>
 
     <section id="projects" class="section">
       <div class="container">
@@ -244,30 +246,6 @@
             </div>
           </div>
 
-        </div>
-      </div>
-    </section>
-
-    <section id="writing" class="section">
-      <div class="container">
-        <h2 class="section-title">Writing</h2>
-        <p class="section-intro">Learning in public, one topic at a time. Posts live on LinkedIn for now.</p>
-        <div class="writing-list">
-          <article class="writing-entry">
-            <div class="writing-meta"><time datetime="2026-12">December 2026</time><span class="maturity-label">Published</span></div>
-            <h3><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">Word2Vec and how word vectors carry meaning</a></h3>
-            <p>First learning-in-public post. How embeddings place similar words near each other and why that idea sits under modern retrieval systems.</p>
-          </article>
-          <article class="writing-entry">
-            <div class="writing-meta"><time datetime="2026-12">December 2026</time><span class="maturity-label">Learning notes</span></div>
-            <h3><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">LangGraph state and checkpointing</a></h3>
-            <p>Notes on graph state, reducers and checkpointed runs. What persistence really saves and where shared state can lose updates.</p>
-          </article>
-          <article class="writing-entry">
-            <div class="writing-meta"><time datetime="2026-12">December 2026</time><span class="maturity-label">In progress</span></div>
-            <h3><a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer">RAG and LLM evals</a></h3>
-            <p>Working notes on retrieval quality, Self-RAG patterns and guardrails. How to measure a RAG system before trusting it.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -456,6 +434,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=20261210-2215"></script>
+  <script src="js/main.js?v=20261211-1350"></script>
 </body>
 </html>

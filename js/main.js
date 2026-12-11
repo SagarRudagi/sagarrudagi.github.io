@@ -408,3 +408,20 @@ function closeCertificateOverlay() {
   });
   apply('all');
 })();
+
+
+// Recent learning strip: rotate every 5 seconds, pause on hover or focus
+(function(){
+  var strip=document.querySelector('.recent-strip'); if(!strip) return;
+  var slides=Array.from(strip.querySelectorAll('.recent-slide')); if(!slides.length) return;
+  var i=0, timer=null;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){ i=(n+slides.length)%slides.length; slides.forEach(function(el,j){ el.classList.toggle('is-active', j===i); }); }
+  function start(){ if(reduced||timer) return; timer=setInterval(function(){ show(i+1); },5000); }
+  function stop(){ clearInterval(timer); timer=null; }
+  strip.querySelector('.recent-prev').addEventListener('click',function(){ show(i-1); });
+  strip.querySelector('.recent-next').addEventListener('click',function(){ show(i+1); });
+  strip.addEventListener('mouseenter',stop); strip.addEventListener('mouseleave',start);
+  strip.addEventListener('focusin',stop); strip.addEventListener('focusout',start);
+  show(0); start();
+})();
