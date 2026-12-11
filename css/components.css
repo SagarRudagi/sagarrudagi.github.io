@@ -223,3 +223,8 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .contact-group:hover{box-shadow:none;transform:translateY(-2px)}
 .contact-link:hover{box-shadow:none;transform:translateY(-2px)}
 .stack-line,.status-label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* Middle whitespace: more air, same fonts and scale */
+.section{padding:64px 0}
+.card{padding:22px}
+.section-title{margin:0 0 32px 0}
