@@ -10,6 +10,8 @@
 .card.project:hover .tap-indicator,.card.project:focus-visible .tap-indicator,.experience-card:hover .tap-indicator,.experience-card:focus-visible .tap-indicator,#certificates .card:hover .tap-indicator,#certificates .card:focus-visible .tap-indicator{opacity:1;transform:translate(0,0)}
 .expand-icon{float:right;font-size:1.2rem;color:var(--accent);transition:transform 0.3s ease}
 .card h3{margin:0 0 8px 0;font-size:1.1rem}
+.card.project h3{font-size:1.3rem;line-height:1.25;color:#fff;font-weight:700}
+.card-eyebrow{margin:0 0 6px;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tag{background:rgba(255,255,255,0.05);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:11px;border:1px solid rgba(255,255,255,0.12);transition:all 0.2s ease}
 .tag:hover{background:rgba(0,255,136,0.15);border-color:rgba(0,255,136,0.4)}
