@@ -268,3 +268,10 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .recent-track{display:flex;transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform}
 .recent-slide{display:flex;flex:0 0 100%;min-width:0}
 @media(prefers-reduced-motion:reduce){.recent-track{transition:none}}
+
+/* Recent strip: fixed label and arrows, topic slides in clipped viewport */
+.recent-strip{display:flex;align-items:center;gap:18px;padding:16px 18px}
+.recent-strip>.recent-label{position:relative;z-index:3;flex-shrink:0;background:var(--bg);padding-right:4px}
+.recent-viewport{flex:1;min-width:0;overflow:hidden;position:relative;z-index:1}
+.recent-controls{position:relative;right:auto;top:auto;transform:none;z-index:3;flex-shrink:0;background:var(--bg);padding-left:8px}
+.recent-slide{padding-right:12px;box-sizing:border-box}
