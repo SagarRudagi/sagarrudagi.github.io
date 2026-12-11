@@ -263,3 +263,8 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .recent-slide time{color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
 .recent-controls{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;gap:6px}
 .recent-controls button{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--text);width:30px;height:30px;border-radius:50%;font-size:1.1rem;line-height:1}
+
+/* Recent strip: smooth slide */
+.recent-track{display:flex;transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform}
+.recent-slide{display:flex;flex:0 0 100%;min-width:0}
+@media(prefers-reduced-motion:reduce){.recent-track{transition:none}}

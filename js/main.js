@@ -416,7 +416,7 @@ function closeCertificateOverlay() {
   var slides=Array.from(strip.querySelectorAll('.recent-slide')); if(!slides.length) return;
   var i=0, timer=null;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(n){ i=(n+slides.length)%slides.length; slides.forEach(function(el,j){ el.classList.toggle('is-active', j===i); }); }
+  var track=strip.querySelector('.recent-track'); function show(n){ i=(n+slides.length)%slides.length; track.style.transform='translateX(-'+(i*100)+'%)'; slides.forEach(function(el,j){ el.classList.toggle('is-active', j===i); el.setAttribute('aria-hidden', String(j!==i)); }); }
   function start(){ if(reduced||timer) return; timer=setInterval(function(){ show(i+1); },5000); }
   function stop(){ clearInterval(timer); timer=null; }
   strip.querySelector('.recent-prev').addEventListener('click',function(){ show(i-1); });
