@@ -410,18 +410,40 @@ function closeCertificateOverlay() {
 })();
 
 
-// Recent learning strip: rotate every 5 seconds, pause on hover or focus
+// Recent learning strip: seamless loop, rotate every 5 seconds, pause on hover or focus
 (function(){
   var strip=document.querySelector('.recent-strip'); if(!strip) return;
+  var track=strip.querySelector('.recent-track');
   var slides=Array.from(strip.querySelectorAll('.recent-slide')); if(!slides.length) return;
+  track.appendChild(slides[0].cloneNode(true));
   var i=0, timer=null;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var track=strip.querySelector('.recent-track'); function show(n){ i=(n+slides.length)%slides.length; track.style.transform='translateX(-'+(i*100)+'%)'; slides.forEach(function(el,j){ el.classList.toggle('is-active', j===i); el.setAttribute('aria-hidden', String(j!==i)); }); }
-  function start(){ if(reduced||timer) return; timer=setInterval(function(){ show(i+1); },5000); }
+  function go(n){
+    i=n;
+    track.style.transition='';
+    track.style.transform='translateX(-'+(i*100)+'%)';
+    if(i===slides.length){
+      setTimeout(function(){
+        track.style.transition='none';
+        i=0;
+        track.style.transform='translateX(0)';
+      },700);
+    }
+  }
+  function next(){ go(i+1); }
+  function prev(){
+    if(i===0){
+      track.style.transition='none';
+      i=slides.length;
+      track.style.transform='translateX(-'+(i*100)+'%)';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ go(i-1); }); });
+    } else go(i-1);
+  }
+  function start(){ if(reduced||timer) return; timer=setInterval(next,5000); }
   function stop(){ clearInterval(timer); timer=null; }
-  strip.querySelector('.recent-prev').addEventListener('click',function(){ show(i-1); });
-  strip.querySelector('.recent-next').addEventListener('click',function(){ show(i+1); });
+  strip.querySelector('.recent-prev').addEventListener('click',prev);
+  strip.querySelector('.recent-next').addEventListener('click',next);
   strip.addEventListener('mouseenter',stop); strip.addEventListener('mouseleave',start);
   strip.addEventListener('focusin',stop); strip.addEventListener('focusout',start);
-  show(0); start();
+  start();
 })();
