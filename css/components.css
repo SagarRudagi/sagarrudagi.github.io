@@ -210,3 +210,16 @@
 .card.project,.experience-card,.cert-card{cursor:pointer}
 
 [hidden]{display:none!important}
+
+/* Design polish: typography, rhythm, quiet borders */
+h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
+.section-title{letter-spacing:-.02em}
+.card p{margin:0 0 10px}
+.card-grid,.now-grid{gap:18px}
+.card{box-shadow:none;border:1px solid rgba(255,255,255,.08)}
+.card:hover{box-shadow:none;border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.project-modal-content,.experience-modal-content,.cert-card.expanded{box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1)}
+.project-modal .project-links a,.project-modal .project-links a:hover{box-shadow:none}
+.contact-group:hover{box-shadow:none;transform:translateY(-2px)}
+.contact-link:hover{box-shadow:none;transform:translateY(-2px)}
+.stack-line,.status-label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
