@@ -44,8 +44,7 @@ document.querySelectorAll('.site-nav a[href^="#"]').forEach(function(a){
     entries.forEach(function(entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-      } else {
-        entry.target.classList.remove('visible');
+        observer.unobserve(entry.target);
       }
     });
   }, observerOptions);
@@ -603,4 +602,43 @@ function closeCertificateOverlay() {
   strip.addEventListener('mouseenter',stop); strip.addEventListener('mouseleave',start);
   strip.addEventListener('focusin',stop); strip.addEventListener('focusout',start);
   start();
+})();
+
+// Active nav state: highlight the section in view on the homepage,
+// and Work on the archive page.
+(function(){
+  var links=Array.from(document.querySelectorAll('.site-nav a'));
+  if(!links.length) return;
+  function setActive(link){
+    links.forEach(function(a){
+      var on=a===link;
+      a.classList.toggle('is-active',on);
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }
+  if(/projects\.html$/.test(location.pathname)){
+    setActive(links.find(function(a){return /#projects$/.test(a.getAttribute('href'));}));
+    return;
+  }
+  var pairs=links.map(function(a){
+    var href=a.getAttribute('href')||'';
+    var id=href.charAt(0)==='#'?href.slice(1):null;
+    return id?{link:a,section:document.getElementById(id)}:null;
+  }).filter(function(x){return x&&x.section;});
+  if(!pairs.length||!('IntersectionObserver' in window)) return;
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+      var pair=pairs.find(function(x){return x.section===entry.target;});
+      if(pair) setActive(pair.link);
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  pairs.forEach(function(x){observer.observe(x.section);});
+  // The short final section may never reach the observer band,
+  // so mark it active when the page is scrolled to the bottom.
+  window.addEventListener('scroll',function(){
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
+      setActive(pairs[pairs.length-1].link);
+    }
+  },{passive:true});
 })();
