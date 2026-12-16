@@ -23,7 +23,7 @@
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;700&display=swap' rel='stylesheet'>
   <link rel="stylesheet" href="css/base.css?v=20261211-1414">
   <link rel="stylesheet" href="css/layout.css?v=20261211-1414">
-  <link rel="stylesheet" href="css/components.css?v=20261215-2316">
+  <link rel="stylesheet" href="css/components.css?v=20261215-2333">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -105,7 +105,7 @@
         <h2 class="section-title">Selected Work</h2>
         <div class="selected-grid">
 
-          <article class="card project project-wide" data-title="Movie Recommender System" data-description="<li>Indexed <strong>22,998 titles</strong> from five catalogs into persisted <strong>FAISS</strong> vector stores for sub-second similarity search</li><li>Built an <strong>Ollama</strong> embedding pipeline with L2-normalized vectors</li><li>Replaced an O(N) per-item loop with a single-query embed plus FAISS search, eliminating about 23k model calls and cutting preparation from minutes to seconds</li><li>Streamlit frontend for searching similar titles</li>" data-tech="FAISS,Ollama,Streamlit,Python,Vector Search" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/Movie-Recommender-System"}]'>
+          <article class="card project project-wide" data-title="Movie Recommender System" data-description="<li>Indexed <strong>22,998 titles</strong> from five catalogs into persisted <strong>FAISS</strong> vector stores for sub-second similarity search</li><li>Built an <strong>Ollama</strong> embedding pipeline with L2-normalized vectors</li><li>Streamlit frontend for searching similar titles</li>" data-tech="FAISS,Ollama,Streamlit,Python,Vector Search" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/Movie-Recommender-System"}]' data-highlights="22,998|titles indexed;Sub-second|similarity search;Minutes to seconds|preparation" data-decision="Replaced an O(N) per-item loop with a single-query embed plus FAISS search, eliminating about 23k model calls and cutting preparation from minutes to seconds.">
             <p class="card-eyebrow">AI · Vector Search</p>
             <h3>Movie Recommender System</h3>
             <p class="outcome">Semantic movie search over five catalogs with local embeddings</p>
@@ -138,7 +138,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Movie-Recommender-System" target="_blank" rel="noopener noreferrer">Code</a><button type="button" class="details-btn" aria-label="View details for Movie Recommender System">Details</button></div>
           </article>
 
-          <article class="card project" data-title="Quora Question Pairs" data-description="<li>Identified duplicate questions on Quora using feature engineering and multiple ML models</li><li>Compared classical models including <strong>XGBoost</strong> ensembles</li><li>Implemented <strong>LSTM networks</strong> for a deep learning approach</li><li>Achieved <strong>79.29% accuracy</strong></li>" data-tech="NLP,NLTK,Spacy,XGBoost,TensorFlow,LSTM" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/QuoraQuestionPairs"}]'>
+          <article class="card project" data-title="Quora Question Pairs" data-description="<li>Identified duplicate questions on Quora using feature engineering and multiple ML models</li><li>Compared classical models including <strong>XGBoost</strong> ensembles</li><li>Implemented <strong>LSTM networks</strong> for a deep learning approach</li><li>Achieved <strong>79.29% accuracy</strong></li>" data-tech="NLP,NLTK,Spacy,XGBoost,TensorFlow,LSTM" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/QuoraQuestionPairs"}]' data-highlights="79.29%|accuracy;XGBoost + LSTM|classical and deep compared">
             <p class="card-eyebrow">NLP · Machine Learning</p>
             <h3>Quora Question Pairs</h3>
             <p class="outcome">Spotting duplicate questions before they split answers</p>
@@ -149,7 +149,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/QuoraQuestionPairs" target="_blank" rel="noopener noreferrer">Code</a><button type="button" class="details-btn" aria-label="View details for Quora Question Pairs">Details</button></div>
           </article>
 
-          <article class="card project" data-title="PDF Chatbot with Tools and Memory" data-description="<li>Per-thread PDF upload indexed into a thread-specific in-memory <strong>FAISS</strong> store</li><li><strong>LangGraph</strong> routing between the model and a ToolNode for document search, web search, calculator or stock tools</li><li><strong>SQLite checkpointing</strong> by thread ID restores past conversations</li><li>Streamlit UI with streamed responses and tool activity</li>" data-tech="LangGraph,LangChain,FAISS,OpenAI,SQLite,Streamlit" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Projects/Chatbot/RAG"}]'>
+          <article class="card project" data-title="PDF Chatbot with Tools and Memory" data-description="<li>Per-thread PDF upload indexed into a thread-specific in-memory <strong>FAISS</strong> store</li><li><strong>LangGraph</strong> routing between the model and a ToolNode for document search, web search, calculator or stock tools</li><li><strong>SQLite checkpointing</strong> by thread ID restores past conversations</li><li>Streamlit UI with streamed responses and tool activity</li>" data-tech="LangGraph,LangChain,FAISS,OpenAI,SQLite,Streamlit" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Projects/Chatbot/RAG"}]' data-highlights="Per-thread|FAISS store;ToolNode|document, web, calculator, stocks;SQLite|restores conversations" data-flow="PDF upload → FAISS index → LangGraph routing → tools or answer → Streamlit">
             <p class="card-eyebrow">AI Agents</p>
             <h3>PDF Chatbot with Tools and Memory</h3>
             <p class="outcome">Per-thread document retrieval with persistent conversations</p>
@@ -175,7 +175,7 @@
                data-location="Irving, TX"
                data-period="May 2024 — Present"
                data-tech="Python · Jenkins · Grafana · SQL · Ansible · Selenium"
-               data-description="<li>Deployed Grafana monitoring through Python scripts for application health, mitigating major incidents and eliminating downtime without customer impact</li><li>Installed Jenkins pipelines, Ansible fixes and auto-start scripts so patching restarts run with zero-touch recovery and no onshore dependency</li><li>Automated ticket workflows with Selenium for production-grade auditable access management</li><li>Built re-ingestion logic for multi-vendor telecom data streams, resolving anomalies during multi-source transfers and improving KPI accuracy</li><li>Developed a Python load-aware workload scheduler that offloads file-processing jobs to underutilized Linux servers</li><li>Authored Confluence runbooks and task plans that cut triage and handoff delays</li>">
+               data-description="<li>Deployed Grafana monitoring through Python scripts for application health, mitigating major incidents and eliminating downtime without customer impact</li><li>Installed Jenkins pipelines, Ansible fixes and auto-start scripts so patching restarts run with zero-touch recovery and no onshore dependency</li><li>Automated ticket workflows with Selenium for production-grade auditable access management</li><li>Built re-ingestion logic for multi-vendor telecom data streams, resolving anomalies during multi-source transfers and improving KPI accuracy</li><li>Developed a Python load-aware workload scheduler that offloads file-processing jobs to underutilized Linux servers</li><li>Authored Confluence runbooks and task plans that cut triage and handoff delays</li>" data-highlights="Zero-touch|patching recovery;No customer impact|major incidents mitigated;Multi-vendor|telecom data" data-groups="Reliability and Automation:0,1,2;Data and Systems:3,4;Operations:5">
             <div class="meta">May 2024 — Present<br>Irving, TX</div>
             <div>
               <h3>Software Engineer — Prodapt (Client: Verizon)</h3>
@@ -214,7 +214,7 @@
                data-location="Bangalore, India"
                data-period="Jan 2021 — Jul 2021"
                data-tech="Redshift · Athena · MySQL · Jenkins"
-               data-description="<li>Improved data accuracy by <strong>60%</strong> by restructuring Oracle data with MySQL</li><li>Cut validation time from <strong>10 hours a day to seconds</strong> with automated Python data-quality checks</li><li>Migrated on-prem data to AWS Redshift for large-scale analytical workloads</li><li>Ran CI/CD for validated datasets with CodeBuild, CodePipeline and Jenkins</li>">
+               data-description="<li>Improved data accuracy by <strong>60%</strong> by restructuring Oracle data with MySQL</li><li>Cut validation time from <strong>10 hours a day to seconds</strong> with automated Python data-quality checks</li><li>Migrated on-prem data to AWS Redshift for large-scale analytical workloads</li><li>Ran CI/CD for validated datasets with CodeBuild, CodePipeline and Jenkins</li>" data-highlights="60%|data accuracy gain;10 hours a day to seconds|validation time" data-groups="Data Quality:0,1;Cloud and Delivery:2,3">
             <div class="meta">Jan 2021 — Jul 2021<br>Bangalore, India</div>
             <div>
               <h3>Data Insights & Analytics Engineer — TE Connectivity</h3>
@@ -404,34 +404,34 @@
 
   <div id="projectModal" class="project-modal" role="dialog" aria-labelledby="projectModalTitle" aria-hidden="true">
     <div class="project-modal-content">
-      <button class="project-modal-close" aria-label="Close project details" onclick="closeProjectModal()">✕</button>
-      <h2 id="projectModalTitle"></h2>
-      <p class="full-description"></p>
-      <div class="tech-stack">
-        <h4>Tech Stack</h4>
-        <div id="modalTechTags" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="sheet-head">
+        <div class="sheet-head-main">
+          <p class="sheet-eyebrow" id="projectModalEyebrow"></p>
+          <h2 id="projectModalTitle"></h2>
+          <p class="sheet-outcome" id="projectModalOutcome"></p>
+        </div>
+        <button class="project-modal-close" aria-label="Close project details" onclick="closeProjectModal()">✕</button>
       </div>
-      <div class="project-links" id="modalLinks"></div>
+      <div class="sheet-body" id="projectModalBody"></div>
+      <div class="sheet-foot" id="modalLinks"></div>
     </div>
   </div>
 
   <div id="experienceModal" class="experience-modal" role="dialog" aria-labelledby="experienceModalTitle" aria-hidden="true">
     <div class="experience-modal-content">
-      <button class="experience-modal-close" aria-label="Close experience details" onclick="closeExperienceModal()">✕</button>
-      <h2 id="experienceModalTitle"></h2>
-      <div class="experience-meta">
-        <div class="experience-company" id="modalCompany"></div>
-        <div class="experience-location" id="modalLocation"></div>
-        <div class="experience-period" id="modalPeriod"></div>
+      <div class="sheet-head">
+        <div class="sheet-head-main">
+          <h2 id="experienceModalTitle"></h2>
+          <p class="sheet-company" id="modalCompany"></p>
+          <p class="sheet-meta" id="modalMeta"></p>
+        </div>
+        <button class="experience-modal-close" aria-label="Close experience details" onclick="closeExperienceModal()">✕</button>
       </div>
-      <div class="experience-description" id="modalDescription"></div>
-      <div class="tech-stack">
-        <h4>Technologies Used</h4>
-        <div id="modalExpTech" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-      </div>
+      <div class="sheet-body" id="experienceModalBody"></div>
+      <div class="sheet-foot" id="experienceModalFoot"></div>
     </div>
   </div>
 
-  <script src="js/main.js?v=20261215-2316"></script>
+  <script src="js/main.js?v=20261215-2333"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;700&display=swap' rel='stylesheet'>
   <link rel="stylesheet" href="css/base.css?v=20261211-1414">
   <link rel="stylesheet" href="css/layout.css?v=20261211-1414">
-  <link rel="stylesheet" href="css/components.css?v=20261215-2316">
+  <link rel="stylesheet" href="css/components.css?v=20261215-2333">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,7 +83,7 @@
         </div>
         <p class="filter-status" aria-live="polite"></p>
         <div class="card-grid" id="all-projects-grid">
-          <article class="card project" data-category="cv" data-title="Blind Vision" data-description="<li>On-device object detection for visually impaired users using <strong>YOLO</strong> on a <strong>Raspberry Pi</strong></li><li>Real-time audio alerts with <strong>GPS tracking</strong></li><li>Emergency <strong>SMS SOS</strong> messaging</li><li>Caretaker web app for monitoring</li>" data-tech="Python,Computer Vision,YOLO,OpenCV,Raspberry Pi,IoT" data-links='[]'>
+          <article class="card project" data-category="cv" data-title="Blind Vision" data-description="<li>On-device object detection for visually impaired users using <strong>YOLO</strong> on a <strong>Raspberry Pi</strong></li><li>Real-time audio alerts with <strong>GPS tracking</strong></li><li>Emergency <strong>SMS SOS</strong> messaging</li><li>Caretaker web app for monitoring</li>" data-tech="Python,Computer Vision,YOLO,OpenCV,Raspberry Pi,IoT" data-links='[]' data-highlights="Real-time|audio alerts;GPS + SMS|tracking and SOS;On-device|Raspberry Pi">
             <p class="card-eyebrow">Computer Vision</p>
             <h3>Blind Vision</h3>
             <p class="outcome">On-device object detection that speaks what it sees</p>
@@ -253,17 +253,19 @@
 
   <div id="projectModal" class="project-modal" role="dialog" aria-labelledby="projectModalTitle" aria-hidden="true">
     <div class="project-modal-content">
-      <button class="project-modal-close" aria-label="Close project details" onclick="closeProjectModal()">✕</button>
-      <h2 id="projectModalTitle"></h2>
-      <p class="full-description"></p>
-      <div class="tech-stack">
-        <h4>Tech Stack</h4>
-        <div id="modalTechTags" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="sheet-head">
+        <div class="sheet-head-main">
+          <p class="sheet-eyebrow" id="projectModalEyebrow"></p>
+          <h2 id="projectModalTitle"></h2>
+          <p class="sheet-outcome" id="projectModalOutcome"></p>
+        </div>
+        <button class="project-modal-close" aria-label="Close project details" onclick="closeProjectModal()">✕</button>
       </div>
-      <div class="project-links" id="modalLinks"></div>
+      <div class="sheet-body" id="projectModalBody"></div>
+      <div class="sheet-foot" id="modalLinks"></div>
     </div>
   </div>
 
-  <script src="js/main.js?v=20261215-2316"></script>
+  <script src="js/main.js?v=20261215-2333"></script>
 </body>
 </html>

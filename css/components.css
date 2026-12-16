@@ -288,3 +288,52 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 /* Certificate overlay: same origin-aware scale as the other modals */
 .cert-overlay-card{transform:scale(0.85);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}
 .cert-overlay-card.is-open{transform:scale(1)}
+
+/* Proof-first structured sheet: project and experience modals.
+   Fixed header and footer, scrolling body between them, green as accent only.
+   Origin-aware scale and timing above are untouched. */
+.project-modal-content,.experience-modal-content{padding:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sheet-head{display:flex;gap:16px;align-items:flex-start;padding:22px 28px 16px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.sheet-head-main{flex:1;min-width:0}
+.sheet-head .project-modal-close,.sheet-head .experience-modal-close{position:static;flex-shrink:0;width:36px;height:36px;font-size:1.4rem}
+.sheet-eyebrow{margin:0 0 6px;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.project-modal .sheet-head h2,.experience-modal .sheet-head h2{margin:0;color:var(--text);font-size:1.55rem;line-height:1.2;padding-right:0}
+.sheet-outcome{margin:6px 0 0;color:var(--muted);font-size:.98rem}
+.sheet-company{margin:6px 0 0;color:var(--text);font-weight:600}
+.sheet-meta{margin:2px 0 0;color:var(--muted);font-size:.9rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.sheet-body{overflow-y:auto;padding:20px 28px 24px;min-height:0}
+.sheet-foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 28px;border-top:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.sheet-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;background:#00FF88;color:#111111;border:1px solid #00FF88;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
+.sheet-btn:hover{background:transparent;color:#00FF88;opacity:1}
+.sheet-btn-quiet{background:transparent;color:#00FF88;border-color:rgba(0,255,136,.45)}
+.sheet-btn-quiet:hover{background:rgba(0,255,136,.1)}
+.sheet-private{color:var(--muted);font-size:.9rem;border:1px dashed rgba(255,255,255,.25);padding:6px 12px;border-radius:6px}
+.sheet-proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden;margin:0 0 22px}
+.sheet-proof-cell{background:#1d1d1d;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.sheet-proof-value{color:var(--accent);font-weight:700;font-size:1.05rem;line-height:1.25}
+.sheet-proof-label{color:var(--muted);font-size:.82rem;line-height:1.35}
+.sheet-section{margin:0 0 20px}
+.sheet-section:last-child{margin-bottom:0}
+.sheet-label{margin:0 0 10px;color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.sheet-bullets{list-style:none;margin:0;padding:0;color:var(--muted);line-height:1.6}
+.sheet-bullets li{margin-bottom:8px;padding-left:20px;position:relative}
+.sheet-bullets li:last-child{margin-bottom:0}
+.sheet-bullets li::before{content:'▹';position:absolute;left:0;color:var(--accent);font-weight:700}
+.sheet-bullets strong,.sheet-overview strong{color:var(--text);font-weight:600}
+.sheet-overview{margin:0;color:var(--muted);line-height:1.65}
+.sheet-decision{margin:0;color:var(--text);line-height:1.6;border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;background:rgba(255,255,255,.02)}
+.sheet-flow{margin:0;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px 16px}
+.sheet-body .arch-diagram{margin:0}
+.sheet-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sheet-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.04);color:var(--muted);padding:5px 11px;border-radius:999px;font-size:.8rem;border:1px solid rgba(255,255,255,.12)}
+@media(max-width:640px){
+  .project-modal,.experience-modal{padding:12px}
+  .sheet-head{padding:18px 18px 14px}
+  .sheet-body{padding:16px 18px 20px}
+  .sheet-foot{padding:12px 18px}
+  .project-modal .sheet-head h2,.experience-modal .sheet-head h2{font-size:1.3rem}
+  .sheet-proof{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+  .sheet-proof-cell{padding:11px 12px}
+  .sheet-proof-value{font-size:.95rem}
+}
+.sheet-gh{flex-shrink:0;display:block}

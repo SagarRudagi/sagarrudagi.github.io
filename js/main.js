@@ -130,50 +130,134 @@ function setModalOrigin(content, source) {
   content.style.transition = '';
 }
 
-// Project card click handlers
-function openProjectModal(projectCard) {
-  const modal = document.getElementById('projectModal');
-  const title = projectCard.getAttribute('data-title');
-  const description = projectCard.getAttribute('data-description');
-  const tech = projectCard.getAttribute('data-tech');
-  const links = JSON.parse(projectCard.getAttribute('data-links') || '[]');
-  
-  // Populate modal
-  document.getElementById('projectModalTitle').textContent = title;
-  document.querySelector('.project-modal-content .full-description').innerHTML = '<ul>' + description + '</ul>';
-  
-  // Populate tech stack
-  const techTagsContainer = document.getElementById('modalTechTags');
-  techTagsContainer.innerHTML = '';
-  tech.split(',').forEach(t => {
-    const tag = document.createElement('span');
-    tag.className = 'tag';
-    tag.textContent = t.trim();
-    techTagsContainer.appendChild(tag);
+// Proof-first structured sheet helpers, shared by project and experience modals.
+// Sections are conditional: rich where the data is rich, short where it is thin,
+// and never an empty heading.
+function sheetEl(tag, cls, text) {
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+function sheetText(card, sel) {
+  var n = card.querySelector(sel);
+  return n ? n.textContent.trim().replace(/\s+/g, ' ') : '';
+}
+function sheetItems(description) {
+  var ul = document.createElement('ul');
+  ul.innerHTML = description || '';
+  return Array.prototype.map.call(ul.querySelectorAll('li'), function(li){ return li.innerHTML; });
+}
+function sheetSection(body, label) {
+  var s = sheetEl('section', 'sheet-section');
+  if(label) s.appendChild(sheetEl('h3', 'sheet-label', label));
+  body.appendChild(s);
+  return s;
+}
+function sheetBullets(items) {
+  var ul = sheetEl('ul', 'sheet-bullets');
+  items.forEach(function(html){ var li = document.createElement('li'); li.innerHTML = html; ul.appendChild(li); });
+  return ul;
+}
+// Highlights are "value|label;value|label". Without curated highlights, a
+// card metric line still becomes proof cells, so real numbers are not lost.
+function sheetProof(body, highlights, metricLine) {
+  var cells = [];
+  if(highlights) {
+    cells = highlights.split(';').map(function(c){
+      var p = c.split('|'); return { value: (p[0]||'').trim(), label: (p[1]||'').trim() };
+    }).filter(function(c){ return c.value; });
+  } else if(metricLine) {
+    cells = metricLine.split('·').map(function(c){ return { value: c.trim(), label: '' }; })
+      .filter(function(c){ return c.value; });
+  }
+  if(!cells.length) return;
+  var strip = sheetEl('div', 'sheet-proof');
+  cells.forEach(function(c){
+    var cell = sheetEl('div', 'sheet-proof-cell');
+    cell.appendChild(sheetEl('span', 'sheet-proof-value', c.value));
+    if(c.label) cell.appendChild(sheetEl('span', 'sheet-proof-label', c.label));
+    strip.appendChild(cell);
   });
-  
-  // Populate links
-  const linksContainer = document.getElementById('modalLinks');
-  linksContainer.innerHTML = '';
-  links.forEach(link => {
-    const a = document.createElement('a');
-    a.href = link.url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = link.text;
-    linksContainer.appendChild(a);
-  });
-  
-  // Show modal, growing from the clicked card
-  setModalOrigin(modal.querySelector('.project-modal-content'), projectCard);
+  body.appendChild(strip);
+}
+function sheetStack(body, label, tech) {
+  var items = (tech || '').split(/[·,]/).map(function(t){ return t.trim(); }).filter(Boolean);
+  if(!items.length) return;
+  var s = sheetSection(body, label);
+  var row = sheetEl('div', 'sheet-chips');
+  items.forEach(function(t){ row.appendChild(sheetEl('span', 'sheet-chip', t)); });
+  s.appendChild(row);
+}
+function sheetOpen(modal, contentSel, card, closeSel) {
+  var body = modal.querySelector('.sheet-body');
+  if(body) body.scrollTop = 0;
+  setModalOrigin(modal.querySelector(contentSel), card);
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   currentModal = modal;
-  
-  // Set up close button focus
-  const closeBtn = modal.querySelector('.project-modal-close');
-  if(closeBtn) closeBtn.focus();
+  var closeBtn = modal.querySelector(closeSel);
+  if(closeBtn) setTimeout(function(){ closeBtn.focus(); }, 150);
+}
+
+// Project card click handlers
+function openProjectModal(projectCard) {
+  const modal = document.getElementById('projectModal');
+  const links = JSON.parse(projectCard.getAttribute('data-links') || '[]');
+  const items = sheetItems(projectCard.getAttribute('data-description'));
+  const eyebrow = sheetText(projectCard, '.card-eyebrow');
+  const status = sheetText(projectCard, '.status-label');
+
+  document.getElementById('projectModalTitle').textContent = projectCard.getAttribute('data-title');
+  document.getElementById('projectModalEyebrow').textContent =
+    [eyebrow, status].filter(Boolean).join('  ·  ');
+  document.getElementById('projectModalOutcome').textContent = sheetText(projectCard, '.outcome');
+
+  const body = document.getElementById('projectModalBody');
+  body.innerHTML = '';
+  sheetProof(body, projectCard.getAttribute('data-highlights'), sheetText(projectCard, '.metric-line'));
+
+  if(items.length > 1) {
+    sheetSection(body, 'How it works').appendChild(sheetBullets(items));
+  } else if(items.length === 1) {
+    var p = sheetEl('p', 'sheet-overview');
+    p.innerHTML = items[0];
+    sheetSection(body, 'Overview').appendChild(p);
+  }
+
+  const decision = projectCard.getAttribute('data-decision');
+  if(decision) {
+    sheetSection(body, 'Key decision').appendChild(sheetEl('p', 'sheet-decision', decision));
+  }
+
+  const svg = projectCard.querySelector('svg.arch-diagram');
+  const flow = projectCard.getAttribute('data-flow');
+  if(svg) {
+    var clone = svg.cloneNode(true);
+    clone.removeAttribute('id');
+    sheetSection(body, 'Architecture').appendChild(clone);
+  } else if(flow) {
+    sheetSection(body, 'Architecture').appendChild(sheetEl('p', 'sheet-flow', flow));
+  }
+
+  sheetStack(body, 'Stack', projectCard.getAttribute('data-tech'));
+
+  const foot = document.getElementById('modalLinks');
+  foot.innerHTML = '';
+  if(links.length) {
+    links.forEach(function(link){
+      const a = sheetEl('a', 'sheet-btn');
+      a.href = link.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', 'View code for ' + projectCard.getAttribute('data-title') + ' on GitHub');
+      a.innerHTML = '<svg class="sheet-gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span>';
+      foot.appendChild(a);
+    });
+  } else {
+    foot.appendChild(sheetEl('span', 'sheet-private', sheetText(projectCard, '.private-label') || 'Private project'));
+  }
+
+  sheetOpen(modal, '.project-modal-content', projectCard, '.project-modal-close');
 }
 
 function closeProjectModal() {
@@ -209,42 +293,42 @@ if(projectModal) {
 
 // ===== EXPERIENCE MODAL FUNCTIONS =====
 function openExperienceModal(expCard) {
-  const title = expCard.getAttribute('data-title');
-  const company = expCard.getAttribute('data-company');
-  const location = expCard.getAttribute('data-location');
-  const period = expCard.getAttribute('data-period');
-  const tech = expCard.getAttribute('data-tech');
-  const description = expCard.getAttribute('data-description');
-  
   const modal = document.getElementById('experienceModal');
-  
-  // Populate modal
-  document.getElementById('experienceModalTitle').textContent = title;
-  document.getElementById('modalCompany').textContent = company;
-  document.getElementById('modalLocation').textContent = location;
-  document.getElementById('modalPeriod').textContent = period;
-  document.getElementById('modalDescription').innerHTML = '<ul>' + description + '</ul>';
-  
-  // Populate tech stack
-  const techContainer = document.getElementById('modalExpTech');
-  techContainer.innerHTML = '';
-  tech.split(',').forEach(t => {
-    const tag = document.createElement('span');
-    tag.className = 'tech-tag';
-    tag.textContent = t.trim();
-    techContainer.appendChild(tag);
-  });
-  
-  // Show modal, growing from the clicked card
-  setModalOrigin(modal.querySelector('.experience-modal-content'), expCard);
-  modal.classList.add('active');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  currentModal = modal;
-  
-  // Set up close button focus
-  const closeBtn = modal.querySelector('.experience-modal-close');
-  if(closeBtn) closeBtn.focus();
+  const items = sheetItems(expCard.getAttribute('data-description'));
+
+  document.getElementById('experienceModalTitle').textContent = expCard.getAttribute('data-title');
+  document.getElementById('modalCompany').textContent = expCard.getAttribute('data-company');
+  document.getElementById('modalMeta').textContent =
+    [expCard.getAttribute('data-period'), expCard.getAttribute('data-location')].filter(Boolean).join('  ·  ');
+
+  const body = document.getElementById('experienceModalBody');
+  body.innerHTML = '';
+  sheetProof(body, expCard.getAttribute('data-highlights'), '');
+
+  // Long roles are grouped ("Heading:0,1,2;Heading:3,4"); short roles stay flat.
+  const groups = expCard.getAttribute('data-groups');
+  var rendered = false;
+  if(groups) {
+    groups.split(';').forEach(function(g){
+      var p = g.split(':');
+      var picked = (p[1] || '').split(',').map(function(i){ return items[parseInt(i, 10)]; }).filter(Boolean);
+      if(p[0] && picked.length) { sheetSection(body, p[0].trim()).appendChild(sheetBullets(picked)); rendered = true; }
+    });
+  }
+  if(!rendered && items.length) {
+    sheetSection(body, 'What I did').appendChild(sheetBullets(items));
+  }
+
+  sheetStack(body, 'Technologies', expCard.getAttribute('data-tech'));
+
+  const foot = document.getElementById('experienceModalFoot');
+  foot.innerHTML = '';
+  const resume = sheetEl('a', 'sheet-btn sheet-btn-quiet', 'Download Resume');
+  resume.href = 'assets/documents/resume/SagarRudagi_Resume.pdf';
+  resume.setAttribute('download', '');
+  foot.appendChild(resume);
+
+  sheetOpen(modal, '.experience-modal-content', expCard, '.experience-modal-close');
 }
 
 function closeExperienceModal() {
