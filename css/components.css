@@ -39,9 +39,9 @@
 .fade-in-up.visible{opacity:1;transform:translateY(0)}
 .close-btn{background:transparent;border:0;color:var(--muted);font-weight:700;font-size:1.5rem;padding:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;transition:all 0.2s ease}
 .close-btn:hover,.close-btn:focus{color:#00FF88;background:rgba(0,255,136,0.1)}
-.project-modal{position:fixed;inset:0;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;padding:20px;z-index:101;opacity:0;visibility:hidden;transition:opacity 0.3s ease, visibility 0.3s ease}
-.project-modal.active{opacity:1;visibility:visible}
-.project-modal-content{max-width:800px;width:100%;background:var(--panel);border-radius:16px;padding:40px;border:1px solid rgba(0,255,136,0.15);max-height:90vh;overflow-y:auto;transform:scale(0.96);transition:transform 0.3s ease;box-shadow:0 20px 60px rgba(0,255,136,0.2)}
+.project-modal{position:fixed;inset:0;background:rgba(0,0,0,0.78);display:flex;align-items:center;justify-content:center;padding:20px;z-index:101;opacity:0;visibility:hidden;transition:opacity 0.35s ease, visibility 0.4s ease}
+.project-modal.active{opacity:1;visibility:visible;transition:opacity 0.18s ease-out, visibility 0s}
+.project-modal-content{max-width:800px;width:100%;background:var(--panel);border-radius:16px;padding:40px;border:1px solid rgba(0,255,136,0.15);max-height:90vh;overflow-y:auto;transform:scale(0.85);transition:transform 0.4s cubic-bezier(.25,.46,.45,.94);box-shadow:0 20px 60px rgba(0,255,136,0.2)}
 .project-modal.active .project-modal-content{transform:scale(1)}
 .project-modal-close{position:absolute;top:20px;right:20px;background:transparent;border:0;color:var(--muted);font-size:2rem;cursor:pointer;padding:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:all 0.2s ease}
 .project-modal-close:hover{color:#00FF88;background:rgba(0,255,136,0.1)}
@@ -60,9 +60,9 @@
 .project-modal .project-links a:hover::after{transform:translateX(4px)}
 
 /* Experience Modal Styles */
-.experience-modal{position:fixed;inset:0;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;padding:20px;z-index:101;opacity:0;visibility:hidden;transition:opacity 0.3s ease, visibility 0.3s ease}
-.experience-modal.active{opacity:1;visibility:visible}
-.experience-modal-content{max-width:800px;width:100%;background:var(--panel);border-radius:16px;padding:40px;border:1px solid rgba(0,255,136,0.15);max-height:90vh;overflow-y:auto;transform:scale(0.96);transition:transform 0.3s ease;box-shadow:0 20px 60px rgba(0,255,136,0.2);position:relative}
+.experience-modal{position:fixed;inset:0;background:rgba(0,0,0,0.78);display:flex;align-items:center;justify-content:center;padding:20px;z-index:101;opacity:0;visibility:hidden;transition:opacity 0.35s ease, visibility 0.4s ease}
+.experience-modal.active{opacity:1;visibility:visible;transition:opacity 0.18s ease-out, visibility 0s}
+.experience-modal-content{max-width:800px;width:100%;background:var(--panel);border-radius:16px;padding:40px;border:1px solid rgba(0,255,136,0.15);max-height:90vh;overflow-y:auto;transform:scale(0.85);transition:transform 0.4s cubic-bezier(.25,.46,.45,.94);box-shadow:0 20px 60px rgba(0,255,136,0.2);position:relative}
 .experience-modal.active .experience-modal-content{transform:scale(1)}
 .experience-modal-close{position:absolute;top:20px;right:20px;background:transparent;border:0;color:var(--muted);font-size:2rem;cursor:pointer;padding:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:all 0.2s ease}
 .experience-modal-close:hover{color:#00FF88;background:rgba(0,255,136,0.1)}
@@ -285,6 +285,6 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .filter-bar.has-glide .filter-chip:active{transform:none}
 .filter-chip-label{position:relative;z-index:2}
 
-/* Certificate overlay: same subtle origin-aware scale as the other modals */
-.cert-overlay-card{transform:scale(0.96);transition:transform .3s ease}
+/* Certificate overlay: same origin-aware scale as the other modals */
+.cert-overlay-card{transform:scale(0.85);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}
 .cert-overlay-card.is-open{transform:scale(1)}

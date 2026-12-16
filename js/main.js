@@ -102,7 +102,7 @@ function addTapIndicators(selectors){
 
 addTapIndicators(['.card.project','.experience-card','#certificates .card']);
 
-// Origin-aware modals: grow subtly from the card that opened them.
+// Origin-aware modals: grow clearly from the card that opened them.
 // The origin is the source card's centre, expressed in the modal's own
 // coordinates and clamped so the animation can never throw it offscreen.
 // Rects are in zoomed viewport pixels, so divide by the zoom factor
@@ -305,7 +305,7 @@ function expandCertificate(certCard, pdfUrl) {
   // Create expanded overlay
   const overlay = document.createElement('div');
   overlay.className = 'cert-overlay';
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;z-index:102;padding:16px;';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.78);display:flex;align-items:center;justify-content:center;z-index:102;padding:16px;';
   
   const container = document.createElement('div');
   container.className = 'cert-overlay-card';
@@ -390,7 +390,7 @@ function expandCertificate(certCard, pdfUrl) {
     // Shrink back toward the same card, then remove
     container.classList.remove('is-open');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(function(){ if(overlay.parentNode) overlay.remove(); }, reduced ? 0 : 280);
+    setTimeout(function(){ if(overlay.parentNode) overlay.remove(); }, reduced ? 0 : 410);
   };
 }
 
