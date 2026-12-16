@@ -364,3 +364,24 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
   .recent-viewport{grid-column:1/-1;grid-row:2}
   .recent-slide{padding-right:0;gap:4px 14px}
 }
+
+/* Dec 16 follow-on: stacked skills on mobile, Selected Work diagram and buttons */
+.selected-grid .arch-diagram{max-width:640px}
+.arch-flow{display:none}
+.selected-grid .links a{display:inline-flex;align-items:center;gap:7px}
+.selected-grid .links a svg{flex-shrink:0}
+@media(max-width:700px){
+  .selected-grid .arch-diagram{display:none}
+  .arch-flow{display:block;margin:12px 0 4px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:12px 14px}
+  .skills-table-wrap{overflow-x:visible}
+  .skills-table,.skills-table tbody,.skills-table tr,.skills-table th,.skills-table td{display:block;width:100%}
+  .skills-table thead{display:none}
+  .skills-table tbody tr{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .skills-table tbody tr:first-child{padding-top:0}
+  .skills-table th,.skills-table td{padding:0;border-bottom:0}
+  .skills-table tbody th{white-space:normal;margin:0 0 6px;font-size:1rem}
+  .skills-table td:first-of-type{color:var(--text);margin:0 0 4px}
+  .skills-table td:last-child{color:var(--muted);font-size:.92rem}
+  .skills-table tr.skills-learning{border-top:1px dashed rgba(0,255,136,.35)}
+  .skills-table tr.skills-learning td{border-top:0}
+}
