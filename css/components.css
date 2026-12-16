@@ -337,3 +337,30 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
   .sheet-proof-value{font-size:.95rem}
 }
 .sheet-gh{flex-shrink:0;display:block}
+
+/* Dec 16 scoped bundle: mobile nav, recent strip, hero identity,
+   trimmed experience cards, tighter learning rows. */
+.hero-links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.hero-links a{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:.95rem;padding:4px 0}
+.hero-links a:hover{color:var(--accent);opacity:1}
+.hero-links svg{flex-shrink:0}
+.hero-identity{width:100%;margin:2px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:.95rem}
+.experience-card .metric-line{margin:8px 0 2px}
+.experience-compact{padding:16px 22px}
+.experience-compact .exp-bullets{margin-top:6px}
+.roadmap li{padding-bottom:26px}
+.learn-row{position:relative}
+.learn-row .learn-expand{margin:8px 0 0}
+.learn-row .learn-expand summary{padding-right:64px;width:fit-content}
+.learn-row .roadmap-link{position:absolute;top:0;right:0;margin:0}
+@media(max-width:820px){
+  .site-header .container{height:auto;min-height:56px}
+  .site-nav.is-open{border-top:1px solid rgba(255,255,255,.08);margin-top:2px;padding:8px 0 10px}
+}
+@media(max-width:700px){
+  .recent-strip{display:grid;grid-template-columns:1fr auto;gap:10px 14px;padding:14px 16px}
+  .recent-strip>.recent-label{grid-column:1;grid-row:1;align-self:center}
+  .recent-controls{grid-column:2;grid-row:1;padding-left:0}
+  .recent-viewport{grid-column:1/-1;grid-row:2}
+  .recent-slide{padding-right:0;gap:4px 14px}
+}
