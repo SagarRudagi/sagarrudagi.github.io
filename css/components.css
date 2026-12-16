@@ -41,7 +41,7 @@
 .close-btn:hover,.close-btn:focus{color:#00FF88;background:rgba(0,255,136,0.1)}
 .project-modal{position:fixed;inset:0;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;padding:20px;z-index:101;opacity:0;visibility:hidden;transition:opacity 0.3s ease, visibility 0.3s ease}
 .project-modal.active{opacity:1;visibility:visible}
-.project-modal-content{max-width:800px;width:100%;background:var(--panel);border-radius:16px;padding:40px;border:1px solid rgba(0,255,136,0.15);max-height:90vh;overflow-y:auto;transform:scale(0.85);transition:transform 0.3s ease;box-shadow:0 20px 60px rgba(0,255,136,0.2)}
+.project-modal-content{max-width:800px;width:100%;background:var(--panel);border-radius:16px;padding:40px;border:1px solid rgba(0,255,136,0.15);max-height:90vh;overflow-y:auto;transform:scale(0.96);transition:transform 0.3s ease;box-shadow:0 20px 60px rgba(0,255,136,0.2)}
 .project-modal.active .project-modal-content{transform:scale(1)}
 .project-modal-close{position:absolute;top:20px;right:20px;background:transparent;border:0;color:var(--muted);font-size:2rem;cursor:pointer;padding:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:all 0.2s ease}
 .project-modal-close:hover{color:#00FF88;background:rgba(0,255,136,0.1)}
@@ -62,7 +62,7 @@
 /* Experience Modal Styles */
 .experience-modal{position:fixed;inset:0;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;padding:20px;z-index:101;opacity:0;visibility:hidden;transition:opacity 0.3s ease, visibility 0.3s ease}
 .experience-modal.active{opacity:1;visibility:visible}
-.experience-modal-content{max-width:800px;width:100%;background:var(--panel);border-radius:16px;padding:40px;border:1px solid rgba(0,255,136,0.15);max-height:90vh;overflow-y:auto;transform:scale(0.85);transition:transform 0.3s ease;box-shadow:0 20px 60px rgba(0,255,136,0.2);position:relative}
+.experience-modal-content{max-width:800px;width:100%;background:var(--panel);border-radius:16px;padding:40px;border:1px solid rgba(0,255,136,0.15);max-height:90vh;overflow-y:auto;transform:scale(0.96);transition:transform 0.3s ease;box-shadow:0 20px 60px rgba(0,255,136,0.2);position:relative}
 .experience-modal.active .experience-modal-content{transform:scale(1)}
 .experience-modal-close{position:absolute;top:20px;right:20px;background:transparent;border:0;color:var(--muted);font-size:2rem;cursor:pointer;padding:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:all 0.2s ease}
 .experience-modal-close:hover{color:#00FF88;background:rgba(0,255,136,0.1)}
@@ -275,3 +275,16 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .recent-viewport{flex:1;min-width:0;overflow:hidden;position:relative;z-index:1}
 .recent-controls{position:relative;right:auto;top:auto;transform:none;z-index:3;flex-shrink:0;background:var(--bg);padding-left:8px}
 .recent-slide{padding-right:12px;box-sizing:border-box}
+
+/* Filter pill glide: one green pill slides behind the chip labels */
+.filter-bar{position:relative}
+.filter-glide{position:absolute;top:0;left:0;z-index:1;background:#00FF88;border-radius:999px;pointer-events:none;opacity:0;transition:transform .3s cubic-bezier(.22,1,.36,1),width .3s cubic-bezier(.22,1,.36,1),height .3s cubic-bezier(.22,1,.36,1)}
+.filter-glide.is-ready{opacity:1}
+.filter-bar.has-glide .filter-chip{position:relative}
+.filter-bar.has-glide .filter-chip.is-active{background:#1A1A1A}
+.filter-bar.has-glide .filter-chip:active{transform:none}
+.filter-chip-label{position:relative;z-index:2}
+
+/* Certificate overlay: same subtle origin-aware scale as the other modals */
+.cert-overlay-card{transform:scale(0.96);transition:transform .3s ease}
+.cert-overlay-card.is-open{transform:scale(1)}

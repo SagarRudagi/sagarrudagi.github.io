@@ -102,6 +102,34 @@ function addTapIndicators(selectors){
 
 addTapIndicators(['.card.project','.experience-card','#certificates .card']);
 
+// Origin-aware modals: grow subtly from the card that opened them.
+// The origin is the source card's centre, expressed in the modal's own
+// coordinates and clamped so the animation can never throw it offscreen.
+// Rects are in zoomed viewport pixels, so divide by the zoom factor
+// (rect width over layout width) to get local CSS pixels.
+function setModalOrigin(content, source) {
+  if(!content) return;
+  if(!source) { content.style.transformOrigin = ''; return; }
+  // Measure the modal untransformed, then restore its closed state
+  // before the caller adds .active, so the transition starts cleanly.
+  content.style.transition = 'none';
+  content.style.transform = 'none';
+  var rect = content.getBoundingClientRect();
+  var src = source.getBoundingClientRect();
+  var w = content.offsetWidth, h = content.offsetHeight;
+  if(w && h && rect.width) {
+    var zoom = rect.width / w;
+    var x = (src.left + src.width / 2 - rect.left) / zoom;
+    var y = (src.top + src.height / 2 - rect.top) / zoom;
+    x = Math.max(-w / 2, Math.min(w * 1.5, x));
+    y = Math.max(-h / 2, Math.min(h * 1.5, y));
+    content.style.transformOrigin = x + 'px ' + y + 'px';
+  }
+  content.style.transform = '';
+  void content.offsetWidth;
+  content.style.transition = '';
+}
+
 // Project card click handlers
 function openProjectModal(projectCard) {
   const modal = document.getElementById('projectModal');
@@ -136,7 +164,8 @@ function openProjectModal(projectCard) {
     linksContainer.appendChild(a);
   });
   
-  // Show modal
+  // Show modal, growing from the clicked card
+  setModalOrigin(modal.querySelector('.project-modal-content'), projectCard);
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -206,7 +235,8 @@ function openExperienceModal(expCard) {
     techContainer.appendChild(tag);
   });
   
-  // Show modal
+  // Show modal, growing from the clicked card
+  setModalOrigin(modal.querySelector('.experience-modal-content'), expCard);
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -278,6 +308,7 @@ function expandCertificate(certCard, pdfUrl) {
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;z-index:102;padding:16px;';
   
   const container = document.createElement('div');
+  container.className = 'cert-overlay-card';
   container.style.cssText = 'width:100%;height:100%;max-width:1200px;background:#1A1A1A;border-radius:16px;border:1px solid rgba(0,255,136,0.15);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.5);position:relative;';
   
   const header = document.createElement('div');
@@ -330,6 +361,10 @@ function expandCertificate(certCard, pdfUrl) {
   overlay.appendChild(container);
   document.body.appendChild(overlay);
   document.body.style.overflow = 'hidden';
+
+  // Grow from the clicked certificate card
+  setModalOrigin(container, certCard);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ container.classList.add('is-open'); }); });
   
   // Close on backdrop click
   overlay.addEventListener('click', function(e) {
@@ -346,12 +381,16 @@ function expandCertificate(certCard, pdfUrl) {
   document.addEventListener('keydown', escHandler);
   
   // Store reference for cleanup
+  let certClosing = false;
   window.certOverlayCloseHandler = () => {
-    if(overlay.parentNode) {
-      overlay.remove();
-      document.body.style.overflow = '';
-      document.removeEventListener('keydown', escHandler);
-    }
+    if(!overlay.parentNode || certClosing) return;
+    certClosing = true;
+    document.removeEventListener('keydown', escHandler);
+    document.body.style.overflow = '';
+    // Shrink back toward the same card, then remove
+    container.classList.remove('is-open');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function(){ if(overlay.parentNode) overlay.remove(); }, reduced ? 0 : 280);
   };
 }
 
@@ -379,12 +418,26 @@ function closeCertificateOverlay() {
   document.addEventListener('keydown',function(e){if(e.key==='Escape') setOpen(false);});
 })();
 
-// All Projects filter
+// All Projects filter, with one green pill gliding between chips
 (function(){
+  var bar=document.querySelector('.filter-bar');
   var chips=document.querySelectorAll('.filter-chip');
   var cards=document.querySelectorAll('#all-projects-grid .card.project');
   var status=document.querySelector('.filter-status');
-  if(!chips.length||!cards.length) return;
+  if(!bar||!chips.length||!cards.length) return;
+  var glide=null;
+  // Offset geometry is in local CSS pixels, so html zoom needs no
+  // correction and wrapped chips on mobile are handled by offsetTop.
+  function moveGlide(instant){
+    if(!glide) return;
+    var active=bar.querySelector('.filter-chip.is-active');
+    if(!active) return;
+    if(instant) glide.style.transition='none';
+    glide.style.width=active.offsetWidth+'px';
+    glide.style.height=active.offsetHeight+'px';
+    glide.style.transform='translate('+active.offsetLeft+'px,'+active.offsetTop+'px)';
+    if(instant){ void glide.offsetWidth; glide.style.transition=''; }
+  }
   function apply(filter){
     var shown=0;
     cards.forEach(function(card){
@@ -399,14 +452,34 @@ function closeCertificateOverlay() {
       chip.setAttribute('aria-pressed',String(active));
     });
     if(status) status.textContent='Showing '+shown+' of '+cards.length+' projects';
+    moveGlide(false);
   }
   chips.forEach(function(chip){
     var filter=chip.getAttribute('data-filter');
     var count=filter==='all'?cards.length:Array.prototype.filter.call(cards,function(c){return (c.getAttribute('data-category')||'').split(/\s+/).indexOf(filter)!==-1;}).length;
     chip.textContent=chip.textContent+' ('+count+')';
+    // Label sits above the pill, so the text is never covered
+    var label=document.createElement('span');
+    label.className='filter-chip-label';
+    label.textContent=chip.textContent;
+    chip.textContent='';
+    chip.appendChild(label);
     chip.addEventListener('click',function(){apply(filter);});
   });
   apply('all');
+  // Add the pill only after counts and the initial state are in place,
+  // position it instantly, then reveal it so it never flies in on load.
+  glide=document.createElement('span');
+  glide.className='filter-glide';
+  glide.setAttribute('aria-hidden','true');
+  bar.appendChild(glide);
+  bar.classList.add('has-glide');
+  moveGlide(true);
+  glide.classList.add('is-ready');
+  window.addEventListener('resize',function(){moveGlide(true);});
+  window.addEventListener('orientationchange',function(){setTimeout(function(){moveGlide(true);},50);});
+  window.addEventListener('load',function(){moveGlide(true);});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){moveGlide(true);});
 })();
 
 
