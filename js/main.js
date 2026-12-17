@@ -271,7 +271,11 @@ function closeProjectModal() {
 // Links and buttons inside the card keep their own behavior.
 document.querySelectorAll('.card.project').forEach(card => {
   card.addEventListener('click', function(e) {
-    if(e.target.closest('a')) return;
+    if(e.target.closest('a,button')) return;
+    openProjectModal(card);
+  });
+  const detailsBtn = card.querySelector('.details-btn');
+  if(detailsBtn) detailsBtn.addEventListener('click', function() {
     openProjectModal(card);
   });
 });
@@ -340,7 +344,11 @@ function closeExperienceModal() {
 
 document.querySelectorAll('.experience-card').forEach(card => {
   card.addEventListener('click', function(e) {
-    if(e.target.closest('a')) return;
+    if(e.target.closest('a,button')) return;
+    openExperienceModal(card);
+  });
+  const detailsBtn = card.querySelector('.details-btn');
+  if(detailsBtn) detailsBtn.addEventListener('click', function() {
     openExperienceModal(card);
   });
 });
@@ -362,7 +370,11 @@ if(experienceModal) {
 // Clicking anywhere on a certificate card opens the certificate.
 document.querySelectorAll('#certificates .cert-card').forEach(card => {
   card.addEventListener('click', function(e) {
-    if(e.target.closest('a')) return;
+    if(e.target.closest('a,button')) return;
+    expandCertificate(card, card.getAttribute('data-cert-href'));
+  });
+  const viewBtn = card.querySelector('.cert-view-btn');
+  if(viewBtn) viewBtn.addEventListener('click', function() {
     expandCertificate(card, card.getAttribute('data-cert-href'));
   });
 });
@@ -683,7 +695,50 @@ function closeCertificateOverlay() {
     return id?{link:a,section:document.getElementById(id)}:null;
   }).filter(function(x){return x&&x.section;});
   if(!pairs.length||!('IntersectionObserver' in window)) return;
+  // Clicking a nav item locks the highlight on that item until the
+  // smooth scroll settles, so it does not travel through the
+  // intermediate sections on the way. Manual scrolling cancels the
+  // lock and hands control back to the observer.
+  var lock=null, lockTimer=null, settleTimer=null;
+  function computeActive(){
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
+      setActive(pairs[pairs.length-1].link); return;
+    }
+    var band=window.innerHeight*0.35, chosen=pairs[0];
+    pairs.forEach(function(x){
+      if(x.section.getBoundingClientRect().top<=band) chosen=x;
+    });
+    setActive(chosen.link);
+  }
+  function endLock(recompute){
+    lock=null;
+    clearTimeout(lockTimer); clearInterval(settleTimer);
+    if(recompute) computeActive();
+  }
+  function startLock(pair){
+    endLock(false);
+    lock=pair;
+    setActive(pair.link);
+    var lastY=window.scrollY, lastChange=Date.now(), moved=false, started=Date.now();
+    settleTimer=setInterval(function(){
+      var y=window.scrollY;
+      if(Math.abs(y-lastY)>1){ lastY=y; lastChange=Date.now(); moved=true; }
+      else if(moved&&Date.now()-lastChange>150) endLock(false);
+      else if(!moved&&Date.now()-started>700) endLock(false);
+    },50);
+    lockTimer=setTimeout(function(){ endLock(true); },3000);
+  }
+  pairs.forEach(function(x){
+    x.link.addEventListener('click',function(){ startLock(x); });
+  });
+  ['wheel','touchmove'].forEach(function(type){
+    window.addEventListener(type,function(){ if(lock) endLock(true); },{passive:true});
+  });
+  window.addEventListener('keydown',function(e){
+    if(lock&&['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].indexOf(e.key)>-1) endLock(true);
+  });
   var observer=new IntersectionObserver(function(entries){
+    if(lock) return;
     entries.forEach(function(entry){
       if(!entry.isIntersecting) return;
       var pair=pairs.find(function(x){return x.section===entry.target;});
@@ -694,6 +749,7 @@ function closeCertificateOverlay() {
   // The short final section may never reach the observer band,
   // so mark it active when the page is scrolled to the bottom.
   window.addEventListener('scroll',function(){
+    if(lock) return;
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
       setActive(pairs[pairs.length-1].link);
     }

@@ -4,7 +4,7 @@
 .card:hover{border-color:rgba(255,255,255,0.16);box-shadow:0 8px 22px rgba(0,0,0,0.45);transform:translateY(-2px)}
 .card:hover::before{width:100%}
 .card.project{cursor:default}
-.card.project::after{content:'';position:absolute;top:0;right:0;width:0;height:100%;background:linear-gradient(90deg,transparent,rgba(0,255,136,0.1));border-radius:12px;transition:width 0.3s ease}
+.card.project::after{content:'';position:absolute;top:0;right:0;width:0;height:100%;background:linear-gradient(90deg,transparent,rgba(0,255,136,0.1));border-radius:12px;transition:width 0.3s ease;pointer-events:none}
 .card.project:hover::after{width:100%}
 .tap-indicator{position:absolute;bottom:12px;right:12px;width:30px;height:30px;border-radius:10px;background:rgba(17,17,17,0.9);box-shadow:0 10px 24px rgba(0,0,0,0.45),0 0 0 1px rgba(0,255,136,0.08);background-image:url('../assets/icons/icons8-tap-apple-sf-regular-32.png');background-repeat:no-repeat;background-position:center;background-size:18px;display:flex;align-items:center;justify-content:center;opacity:0;transform:translate(8px,8px);transition:opacity 0.2s ease,transform 0.25s ease;pointer-events:none}
 .card.project:hover .tap-indicator,.card.project:focus-visible .tap-indicator,.experience-card:hover .tap-indicator,.experience-card:focus-visible .tap-indicator,#certificates .card:hover .tap-indicator,#certificates .card:focus-visible .tap-indicator{opacity:1;transform:translate(0,0)}
