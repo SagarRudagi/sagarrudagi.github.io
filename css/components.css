@@ -594,3 +594,16 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 @media(min-width:701px){
   .hero-inner .eyebrow,.hero-inner h1{align-self:auto}
 }
+
+/* Hero text sits a little lower than exact center by request: the
+   eyebrow starts where the H1 used to start. The shift is one
+   eyebrow line plus the column gap, so it holds if fonts change.
+   The portrait does not move. Phones get a smaller nudge, since
+   the heading shares rows with the portrait and a full shift
+   would run into the lead paragraph. */
+@media(min-width:701px){
+  .hero-copy{transform:translateY(calc(.85rem * 1.6 + 16px))}
+}
+@media(max-width:700px){
+  .hero-inner .eyebrow,.hero-inner h1{transform:translateY(16px)}
+}
