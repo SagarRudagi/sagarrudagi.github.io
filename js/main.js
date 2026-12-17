@@ -66,6 +66,7 @@ document.addEventListener('keydown', function(e){
 
 function closeModal(modal) {
   if(!modal) return;
+  if(typeof seState !== 'undefined' && seState && seState.root === modal){ seCloseSheet(seState); return; }
   modal.classList.remove('active');
   document.body.style.overflow='';
   currentModal = null;
@@ -200,9 +201,348 @@ function sheetOpen(modal, contentSel, card, closeSel) {
   if(closeBtn) setTimeout(function(){ closeBtn.focus(); }, 150);
 }
 
+/* ===== Shared-element expansion, Apple TV style =====
+   Homepage Selected Work, certificates and experience only; the
+   archive never reaches this code. One anchor travels as a fixed
+   clone, so it is the only thing that moves and no text reflows
+   mid-flight. The page dims and the panel materialises around the
+   anchor, then the rest of the sheet fades in quick during the last
+   third. Closing reverses the order: content leaves first, then
+   the anchor shrinks back into its card. */
+var seState = null;
+var SE_EASE = 'cubic-bezier(.4,.1,.2,1)';
+function seReduced(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+// Rects are in zoomed viewport pixels (html zoom is .9) while fixed
+// positioning and transforms take layout pixels, so measure the
+// factor instead of assuming it.
+function seZoom(){
+  var d = document.createElement('div');
+  d.style.cssText = 'position:fixed;left:0;top:0;width:100px;height:1px;visibility:hidden;pointer-events:none';
+  document.body.appendChild(d);
+  var w = d.getBoundingClientRect().width;
+  d.remove();
+  return w ? w / 100 : 1;
+}
+function seOpener(card){
+  var a = document.activeElement;
+  return (a && card.contains(a) && (a.tagName === 'BUTTON' || a.tagName === 'A')) ? a : null;
+}
+function seTransform(src, tgt, zoom){
+  var s = tgt.width / src.width;
+  var dx = (tgt.left - src.left) / zoom;
+  var dy = ((tgt.top + tgt.height / 2) - (src.top + src.height * s / 2)) / zoom;
+  return 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+}
+function seMakeClone(st){
+  var clone = st.src.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.setAttribute('aria-hidden', 'true');
+  clone.classList.add('se-clone');
+  // A proof number caught mid-odometer lands on its final value.
+  if(clone.getAttribute && clone.getAttribute('data-odometer')){
+    var out = clone.querySelector('.odometer-value');
+    var v = parseFloat(clone.getAttribute('data-odometer'));
+    var dec = parseInt(clone.getAttribute('data-decimals') || '0', 10);
+    if(out && !isNaN(v)) out.textContent =
+      v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) +
+      (clone.getAttribute('data-suffix') || '');
+  }
+  // The clone lives on body, so anything it inherited from the card
+  // (the green of a proof number, say) has to come with it.
+  var cs = getComputedStyle(st.src);
+  ['color','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing'].forEach(function(k){
+    clone.style[k] = cs[k];
+  });
+  var r = st.srcRect, z = st.zoom;
+  clone.style.position = 'fixed';
+  clone.style.left = (r.left / z) + 'px';
+  clone.style.top = (r.top / z) + 'px';
+  clone.style.width = (r.width / z) + 'px';
+  clone.style.height = (r.height / z) + 'px';
+  clone.style.maxWidth = 'none';
+  clone.style.minWidth = '0';
+  clone.style.zIndex = '200';
+  clone.style.transformOrigin = '0 0';
+  clone.style.visibility = 'visible';
+  clone.style.display = 'block';
+  document.body.appendChild(clone);
+  return clone;
+}
+function seAnim(st, el, frames, opts){
+  if(!el) return;
+  opts.fill = 'both';
+  st.anims.push(el.animate(frames, opts));
+}
+function seClearAnims(st){
+  st.anims.forEach(function(a){ try{ a.cancel(); }catch(e){} });
+  st.anims = [];
+  if(st.timer){ clearTimeout(st.timer); st.timer = null; }
+}
+function seAnimateOpen(st){
+  st.phase = 'opening';
+  st.src.style.visibility = 'hidden';
+  st.target.style.opacity = '0';
+  st.clone = seMakeClone(st);
+  // The card lifts a touch and settles while the anchor leaves it.
+  seAnim(st, st.card, [{}, {transform: 'translateY(-4px) scale(1.007)', offset: .3},
+    {transform: 'translateY(0) scale(1)'}], {duration: 300, easing: 'ease-out'});
+  seAnim(st, st.root, [{backgroundColor: 'rgba(0,0,0,0)'}, {backgroundColor: st.backdrop}],
+    {duration: 340, easing: 'ease-out'});
+  st.panelLayers.forEach(function(l){
+    var from = {backgroundColor: 'rgba(23,23,23,0)'}, to = {backgroundColor: l.bg};
+    if(l.border){ from.borderColor = 'rgba(255,255,255,0)'; to.borderColor = l.border; }
+    if(l.shadow){ from.boxShadow = '0 20px 60px rgba(0,0,0,0)'; to.boxShadow = l.shadow; }
+    seAnim(st, l.el, [from, to], {delay: 185, duration: 175, easing: 'ease-out'});
+  });
+  if(st.bandBg) seAnim(st, st.bandBg, [{opacity: 0}, {opacity: 1}],
+    {delay: 225, duration: 160, easing: 'ease-out'});
+  // Everything that did not travel fades in quick as the anchor
+  // lands, staggered across about 75ms in the last third.
+  var n = st.groups.length;
+  st.groups.forEach(function(g, i){
+    var from = {opacity: 0}, to = {opacity: 1};
+    if(g.rise){ from.transform = 'translateY(7px)'; to.transform = 'translateY(0)'; }
+    seAnim(st, g.el, [from, to], {delay: 275 + (n > 1 ? i / (n - 1) * 75 : 0),
+      duration: 150, easing: 'ease-out'});
+  });
+  // The clone crosses into the real header element over the last
+  // stretch, which also covers any rewrapping between card and sheet.
+  seAnim(st, st.target, [{opacity: 0}, {opacity: 1}], {delay: 382, duration: 78, easing: 'ease-out'});
+  seAnim(st, st.clone, [{opacity: 1}, {opacity: 0}], {delay: 382, duration: 78, easing: 'ease-out'});
+  seAnim(st, st.clone, [{transform: 'translate(0,0) scale(1)'},
+    {transform: seTransform(st.srcRect, st.tgtRect, st.zoom)}],
+    {delay: 35, duration: 415, easing: SE_EASE});
+  // A scaled thumbnail would carry a six-times-too-round corner,
+  // so the radius shrinks as the image grows.
+  if(st.clone.tagName === 'IMG')
+    seAnim(st, st.clone, [{borderRadius: '6px'},
+      {borderRadius: (8 / (st.tgtRect.width / st.srcRect.width)) + 'px'}],
+      {delay: 35, duration: 415, easing: SE_EASE});
+  st.timer = setTimeout(function(){
+    if(seState !== st || st.phase !== 'opening') return;
+    seClearAnims(st);
+    if(st.clone){ st.clone.remove(); st.clone = null; }
+    st.target.style.opacity = '';
+    st.phase = 'open';
+  }, 515);
+}
+function seAnimateClose(st, done){
+  if(st.phase === 'closing') return;
+  var cloneRect = st.clone ? st.clone.getBoundingClientRect() : null;
+  var cloneOpacity = st.clone ? getComputedStyle(st.clone).opacity : '0';
+  var cloneRadius = st.clone ? getComputedStyle(st.clone).borderRadius : null;
+  // Freeze whatever is on screen before cancelling, so Escape
+  // mid-opening reverses from the current frame instead of snapping
+  // the sheet fully in and then fading it.
+  function freeze(el, props){
+    if(!el) return {};
+    var c = getComputedStyle(el), out = {};
+    props.forEach(function(p){ out[p] = c[p]; el.style[p] = c[p]; });
+    return out;
+  }
+  var rootNow = freeze(st.root, ['backgroundColor']);
+  var panelNow = st.panelLayers.map(function(l){
+    var props = ['backgroundColor']; if(l.border) props.push('borderColor'); if(l.shadow) props.push('boxShadow'); return freeze(l.el, props);
+  });
+  var bandNow = st.bandBg ? freeze(st.bandBg, ['opacity']) : null;
+  var groupNow = st.groups.map(function(g){ return freeze(g.el, ['opacity', 'transform']); });
+  var targetNow = freeze(st.target, ['opacity']);
+  seClearAnims(st);
+  st.phase = 'closing';
+  if(!st.clone){
+    // Settled sheet: rebuild the clone at the header, remeasured so
+    // a resize since opening cannot send it to a stale card.
+    st.zoom = seZoom();
+    st.srcRect = st.src.getBoundingClientRect();
+    st.tgtRect = st.target.getBoundingClientRect();
+    st.clone = seMakeClone(st);
+    st.clone.style.transform = seTransform(st.srcRect, st.tgtRect, st.zoom);
+    st.clone.style.opacity = '0';
+    cloneOpacity = '0';
+  } else if(cloneRect && cloneRect.width) {
+    var s = cloneRect.width / st.srcRect.width;
+    st.clone.style.transform = 'translate(' + ((cloneRect.left - st.srcRect.left) / st.zoom) +
+      'px,' + ((cloneRect.top - st.srcRect.top) / st.zoom) + 'px) scale(' + s + ')';
+    st.clone.style.opacity = cloneOpacity;
+  }
+  var startTransform = st.clone.style.transform;
+  // Content leaves first, in reverse order, then the panel goes.
+  var n = st.groups.length;
+  st.groups.forEach(function(g, i){
+    seAnim(st, g.el, [{opacity: groupNow[i].opacity}, {opacity: 0}],
+      {delay: n > 1 ? (n - 1 - i) / (n - 1) * 45 : 0, duration: 115, easing: 'ease-out'});
+  });
+  if(st.bandBg) seAnim(st, st.bandBg, [{opacity: bandNow.opacity}, {opacity: 0}],
+    {delay: 50, duration: 130, easing: 'ease-out'});
+  st.panelLayers.forEach(function(l, i){
+    var to = {backgroundColor: 'rgba(23,23,23,0)'};
+    if(l.border) to.borderColor = 'rgba(255,255,255,0)';
+    if(l.shadow) to.boxShadow = '0 20px 60px rgba(0,0,0,0)';
+    seAnim(st, l.el, [panelNow[i], to], {delay: 70, duration: 150, easing: 'ease-out'});
+  });
+  seAnim(st, st.target, [{opacity: targetNow.opacity}, {opacity: 0}],
+    {duration: 95, easing: 'ease-out'});
+  seAnim(st, st.clone, [{opacity: cloneOpacity}, {opacity: 1}],
+    {duration: 95, easing: 'ease-out'});
+  seAnim(st, st.clone, [{transform: startTransform}, {transform: 'translate(0,0) scale(1)'}],
+    {delay: 115, duration: 325, easing: 'cubic-bezier(.4,.1,.25,1)'});
+  if(st.clone.tagName === 'IMG')
+    seAnim(st, st.clone, [{borderRadius: cloneRadius || (8 / (st.tgtRect.width / st.srcRect.width)) + 'px'},
+      {borderRadius: '6px'}],
+      {delay: 115, duration: 325, easing: 'cubic-bezier(.4,.1,.25,1)'});
+  seAnim(st, st.root, [{backgroundColor: rootNow.backgroundColor}, {backgroundColor: 'rgba(0,0,0,0)'}],
+    {delay: 130, duration: 310, easing: 'ease-out'});
+  st.timer = setTimeout(function(){
+    if(seState !== st) return;
+    seClearAnims(st);
+    if(st.clone){ st.clone.remove(); st.clone = null; }
+    st.src.style.visibility = '';
+    st.target.style.opacity = '';
+    st.root.style.backgroundColor = '';
+    if(st.bandBg) st.bandBg.style.opacity = '';
+    st.groups.forEach(function(g){ g.el.style.opacity = ''; g.el.style.transform = ''; });
+    st.panelLayers.forEach(function(l){
+      l.el.style.backgroundColor = ''; l.el.style.borderColor = ''; l.el.style.boxShadow = '';
+    });
+    seState = null;
+    done();
+    if(st.opener && document.contains(st.opener)) st.opener.focus({preventScroll: true});
+  }, 460);
+}
+function seBand(){
+  var band = sheetEl('div', 'se-band');
+  var bg = sheetEl('div', 'se-band-bg');
+  bg.setAttribute('aria-hidden', 'true');
+  var inner = sheetEl('div', 'se-band-inner');
+  band.appendChild(bg); band.appendChild(inner);
+  return {band: band, bg: bg, inner: inner, extras: [], skipProof: false};
+}
+function seProjectBand(card){
+  var kind = card.getAttribute('data-anchor');
+  var b = seBand();
+  if(kind === 'diagram' || kind === 'flow'){
+    var label = sheetEl('p', 'se-band-label', 'Architecture');
+    b.inner.appendChild(label); b.extras.push(label);
+    var svg = card.querySelector('svg.arch-diagram');
+    if(kind === 'diagram' && svg && getComputedStyle(svg).display !== 'none'){
+      b.src = svg;
+      b.target = svg.cloneNode(true);
+      b.target.removeAttribute('id');
+    } else {
+      // Phones show the text flow on the Movie card, so the flow is
+      // what travels and what heads the sheet there. Same words,
+      // larger, no diagram swapped in under the viewer.
+      b.src = card.querySelector(kind === 'flow' ? '.card-flow' : '.arch-flow');
+      if(!b.src) return null;
+      b.target = sheetEl('p', 'se-flow', card.getAttribute('data-flow') || b.src.textContent.trim());
+    }
+    b.inner.appendChild(b.target);
+    return b;
+  }
+  if(kind === 'metric'){
+    b.src = card.querySelector('.odometer');
+    if(!b.src) return null;
+    var v = parseFloat(b.src.getAttribute('data-odometer'));
+    var dec = parseInt(b.src.getAttribute('data-decimals') || '0', 10);
+    var value = isNaN(v) ? b.src.textContent.trim() :
+      v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) +
+      (b.src.getAttribute('data-suffix') || '');
+    var cells = (card.getAttribute('data-highlights') || '').split(';').map(function(c){
+      var p = c.split('|'); return {value: (p[0] || '').trim(), label: (p[1] || '').trim()};
+    }).filter(function(c){ return c.value; });
+    var row = sheetEl('div', 'se-metric-row');
+    b.target = sheetEl('span', 'se-metric-value', value);
+    row.appendChild(b.target);
+    var note = sheetEl('div', 'se-metric-note');
+    if(cells.length && cells[0].label) note.appendChild(sheetEl('strong', '', cells[0].label));
+    cells.slice(1).forEach(function(c){
+      note.appendChild(sheetEl('span', '', [c.value, c.label].filter(Boolean).join(' · ')));
+    });
+    if(note.childNodes.length){ row.appendChild(note); b.extras.push(note); }
+    b.inner.appendChild(row);
+    b.skipProof = true; // the number is the header now, not a strip below it
+    return b;
+  }
+  return null;
+}
+function seExperienceBand(card){
+  var src = card.querySelector('.exp-anchor');
+  if(!src) return null;
+  var b = seBand();
+  b.src = src;
+  b.target = sheetEl('div', 'se-exp-anchor');
+  b.target.appendChild(sheetEl('p', 'se-exp-company', card.getAttribute('data-company')));
+  var proof = sheetText(card, '.exp-anchor .metric-line');
+  if(proof) b.target.appendChild(sheetEl('p', 'se-exp-proof', proof));
+  b.inner.appendChild(b.target);
+  b.skipProof = true; // company and proof travel together into the header
+  return b;
+}
+function seTryOpenSheet(modal, contentSel, card, closeSel, b){
+  if(!b || seReduced() || !b.src || !b.target) return false;
+  var content = modal.querySelector(contentSel);
+  var body = modal.querySelector('.sheet-body');
+  if(body) body.scrollTop = 0;
+  modal.classList.add('se-mode', 'active');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  var srcRect = b.src.getBoundingClientRect();
+  var tgtRect = b.target.getBoundingClientRect();
+  if(!srcRect.width || !tgtRect.width){
+    modal.classList.remove('se-mode', 'active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    return false;
+  }
+  currentModal = modal;
+  var groups = b.extras.map(function(el){ return {el: el, rise: false}; });
+  groups.push({el: modal.querySelector('.sheet-head'), rise: false});
+  modal.querySelectorAll('.sheet-body .sheet-proof, .sheet-body .sheet-section')
+    .forEach(function(el){ groups.push({el: el, rise: true}); });
+  groups.push({el: modal.querySelector('.sheet-foot'), rise: true});
+  seState = {root: modal, content: content, card: card, src: b.src, target: b.target,
+    bandBg: b.bg, groups: groups.filter(function(g){ return g.el; }),
+    panelLayers: [{el: content, bg: 'rgb(23,23,23)', border: 'rgba(255,255,255,.1)',
+      shadow: '0 20px 60px rgba(0,0,0,.5)'}],
+    backdrop: 'rgba(0,0,0,.78)', srcRect: srcRect, tgtRect: tgtRect, zoom: seZoom(),
+    anims: [], clone: null, timer: null, opener: seOpener(card), phase: 'new'};
+  var st = seState;
+  seAnimateOpen(st);
+  var closeBtn = modal.querySelector(closeSel);
+  // A mouse click refocuses the button it landed on after the
+  // handler runs, so claim focus again once that has settled.
+  if(closeBtn){
+    closeBtn.focus({preventScroll: true});
+    setTimeout(function(){
+      if(seState === st && st.phase !== 'closing') closeBtn.focus({preventScroll: true});
+    }, 80);
+  }
+  return true;
+}
+function seCloseSheet(st){
+  seAnimateClose(st, function(){
+    var modal = st.root;
+    modal.classList.remove('active', 'se-mode');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if(currentModal === modal) currentModal = null;
+    var band = modal.querySelector('.se-band');
+    if(band) band.remove();
+    if(st.content) st.content.classList.remove('se-sheet');
+  });
+}
+
 // Project card click handlers
 function openProjectModal(projectCard) {
+  if(seState) return;
   const modal = document.getElementById('projectModal');
+  // Shared element is homepage Selected Work only. Archive cards
+  // have no .selected-grid ancestor, so they keep the sheet as it was.
+  var oldBand = modal.querySelector('.se-band'); if(oldBand) oldBand.remove();
+  var pContent = modal.querySelector('.project-modal-content');
+  var se = projectCard.closest('.selected-grid') ? seProjectBand(projectCard) : null;
+  pContent.classList.toggle('se-sheet', !!se);
+  if(se) pContent.insertBefore(se.band, pContent.firstChild);
   const links = JSON.parse(projectCard.getAttribute('data-links') || '[]');
   const items = sheetItems(projectCard.getAttribute('data-description'));
   const eyebrow = sheetText(projectCard, '.card-eyebrow');
@@ -215,7 +555,7 @@ function openProjectModal(projectCard) {
 
   const body = document.getElementById('projectModalBody');
   body.innerHTML = '';
-  sheetProof(body, projectCard.getAttribute('data-highlights'), sheetText(projectCard, '.metric-line'));
+  if(!(se && se.skipProof)) sheetProof(body, projectCard.getAttribute('data-highlights'), sheetText(projectCard, '.metric-line'));
 
   if(items.length > 1) {
     sheetSection(body, 'How it works').appendChild(sheetBullets(items));
@@ -232,7 +572,9 @@ function openProjectModal(projectCard) {
 
   const svg = projectCard.querySelector('svg.arch-diagram');
   const flow = projectCard.getAttribute('data-flow');
-  if(svg) {
+  if(se) {
+    // The diagram or flow is the header now; no second copy below.
+  } else if(svg) {
     var clone = svg.cloneNode(true);
     clone.removeAttribute('id');
     sheetSection(body, 'Architecture').appendChild(clone);
@@ -256,11 +598,13 @@ function openProjectModal(projectCard) {
     foot.appendChild(sheetEl('span', 'sheet-private', sheetText(projectCard, '.private-label') || 'Private project'));
   }
 
-  sheetOpen(modal, '.project-modal-content', projectCard, '.project-modal-close');
+  if(!seTryOpenSheet(modal, '.project-modal-content', projectCard, '.project-modal-close', se))
+    sheetOpen(modal, '.project-modal-content', projectCard, '.project-modal-close');
 }
 
 function closeProjectModal() {
   const modal = document.getElementById('projectModal');
+  if(seState && seState.root === modal){ seCloseSheet(seState); return; }
   modal.classList.remove('active');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
@@ -296,17 +640,24 @@ if(projectModal) {
 
 // ===== EXPERIENCE MODAL FUNCTIONS =====
 function openExperienceModal(expCard) {
+  if(seState) return;
   const modal = document.getElementById('experienceModal');
   const items = sheetItems(expCard.getAttribute('data-description'));
+  var oldBand = modal.querySelector('.se-band'); if(oldBand) oldBand.remove();
+  var eContent = modal.querySelector('.experience-modal-content');
+  var se = seExperienceBand(expCard);
+  eContent.classList.toggle('se-sheet', !!se);
+  if(se) eContent.insertBefore(se.band, eContent.firstChild);
 
   document.getElementById('experienceModalTitle').textContent = expCard.getAttribute('data-title');
-  document.getElementById('modalCompany').textContent = expCard.getAttribute('data-company');
+  // The company heads the band, so the sheet head keeps role and dates.
+  document.getElementById('modalCompany').textContent = se ? '' : expCard.getAttribute('data-company');
   document.getElementById('modalMeta').textContent =
     [expCard.getAttribute('data-period'), expCard.getAttribute('data-location')].filter(Boolean).join('  ·  ');
 
   const body = document.getElementById('experienceModalBody');
   body.innerHTML = '';
-  sheetProof(body, expCard.getAttribute('data-highlights'), '');
+  if(!(se && se.skipProof)) sheetProof(body, expCard.getAttribute('data-highlights'), '');
 
   // Long roles are grouped ("Heading:0,1,2;Heading:3,4"); short roles stay flat.
   const groups = expCard.getAttribute('data-groups');
@@ -331,11 +682,13 @@ function openExperienceModal(expCard) {
   resume.setAttribute('download', '');
   foot.appendChild(resume);
 
-  sheetOpen(modal, '.experience-modal-content', expCard, '.experience-modal-close');
+  if(!seTryOpenSheet(modal, '.experience-modal-content', expCard, '.experience-modal-close', se))
+    sheetOpen(modal, '.experience-modal-content', expCard, '.experience-modal-close');
 }
 
 function closeExperienceModal() {
   const modal = document.getElementById('experienceModal');
+  if(seState && seState.root === modal){ seCloseSheet(seState); return; }
   modal.classList.remove('active');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
@@ -393,6 +746,7 @@ document.querySelectorAll('#certificates .cert-card').forEach(card => {
 })();
 
 function expandCertificate(certCard, pdfUrl) {
+  if(seState || document.querySelector('.cert-overlay')) return;
   // Get certificate name for image lookup
   const certName = certCard.querySelector('h3').textContent;
   const imageUrl = 'assets/certificates/' + certName.toLowerCase().replace(/\s+/g, '-') + '.png';
@@ -407,6 +761,7 @@ function expandCertificate(certCard, pdfUrl) {
   container.style.cssText = 'width:100%;height:100%;max-width:1200px;background:#1A1A1A;border-radius:16px;border:1px solid rgba(0,255,136,0.15);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.5);position:relative;';
   
   const header = document.createElement('div');
+  header.className = 'cert-overlay-head';
   header.style.cssText = 'padding:12px 16px;border-bottom:1px solid rgba(0,255,136,0.1);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:#1A1A1A;z-index:10;';
   
   const titleDiv = document.createElement('div');
@@ -429,6 +784,7 @@ function expandCertificate(certCard, pdfUrl) {
   btnContainer.appendChild(downloadBtn);
   
   const closeBtn = document.createElement('button');
+  closeBtn.className = 'cert-overlay-close';
   closeBtn.innerHTML = '✕';
   closeBtn.title = 'Close (ESC)';
   closeBtn.style.cssText = 'background:transparent;border:0;color:#999;font-size:1.6rem;cursor:pointer;padding:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;transition:all 0.2s ease;';
@@ -439,9 +795,11 @@ function expandCertificate(certCard, pdfUrl) {
   header.appendChild(btnContainer);
   
   const contentContainer = document.createElement('div');
+  contentContainer.className = 'cert-overlay-body';
   contentContainer.style.cssText = 'flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;background:#111111;padding:20px;';
   
   const img = document.createElement('img');
+  img.className = 'cert-overlay-img';
   img.src = imageUrl;
   img.alt = certName;
   img.style.cssText = 'max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1);';
@@ -457,9 +815,43 @@ function expandCertificate(certCard, pdfUrl) {
   document.body.appendChild(overlay);
   document.body.style.overflow = 'hidden';
 
-  // Grow from the clicked certificate card
-  setModalOrigin(container, certCard);
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ container.classList.add('is-open'); }); });
+  // The real certificate is the anchor: the row thumbnail expands
+  // into the full image while the title, download and close fade in
+  // as it lands. Reduced motion, or a thumbnail that has not loaded
+  // yet, keeps the plain origin-aware overlay.
+  var thumb = certCard.querySelector('.cert-thumb');
+  if(!seReduced() && thumb && thumb.complete && thumb.naturalWidth) {
+    overlay.classList.add('se-mode');
+    var aspect = thumb.naturalWidth / thumb.naturalHeight;
+    var availW = contentContainer.clientWidth - 40, availH = contentContainer.clientHeight - 40;
+    var imgW = Math.min(availW, availH * aspect);
+    img.style.width = imgW + 'px';
+    img.style.height = (imgW / aspect) + 'px';
+    img.style.flex = 'none';
+    var srcRect = thumb.getBoundingClientRect(), tgtRect = img.getBoundingClientRect();
+    if(srcRect.width && tgtRect.width) {
+      seState = {root: overlay, content: container, card: certCard, src: thumb, target: img,
+        bandBg: null, groups: [{el: header, rise: false}],
+        panelLayers: [
+          {el: container, bg: 'rgb(26,26,26)', border: 'rgba(0,255,136,.15)',
+           shadow: '0 20px 60px rgba(0,0,0,.5)'},
+          {el: contentContainer, bg: 'rgb(17,17,17)'}],
+        backdrop: 'rgba(0,0,0,.78)', srcRect: srcRect, tgtRect: tgtRect, zoom: seZoom(),
+        anims: [], clone: null, timer: null, opener: seOpener(certCard), phase: 'new'};
+      var cst = seState;
+      seAnimateOpen(cst);
+      closeBtn.focus({preventScroll: true});
+      setTimeout(function(){
+        if(seState === cst && cst.phase !== 'closing') closeBtn.focus({preventScroll: true});
+      }, 80);
+    } else {
+      overlay.classList.remove('se-mode');
+    }
+  }
+  if(!seState) {
+    setModalOrigin(container, certCard);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ container.classList.add('is-open'); }); });
+  }
   
   // Close on backdrop click
   overlay.addEventListener('click', function(e) {
@@ -481,6 +873,15 @@ function expandCertificate(certCard, pdfUrl) {
     if(!overlay.parentNode || certClosing) return;
     certClosing = true;
     document.removeEventListener('keydown', escHandler);
+    if(seState && seState.root === overlay) {
+      // Title and panel leave first, then the certificate shrinks
+      // back into its row. Scroll stays locked until it lands.
+      seAnimateClose(seState, function(){
+        document.body.style.overflow = '';
+        if(overlay.parentNode) overlay.remove();
+      });
+      return;
+    }
     document.body.style.overflow = '';
     // Shrink back toward the same card, then remove
     container.classList.remove('is-open');

@@ -23,7 +23,7 @@
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap' rel='stylesheet'>
   <link rel="stylesheet" href="css/base.css?v=20261217-0145">
   <link rel="stylesheet" href="css/layout.css?v=20261211-1414">
-  <link rel="stylesheet" href="css/components.css?v=20261217-1145">
+  <link rel="stylesheet" href="css/components.css?v=20261217-1320">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -110,7 +110,7 @@
         <h2 class="section-title">Selected Work</h2>
         <div class="selected-grid">
 
-          <article class="card project project-wide" data-title="Movie Recommender System" data-description="<li>Indexed <strong>22,998 titles</strong> from five catalogs into persisted <strong>FAISS</strong> vector stores for sub-second similarity search</li><li>Built an <strong>Ollama</strong> embedding pipeline with L2-normalized vectors</li><li>Streamlit frontend for searching similar titles</li>" data-tech="FAISS,Ollama,Streamlit,Python,Vector Search" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/Movie-Recommender-System"}]' data-highlights="22,998|titles indexed;Sub-second|similarity search;Minutes to seconds|preparation" data-decision="Replaced an O(N) per-item loop with a single-query embed plus FAISS search, eliminating about 23k model calls and cutting preparation from minutes to seconds.">
+          <article class="card project project-wide" data-anchor="diagram" data-title="Movie Recommender System" data-description="<li>Indexed <strong>22,998 titles</strong> from five catalogs into persisted <strong>FAISS</strong> vector stores for sub-second similarity search</li><li>Built an <strong>Ollama</strong> embedding pipeline with L2-normalized vectors</li><li>Streamlit frontend for searching similar titles</li>" data-tech="FAISS,Ollama,Streamlit,Python,Vector Search" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/Movie-Recommender-System"}]' data-highlights="22,998|titles indexed;Sub-second|similarity search;Minutes to seconds|preparation" data-decision="Replaced an O(N) per-item loop with a single-query embed plus FAISS search, eliminating about 23k model calls and cutting preparation from minutes to seconds.">
             <p class="card-eyebrow">AI · Vector Search</p>
             <h3>Movie Recommender System</h3>
             <p class="outcome">Semantic movie search over five catalogs with local embeddings</p>
@@ -144,7 +144,7 @@
             <div class="links"><a href="https://github.com/SagarRudagi/Movie-Recommender-System" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span></a><button type="button" class="details-btn" aria-label="View details for Movie Recommender System">Details</button></div>
           </article>
 
-          <article class="card project" data-title="Quora Question Pairs" data-description="<li>Identified duplicate questions on Quora using feature engineering and multiple ML models</li><li>Compared classical models including <strong>XGBoost</strong> ensembles</li><li>Implemented <strong>LSTM networks</strong> for a deep learning approach</li><li>Achieved <strong>79.29% accuracy</strong></li>" data-tech="NLP,NLTK,Spacy,XGBoost,TensorFlow,LSTM" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/QuoraQuestionPairs"}]' data-highlights="79.29%|accuracy;XGBoost + LSTM|classical and deep compared">
+          <article class="card project" data-anchor="metric" data-title="Quora Question Pairs" data-description="<li>Identified duplicate questions on Quora using feature engineering and multiple ML models</li><li>Compared classical models including <strong>XGBoost</strong> ensembles</li><li>Implemented <strong>LSTM networks</strong> for a deep learning approach</li><li>Achieved <strong>79.29% accuracy</strong></li>" data-tech="NLP,NLTK,Spacy,XGBoost,TensorFlow,LSTM" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/QuoraQuestionPairs"}]' data-highlights="79.29%|accuracy;XGBoost + LSTM|classical and deep compared">
             <p class="card-eyebrow">NLP · Machine Learning</p>
             <h3>Quora Question Pairs</h3>
             <p class="outcome">Spotting duplicate questions before they split answers</p>
@@ -155,12 +155,13 @@
             <div class="links"><a href="https://github.com/SagarRudagi/QuoraQuestionPairs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span></a><button type="button" class="details-btn" aria-label="View details for Quora Question Pairs">Details</button></div>
           </article>
 
-          <article class="card project" data-title="PDF Chatbot with Tools and Memory" data-description="<li>Per-thread PDF upload indexed into a thread-specific in-memory <strong>FAISS</strong> store</li><li><strong>LangGraph</strong> routing between the model and a ToolNode for document search, web search, calculator or stock tools</li><li><strong>SQLite checkpointing</strong> by thread ID restores past conversations</li><li>Streamlit UI with streamed responses and tool activity</li>" data-tech="LangGraph,LangChain,FAISS,OpenAI,SQLite,Streamlit" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Projects/Chatbot/RAG"}]' data-highlights="Per-thread|FAISS store;ToolNode|document, web, calculator, stocks;SQLite|restores conversations" data-flow="PDF upload → FAISS index → LangGraph routing → tools or answer → Streamlit">
+          <article class="card project" data-anchor="flow" data-title="PDF Chatbot with Tools and Memory" data-description="<li>Per-thread PDF upload indexed into a thread-specific in-memory <strong>FAISS</strong> store</li><li><strong>LangGraph</strong> routing between the model and a ToolNode for document search, web search, calculator or stock tools</li><li><strong>SQLite checkpointing</strong> by thread ID restores past conversations</li><li>Streamlit UI with streamed responses and tool activity</li>" data-tech="LangGraph,LangChain,FAISS,OpenAI,SQLite,Streamlit" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Projects/Chatbot/RAG"}]' data-highlights="Per-thread|FAISS store;ToolNode|document, web, calculator, stocks;SQLite|restores conversations" data-flow="PDF upload → FAISS index → LangGraph routing → tools or answer → Streamlit">
             <p class="card-eyebrow">AI Agents</p>
             <h3>PDF Chatbot with Tools and Memory</h3>
             <p class="outcome">Per-thread document retrieval with persistent conversations</p>
             <p class="metric-line">Per-thread FAISS · tools · SQLite memory</p>
             <p>A LangGraph chatbot that indexes an uploaded PDF into a thread-specific FAISS store and answers from it, calling web search, calculator or stock tools when needed. SQLite checkpointing restores past conversations in a Streamlit UI with streamed responses.</p>
+            <p class="card-flow">PDF upload → FAISS index → LangGraph routing → tools or answer → Streamlit</p>
             <p class="status-label">Personal project</p>
             <p class="stack-line">LangGraph · FAISS · OpenAI · SQLite · Streamlit</p>
             <div class="links"><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Projects/Chatbot/RAG" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span></a><button type="button" class="details-btn" aria-label="View details for PDF Chatbot with Tools and Memory">Details</button></div>
@@ -185,9 +186,9 @@
                data-description="<li>Mitigated major incidents and eliminated downtime, traffic anomalies and resource bottlenecks through Grafana monitoring deployed with Python scripts for application health, ensuring business continuity without customer impact</li><li>Eliminated onshore dependencies and manual recovery during patching and OS upgrades by installing Jenkins pipelines, Ansible fixes and auto-start scripts, enabling offshore self-service and zero-touch restarts</li><li>Automated ticket-based workflows with Selenium, enabling production-grade auditable access management and reducing response time for internal clients</li><li>Built logic to re-ingest multi-vendor telecom data streams and resolve complex data anomalies during multi-source transfers, improving KPI accuracy and enabling downstream predictive analytics</li><li>Improved distributed data-processing efficiency with a Python load-aware workload scheduler that monitored Linux server utilization and dynamically offloaded file-processing jobs to underutilized servers, reducing processing bottlenecks</li><li>Coordinated cross-functionally with application teams to translate architectural and technical gaps into self-running processes, improving efficiency and reducing manual effort across critical telecom processes</li><li>Reduced triage and onshore-offshore handoff delays by authoring Confluence runbooks and task plans for recurring alerts, streamlining resolution for critical production issues</li>" data-highlights="Zero-touch|patching recovery;No customer impact|major incidents mitigated;Predictive analytics|enabled downstream" data-groups="Reliability and Automation:0,1,2;Data and Systems:3,4;Operations:5,6">
             <div class="meta">May 2024 — Present<br>Irving, TX</div>
             <div>
-              <h3>Software Engineer — Prodapt (Client: Verizon)</h3>
+              <h3>Software Engineer</h3>
+              <div class="exp-anchor"><p class="exp-company">Prodapt (Client: Verizon)</p><p class="metric-line">Zero-touch patching recovery · no customer impact · predictive analytics enabled downstream</p></div>
               <p class="muted">Python · Jenkins · Grafana · SQL · Ansible · Selenium</p>
-              <p class="metric-line">Zero-touch patching recovery · no customer impact · predictive analytics enabled downstream</p>
               <ul class="exp-bullets">
                 <li>Grafana monitoring through Python scripts for application health, mitigating major incidents.</li>
                 <li>Jenkins pipelines and Ansible fixes for zero-touch restarts during patching, eliminating manual recovery and onshore dependency.</li>
@@ -206,7 +207,8 @@
                data-description="<li>Created PostgreSQL views on Odoo tables and mapped business processes into dataflows</li><li>Enabled cross-team reporting for operations, sales and finance</li>">
             <div class="meta">Oct 2023 — May 2024<br>Tempe, AZ</div>
             <div>
-              <h3>SQL Developer — Local Grown Salads</h3>
+              <h3>SQL Developer</h3>
+              <div class="exp-anchor"><p class="exp-company">Local Grown Salads</p></div>
               <p class="muted">PostgreSQL · AWS · Odoo</p>
               <ul class="exp-bullets"><li>PostgreSQL views on Odoo tables enabling cross-team reporting for operations, sales and finance.</li></ul>
               <button type="button" class="details-btn" aria-label="View details for SQL Developer at Local Grown Salads">Details</button>
@@ -222,9 +224,9 @@
                data-description="<li>Improved data accuracy by <strong>60%</strong> by restructuring Oracle data with MySQL</li><li>Cut validation time from <strong>10 hours a day to seconds</strong> with automated Python data-quality checks</li><li>Migrated on-prem data to AWS Redshift for large-scale analytical workloads</li><li>Ran CI/CD for validated datasets with CodeBuild, CodePipeline and Jenkins</li>" data-highlights="60%|data accuracy gain;10 hours a day to seconds|validation time" data-groups="Data Quality:0,1;Cloud and Delivery:2,3">
             <div class="meta">Jan 2021 — Jul 2021<br>Bangalore, India</div>
             <div>
-              <h3>Data Insights & Analytics Engineer — TE Connectivity</h3>
+              <h3>Data Insights & Analytics Engineer</h3>
+              <div class="exp-anchor"><p class="exp-company">TE Connectivity</p><p class="metric-line">60% data accuracy gain · 10 hours a day to seconds validation</p></div>
               <p class="muted">Redshift · Athena · MySQL · Jenkins</p>
-              <p class="metric-line">60% data accuracy gain · 10 hours a day to seconds validation</p>
               <ul class="exp-bullets">
                 <li>Restructured Oracle data with MySQL.</li>
                 <li>Automated Python data-quality checks for validation.</li>
@@ -243,7 +245,8 @@
                data-description="<li>Gathered stock market data from NSE and applied ML algorithms for return prediction</li><li>Ran statistical tests for market analysis</li>">
             <div class="meta">June 2019 — July 2019<br>Kharagpur, India</div>
             <div>
-              <h3>Data Analyst — Indian Institute of Technology</h3>
+              <h3>Data Analyst</h3>
+              <div class="exp-anchor"><p class="exp-company">Indian Institute of Technology</p></div>
               <p class="muted">Python · MySQL · BeautifulSoup · Excel</p>
               <ul class="exp-bullets"><li>NSE stock data analysis with ML return prediction and statistical testing.</li></ul>
               <button type="button" class="details-btn" aria-label="View details for Data Analyst at Indian Institute of Technology">Details</button>
@@ -283,6 +286,7 @@
         <div id="certificates">
         <div class="card-grid cert-grid">
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Deep Learning Specialization Certificate.pdf">
+            <img class="cert-thumb" src="assets/certificates/deep-learning-specialization.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Deep Learning Specialization</h3>
             <div class="cert-meta">
               <span class="cert-source">DeepLearning.AI · Coursera</span>
@@ -291,6 +295,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: Deep Learning Specialization">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Google Advanced Data Analytics Specialization.pdf">
+            <img class="cert-thumb" src="assets/certificates/google-advanced-data-analytics.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Google Advanced Data Analytics</h3>
             <div class="cert-meta">
               <span class="cert-source">Google · Coursera</span>
@@ -299,6 +304,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: Google Advanced Data Analytics">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Introduction to ML into Production.pdf">
+            <img class="cert-thumb" src="assets/certificates/introduction-to-machine-learning-in-production.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Introduction to Machine Learning in Production</h3>
             <div class="cert-meta">
               <span class="cert-source">DeepLearning.AI · Coursera</span>
@@ -309,6 +315,7 @@
         </div>
         <div class="card-grid cert-grid cert-grid-more" id="cert-grid-more" hidden>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Data Visualization with Tableau Specialization.pdf">
+            <img class="cert-thumb" src="assets/certificates/data-visualization-with-tableau.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Data Visualization with Tableau</h3>
             <div class="cert-meta">
               <span class="cert-source">UC Davis · Coursera</span>
@@ -317,6 +324,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: Data Visualization with Tableau">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Google Data Analytics.pdf">
+            <img class="cert-thumb" src="assets/certificates/google-data-analytics-professional-certificate.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Google Data Analytics Professional Certificate</h3>
             <div class="cert-meta">
               <span class="cert-source">Google · Coursera</span>
@@ -325,6 +333,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: Google Data Analytics Professional Certificate">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Creating Business Value with Data and Looker.pdf">
+            <img class="cert-thumb" src="assets/certificates/creating-business-value-with-data-and-looker.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Creating Business Value with Data and Looker</h3>
             <div class="cert-meta">
               <span class="cert-source">Google Cloud · Coursera</span>
@@ -333,6 +342,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: Creating Business Value with Data and Looker">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/IBM Introduction to Data Science Specialization.pdf">
+            <img class="cert-thumb" src="assets/certificates/introduction-to-data-science.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Introduction to Data Science</h3>
             <div class="cert-meta">
               <span class="cert-source">IBM · Coursera</span>
@@ -341,6 +351,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: Introduction to Data Science">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/AWS Fundamentals Specialization.pdf">
+            <img class="cert-thumb" src="assets/certificates/aws-fundamentals-specialization.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>AWS Fundamentals Specialization</h3>
             <div class="cert-meta">
               <span class="cert-source">Amazon Web Services · Coursera</span>
@@ -349,6 +360,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: AWS Fundamentals Specialization">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Python for Everybody Specialization.pdf">
+            <img class="cert-thumb" src="assets/certificates/python-for-everybody-specialization.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Python for Everybody Specialization</h3>
             <div class="cert-meta">
               <span class="cert-source">University of Michigan · Coursera</span>
@@ -357,6 +369,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: Python for Everybody Specialization">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Clustering Geolocation Data Intelligently in Python.pdf">
+            <img class="cert-thumb" src="assets/certificates/clustering-geolocation-data-intelligently-in-python.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Clustering Geolocation Data Intelligently in Python</h3>
             <div class="cert-meta">
               <span class="cert-source">Coursera Project Network</span>
@@ -365,6 +378,7 @@
                       <button type="button" class="cert-view-btn" aria-label="View certificate: Clustering Geolocation Data Intelligently in Python">View certificate</button>
           </div>
           <div class="card cert-card" data-cert-href="assets/certificates/pdfs/Neural Network Visualizer Web App.pdf">
+            <img class="cert-thumb" src="assets/certificates/neural-network-visualizer-web-app-with-python.png" alt="" width="1650" height="1275" loading="lazy" decoding="async">
             <h3>Neural Network Visualizer Web App with Python</h3>
             <div class="cert-meta">
               <span class="cert-source">Coursera Project Network</span>
@@ -443,6 +457,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=20261217-0145"></script>
+  <script src="js/main.js?v=20261217-1320"></script>
 </body>
 </html>

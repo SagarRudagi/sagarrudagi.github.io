@@ -618,3 +618,67 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 @media(max-width:700px){
   .hero{padding-bottom:80px}
 }
+
+/* Shared-element expansion (Apple TV style), homepage Selected Work,
+   certificates and experience only. The card's anchor -- diagram,
+   proof number, flow, certificate image or company and proof --
+   travels as a fixed clone while the sheet materialises around it;
+   everything else fades in as the anchor lands, and closing runs
+   the same sequence backwards. The archive keeps the sheet above,
+   untouched, because these rules need .se-mode or the new anchors. */
+.card-flow{margin:12px 0 4px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:11px 13px}
+.exp-anchor{margin:0 0 8px;width:fit-content;max-width:100%}
+.exp-company{margin:0;color:var(--text);font-weight:650;font-size:1.08rem;line-height:1.35}
+.experience-card .exp-anchor .metric-line{margin:3px 0 0}
+.cert-thumb{width:76px;height:59px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:#fff}
+#certificates .cert-card{grid-template-columns:76px minmax(0,1fr) auto auto;column-gap:16px}
+@media(max-width:760px){
+  #certificates .cert-card{grid-template-columns:60px minmax(0,1fr);grid-template-areas:"thumb title" "thumb meta" "thumb btn";column-gap:14px;row-gap:4px;align-items:start}
+  #certificates .cert-thumb{grid-area:thumb;width:60px;height:46px}
+  #certificates .cert-card h3{grid-area:title}
+  #certificates .cert-meta{grid-area:meta}
+  #certificates .cert-view-btn{grid-area:btn}
+}
+
+/* Detail header band: a quiet dark wash with a green glow in the
+   corner, so the landed anchor reads as the sheet's header rather
+   than another section. The wash is its own layer because it fades
+   in on a different clock from the anchor and the extra text. */
+.se-band{position:relative;flex-shrink:0;overflow:hidden;padding:24px 28px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.se-band-bg{position:absolute;inset:0;background:radial-gradient(120% 180% at 88% -10%,rgba(0,255,136,.12),rgba(0,255,136,.03) 45%,transparent 65%),linear-gradient(120deg,#1b221d,#171717 58%,#141816)}
+.se-band-inner{position:relative}
+.se-band-label{margin:0 0 12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.se-band .arch-diagram{width:100%;max-width:none;margin:0}
+.se-flow{margin:0;max-width:620px;color:#d6d6d6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.98rem;line-height:1.7;border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:16px 18px;background:rgba(0,0,0,.24)}
+.se-metric-row{display:flex;align-items:flex-end;gap:18px 26px;flex-wrap:wrap}
+.se-metric-value{color:var(--accent);font-size:3.6rem;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.se-metric-note{padding-bottom:4px}
+.se-metric-note strong{display:block;color:var(--text);font-size:1rem;line-height:1.35}
+.se-metric-note span{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+.se-exp-anchor{width:fit-content;max-width:100%}
+.se-exp-company{margin:0;color:var(--text);font-size:1.55rem;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.se-exp-proof{margin:7px 0 0;color:var(--accent);font-weight:600;font-size:1rem;line-height:1.5}
+.sheet-company:empty{display:none}
+
+/* While a shared element flies, the old origin scale and the settle
+   animations stand down; the clone is the only thing that moves,
+   so no text reflows or crumples mid-flight. */
+.project-modal.se-mode,.experience-modal.se-mode{transition:none}
+.project-modal.se-mode .project-modal-content,.experience-modal.se-mode .experience-modal-content{transform:none;transition:none}
+.project-modal.se-mode.active .sheet-head,.experience-modal.se-mode.active .sheet-head,
+.project-modal.se-mode.active .sheet-proof,.experience-modal.se-mode.active .sheet-proof,
+.project-modal.se-mode.active .sheet-section,.experience-modal.se-mode.active .sheet-section,
+.project-modal.se-mode.active .sheet-foot,.experience-modal.se-mode.active .sheet-foot{animation:none}
+.se-sheet .sheet-head{padding:18px 28px 14px}
+.se-sheet .sheet-head .project-modal-close,.se-sheet .sheet-head .experience-modal-close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;font-size:1.15rem;color:var(--text);background:rgba(17,17,17,.58);border:1px solid rgba(255,255,255,.16);border-radius:50%;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.se-sheet .sheet-head .project-modal-close:hover,.se-sheet .sheet-head .experience-modal-close:hover{color:#00FF88;background:rgba(17,17,17,.75)}
+.se-clone{pointer-events:none;margin:0 !important;will-change:transform,opacity}
+.se-clone.cert-thumb{border-radius:8px}
+.cert-overlay.se-mode .cert-overlay-card{transform:none;transition:none}
+@media(max-width:640px){
+  .se-band{padding:18px 18px 16px}
+  .se-sheet .sheet-head{padding:16px 18px 12px}
+  .se-metric-value{font-size:3rem}
+  .se-exp-company{font-size:1.4rem}
+  .se-flow{font-size:.92rem;padding:13px 15px}
+}
