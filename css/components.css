@@ -558,8 +558,10 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
    visible rectangle. One entrance, then it stays still. On phones
    the portrait sits beside the eyebrow and heading rather than
    above them, so the name and buttons keep their position. */
+.hero{padding-top:24px}
 .hero-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center}
-.hero-inner>*{grid-column:1/-1}
+.hero-copy{display:contents}
+.hero-copy>*{grid-column:1/-1}
 .hero-inner .eyebrow,.hero-inner h1{grid-column:1}
 .hero-inner .eyebrow{align-self:end}
 .hero-inner h1{align-self:start}
@@ -572,20 +574,23 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
   /* the text column keeps a readable measure and the portrait
      spans the full hero height on the right */
   .hero-inner{grid-template-columns:minmax(0,1fr) 384px;column-gap:24px}
-  .hero-inner>*{grid-column:1}
-  .hero-portrait{grid-column:2;grid-row:1/8}
+  .hero-copy{display:flex;flex-direction:column;gap:16px;align-items:flex-start;align-self:center;grid-column:1}
+  .hero-portrait{grid-column:2;grid-row:1}
 }
 @media(min-width:701px) and (max-width:900px){
   .hero-inner{grid-template-columns:minmax(0,1fr) 252px;column-gap:10px}
-  .hero-inner>*{grid-column:1}
-  .hero-portrait{grid-column:2;grid-row:1/8;width:252px}
+  .hero-copy{display:flex;flex-direction:column;gap:16px;align-items:flex-start;align-self:center;grid-column:1}
+  .hero-portrait{grid-column:2;grid-row:1;width:252px}
 }
 @media(max-width:700px){
-  .hero{padding-top:30px}
+  .hero{padding-top:16px}
   .hero-inner{column-gap:6px;row-gap:14px}
   .hero-portrait{width:142px;margin-right:-12px}
   .hero h1{font-size:1.72rem;line-height:1.22}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-portrait img,.hero-portrait::before{animation:none}
+}
+@media(min-width:701px){
+  .hero-inner .eyebrow,.hero-inner h1{align-self:auto}
 }
