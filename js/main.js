@@ -521,13 +521,70 @@ function closeCertificateOverlay() {
     glide.style.transform='translate('+active.offsetLeft+'px,'+active.offsetTop+'px)';
     if(instant){ void glide.offsetWidth; glide.style.transition=''; }
   }
-  function apply(filter){
+  var filterGeneration=0;
+  function clearFilterStyles(card){
+    card.classList.remove('is-filter-animating');
+    card.style.height=''; card.style.opacity='';
+    card.style.paddingTop=''; card.style.paddingBottom='';
+    card.style.marginBottom=''; card.style.overflow='';
+    if('inert' in card) card.inert=false;
+    card.removeAttribute('aria-hidden');
+  }
+  function apply(filter,instant){
     var shown=0;
+    var generation=++filterGeneration;
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var animate=!instant&&!reduced&&typeof Element!=='undefined'&&Element.prototype.animate;
     cards.forEach(function(card){
       var cats=(card.getAttribute('data-category')||'').split(/\s+/).filter(Boolean);
       var show=filter==='all'||cats.indexOf(filter)!==-1;
-      card.style.display=show?'':'none';
       if(show) shown++;
+      if(!animate){
+        if(card._filterAnim){card._filterAnim.cancel();card._filterAnim=null;}
+        clearFilterStyles(card);
+        card.style.display=show?'':'none';
+        return;
+      }
+      var wasDisplayed=card.style.display!=='none';
+      var startHeight=wasDisplayed?card.offsetHeight:0;
+      var cs=window.getComputedStyle(card);
+      var startOpacity=wasDisplayed?parseFloat(cs.opacity):0;
+      var startPadTop=wasDisplayed?parseFloat(cs.paddingTop):0;
+      var startPadBottom=wasDisplayed?parseFloat(cs.paddingBottom):0;
+      var startMargin=wasDisplayed?parseFloat(cs.marginBottom):-10;
+      if(card._filterAnim){card._filterAnim.cancel();card._filterAnim=null;}
+      // Measure the natural height with animation styles cleared, in the
+      // same frame, so nothing paints at the wrong size.
+      card.style.display='';
+      clearFilterStyles(card);
+      var naturalHeight=card.offsetHeight;
+      var naturalPadTop=parseFloat(window.getComputedStyle(card).paddingTop);
+      var naturalPadBottom=parseFloat(window.getComputedStyle(card).paddingBottom);
+      var endHeight=show?naturalHeight:0;
+      if(Math.abs(startHeight-endHeight)<1&&wasDisplayed===show){
+        card.style.display=show?'':'none';
+        return;
+      }
+      card.classList.add('is-filter-animating');
+      card.style.height=startHeight+'px';
+      card.style.opacity=String(startOpacity);
+      card.style.paddingTop=startPadTop+'px';
+      card.style.paddingBottom=startPadBottom+'px';
+      card.style.marginBottom=startMargin+'px';
+      if('inert' in card) card.inert=true;
+      if(!show) card.setAttribute('aria-hidden','true');
+      var anim=card.animate([
+        {height:startHeight+'px',opacity:startOpacity,paddingTop:startPadTop+'px',paddingBottom:startPadBottom+'px',marginBottom:startMargin+'px'},
+        {height:endHeight+'px',opacity:show?1:0,paddingTop:(show?naturalPadTop:0)+'px',paddingBottom:(show?naturalPadBottom:0)+'px',marginBottom:(show?0:-10)+'px'}
+      ],{duration:380,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});
+      card._filterAnim=anim;
+      anim.onfinish=function(){
+        if(generation!==filterGeneration) return;
+        card._filterAnim=null;
+        anim.cancel();
+        clearFilterStyles(card);
+        card.style.display=show?'':'none';
+      };
     });
     chips.forEach(function(chip){
       var active=chip.getAttribute('data-filter')===filter;
@@ -549,7 +606,7 @@ function closeCertificateOverlay() {
     chip.appendChild(label);
     chip.addEventListener('click',function(){apply(filter);});
   });
-  apply('all');
+  apply('all',true);
   // Add the pill only after counts and the initial state are in place,
   // position it instantly, then reveal it so it never flies in on load.
   glide=document.createElement('span');
@@ -641,4 +698,47 @@ function closeCertificateOverlay() {
       setActive(pairs[pairs.length-1].link);
     }
   },{passive:true});
+})();
+
+// Proof-number odometer: existing Selected Work metrics only, once,
+// when scrolled into view. Screen readers keep the final value from
+// the visually hidden text; the animated digits are aria-hidden.
+(function(){
+  var els=document.querySelectorAll('.odometer[data-odometer]');
+  if(!els.length) return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function format(value,decimals,suffix){
+    return value.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals})+suffix;
+  }
+  function run(el){
+    if(el.dataset.odometerDone) return;
+    el.dataset.odometerDone='true';
+    var target=parseFloat(el.getAttribute('data-odometer'));
+    var decimals=parseInt(el.getAttribute('data-decimals')||'0',10);
+    var suffix=el.getAttribute('data-suffix')||'';
+    var out=el.querySelector('.odometer-value');
+    if(!out||isNaN(target)) return;
+    if(reduced){ out.textContent=format(target,decimals,suffix); return; }
+    var duration=900, start=null;
+    out.textContent=format(0,decimals,suffix);
+    function frame(now){
+      if(start===null) start=now;
+      var t=Math.min((now-start)/duration,1);
+      var eased=1-Math.pow(1-t,3);
+      out.textContent=format(target*eased,decimals,suffix);
+      if(t<1) requestAnimationFrame(frame);
+      else out.textContent=format(target,decimals,suffix);
+    }
+    requestAnimationFrame(frame);
+  }
+  if(reduced||!('IntersectionObserver' in window)){
+    els.forEach(run);
+    return;
+  }
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ run(entry.target); observer.unobserve(entry.target); }
+    });
+  },{threshold:0.4});
+  els.forEach(function(el){ observer.observe(el); });
 })();
