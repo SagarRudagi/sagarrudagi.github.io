@@ -607,3 +607,14 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 @media(max-width:700px){
   .hero-inner .eyebrow,.hero-inner h1{transform:translateY(16px)}
 }
+
+/* The hero gets more air below it than any other section gets, so
+   it reads as its own opening scene before Currently learning.
+   Only this gap changes; section spacing elsewhere stays put. */
+.hero{padding-bottom:112px}
+@media(min-width:701px) and (max-width:900px){
+  .hero{padding-bottom:96px}
+}
+@media(max-width:700px){
+  .hero{padding-bottom:80px}
+}
