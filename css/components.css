@@ -438,3 +438,78 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .odometer{display:inline-block;min-width:6ch;text-align:right;font-variant-numeric:tabular-nums}
 .odometer-value{display:inline-block;font-variant-numeric:tabular-nums}
+
+/* Polish bundle: cursor edge glow, arrow hovers, mobile menu morph
+   and copy email. Colors, scale, section order and layout stay. */
+.has-edge-glow{isolation:isolate}
+.card-glow-halo,.card-glow-edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.card-glow-halo{z-index:-1;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(0,255,136,.15),rgba(0,255,136,.05) 42%,transparent 72%)}
+.card-glow-edge{z-index:2;padding:2px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(0,255,136,1),rgba(0,255,136,.55) 34%,rgba(0,255,136,.08) 62%,transparent 78%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.has-edge-glow.is-glowing .card-glow-halo,.has-edge-glow.is-glowing .card-glow-edge{opacity:1}
+@media(hover:hover) and (pointer:fine){
+  /* The glow replaces the old green wash and the 2px lift on these
+     cards, so the card and its text stay exactly where they are. */
+  .has-edge-glow::before,.has-edge-glow::after{display:none}
+  .has-edge-glow:hover{transform:none}
+}
+
+.link-arrow{display:inline-block;margin-left:6px;transition:transform .22s cubic-bezier(.22,1,.36,1);will-change:transform}
+.link-arrow-left{margin-left:0;margin-right:6px}
+.selected-grid .links a .link-arrow,.sheet-btn .link-arrow{margin-left:-1px}
+a:hover .link-arrow,a:focus-visible .link-arrow,button:hover .link-arrow,button:focus-visible .link-arrow{transform:translateX(4px)}
+a:hover .link-arrow-diag,a:focus-visible .link-arrow-diag{transform:translate(3px,-3px)}
+a:hover .link-arrow-left,a:focus-visible .link-arrow-left{transform:translateX(-4px)}
+
+.nav-toggle span{transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .18s ease;transform-origin:center}
+.nav-toggle.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.is-open span:nth-child(2){opacity:0;transform:scaleX(.2)}
+.nav-toggle.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:820px){
+  .site-nav{transform-origin:top right}
+}
+
+.contact-email{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 0}
+.contact-email-address{color:var(--text);font-weight:600;font-size:1rem}
+.contact-email-address:hover{color:var(--accent);opacity:1}
+.copy-email-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:108px;padding:9px 14px;background:transparent;color:var(--accent);border:1px solid rgba(0,255,136,.4);border-radius:6px;font-size:.9rem;font-weight:600;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.copy-email-btn:hover{background:rgba(0,255,136,.1)}
+.copy-email-btn svg{flex-shrink:0;display:block}
+.copy-email-btn .copy-check{display:none}
+.copy-email-btn.is-copied{background:rgba(0,255,136,.12);border-color:var(--accent)}
+.copy-email-btn.is-copied .copy-icon{display:none}
+.copy-email-btn.is-copied .copy-check{display:block}
+.copy-check path{stroke-dasharray:22;stroke-dashoffset:22}
+.copy-email-btn.is-copied .copy-check path{animation:copy-check-draw .38s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes copy-check-draw{to{stroke-dashoffset:0}}
+.copy-email-btn.is-failed{color:#ff9c9c;border-color:rgba(255,156,156,.55)}
+@media(prefers-reduced-motion:reduce){
+  .copy-email-btn.is-copied .copy-check path{stroke-dashoffset:0;animation:none}
+  .link-arrow{transition:none}
+  .card-glow-halo,.card-glow-edge{transition:none}
+}
+
+/* Timing polish: exits run about a fifth shorter than entrances,
+   one press scale everywhere, and modal details settle in sequence
+   inside the existing origin-aware opening. */
+/* The closed state carries the closing duration, so removing
+   .active or .is-open shrinks in 300ms against a 400ms opening. */
+.project-modal,.experience-modal{transition:opacity .28s ease,visibility .3s ease}
+.project-modal-content,.experience-modal-content{transition:transform .3s cubic-bezier(.25,.46,.45,.94)}
+.project-modal.active .project-modal-content,.experience-modal.active .experience-modal-content{transition-duration:.4s}
+.cert-overlay-card{transition:transform .3s cubic-bezier(.25,.46,.45,.94)}
+.cert-overlay-card.is-open{transition-duration:.4s}
+
+button,.cta,.sheet-btn,.project .links a,.contact-link{transition:transform .12s ease,background-color .2s ease,background .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease,box-shadow .2s ease}
+button:active,.cta:active,.sheet-btn:active,.project .links a:active,.contact-link:active,.filter-bar.has-glide .filter-chip:active{transform:scale(.97)}
+
+@keyframes sheet-settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.project-modal.active .sheet-head,.experience-modal.active .sheet-head{animation:sheet-settle .26s cubic-bezier(.25,.46,.45,.94) both}
+.project-modal.active .sheet-proof,.experience-modal.active .sheet-proof{animation:sheet-settle .26s cubic-bezier(.25,.46,.45,.94) .07s both}
+.project-modal.active .sheet-section,.experience-modal.active .sheet-section{animation:sheet-settle .26s cubic-bezier(.25,.46,.45,.94) .12s both}
+.project-modal.active .sheet-foot,.experience-modal.active .sheet-foot{animation:sheet-settle .26s cubic-bezier(.25,.46,.45,.94) .16s both}
+@media(prefers-reduced-motion:reduce){
+  .project-modal.active .sheet-head,.experience-modal.active .sheet-head,
+  .project-modal.active .sheet-proof,.experience-modal.active .sheet-proof,
+  .project-modal.active .sheet-section,.experience-modal.active .sheet-section,
+  .project-modal.active .sheet-foot,.experience-modal.active .sheet-foot{animation:none}
+}

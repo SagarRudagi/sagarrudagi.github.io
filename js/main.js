@@ -249,7 +249,7 @@ function openProjectModal(projectCard) {
       const a = sheetEl('a', 'sheet-btn');
       a.href = link.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.setAttribute('aria-label', 'View code for ' + projectCard.getAttribute('data-title') + ' on GitHub');
-      a.innerHTML = '<svg class="sheet-gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span>';
+      a.innerHTML = '<svg class="sheet-gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span><span class="link-arrow link-arrow-diag" aria-hidden="true">↗</span>';
       foot.appendChild(a);
     });
   } else {
@@ -485,7 +485,7 @@ function expandCertificate(certCard, pdfUrl) {
     // Shrink back toward the same card, then remove
     container.classList.remove('is-open');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(function(){ if(overlay.parentNode) overlay.remove(); }, reduced ? 0 : 410);
+    setTimeout(function(){ if(overlay.parentNode) overlay.remove(); }, reduced ? 0 : 310);
   };
 }
 
@@ -498,19 +498,71 @@ function closeCertificateOverlay() {
 
 
 
-// Mobile navigation
+// Mobile navigation: the panel grows out of the hamburger and the
+// hamburger morphs into an X. It stays in flow under the sticky bar,
+// so nothing drops over the title. Nav-link clicks close it at once,
+// because animating the header height during the smooth anchor
+// scroll would move the target out from under the scroll.
 (function(){
   var toggle=document.querySelector('.nav-toggle');
   var nav=document.getElementById('site-nav');
   if(!toggle||!nav) return;
-  function setOpen(open){
-    nav.classList.toggle('is-open',open);
+  var header=toggle.closest('header');
+  var anim=null;
+  var isOpen=false;
+  function reduced(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function mobile(){ return window.matchMedia('(max-width: 820px)').matches; }
+  function cleanup(){
+    anim=null;
+    nav.style.height=''; nav.style.overflow=''; nav.style.opacity='';
+    nav.style.paddingTop=''; nav.style.paddingBottom=''; nav.style.marginTop='';
+  }
+  function setOpen(open,instant){
+    if(open===isOpen&&!instant) return;
+    isOpen=open;
+    toggle.classList.toggle('is-open',open);
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    // Where the panel is right now, so a rapid second tap reverses
+    // from mid-animation instead of jumping.
+    var current=nav.classList.contains('is-open')?nav.offsetHeight:0;
+    if(anim){ anim.cancel(); anim=null; }
+    if(instant||reduced()||!mobile()||!nav.animate){
+      nav.classList.toggle('is-open',open);
+      cleanup();
+      return;
+    }
+    nav.classList.add('is-open');
+    nav.style.height=''; nav.style.paddingTop=''; nav.style.paddingBottom=''; nav.style.marginTop='';
+    var full=nav.offsetHeight;
+    var cs=getComputedStyle(nav);
+    var shut={height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px',marginTop:'0px'};
+    var grown={height:full+'px',opacity:1,paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,marginTop:cs.marginTop};
+    var from=open?(current>0&&current<full?{height:current+'px',opacity:1}:shut):(current>0&&current<full?{height:current+'px',opacity:1}:grown);
+    var to=open?grown:shut;
+    nav.style.overflow='hidden';
+    anim=nav.animate([from,to],{duration:open?340:270,easing:'cubic-bezier(.25,.46,.45,.94)'});
+    if(open){
+      nav.querySelectorAll('a').forEach(function(a,i){
+        a.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],
+          {duration:260,delay:40+i*35,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+      });
+    }
+    anim.onfinish=function(){
+      if(!isOpen) nav.classList.remove('is-open');
+      cleanup();
+    };
   }
-  toggle.addEventListener('click',function(){setOpen(!nav.classList.contains('is-open'));});
-  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') setOpen(false);});
+  toggle.addEventListener('click',function(){ setOpen(!isOpen); });
+  // Capture phase, so the panel closes before the smooth-scroll
+  // handler measures the target. Measuring with the panel open
+  // scrolled about 175px past the section on a phone.
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setOpen(false,true); },true); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
+  document.addEventListener('click',function(e){
+    if(isOpen&&header&&!header.contains(e.target)) setOpen(false);
+  });
+  window.addEventListener('resize',function(){ if(!mobile()&&isOpen) setOpen(false,true); });
 })();
 
 // All Projects filter, with one green pill gliding between chips
@@ -520,18 +572,39 @@ function closeCertificateOverlay() {
   var cards=document.querySelectorAll('#all-projects-grid .card.project');
   var status=document.querySelector('.filter-status');
   if(!bar||!chips.length||!cards.length) return;
-  var glide=null;
+  var glide=null,glidePos=null,stretchAnim=null;
   // Offset geometry is in local CSS pixels, so html zoom needs no
   // correction and wrapped chips on mobile are handled by offsetTop.
   function moveGlide(instant){
     if(!glide) return;
     var active=bar.querySelector('.filter-chip.is-active');
     if(!active) return;
+    var target={x:active.offsetLeft,y:active.offsetTop};
     if(instant) glide.style.transition='none';
     glide.style.width=active.offsetWidth+'px';
     glide.style.height=active.offsetHeight+'px';
-    glide.style.transform='translate('+active.offsetLeft+'px,'+active.offsetTop+'px)';
+    glide.style.transform='translate('+target.x+'px,'+target.y+'px)';
     if(instant){ void glide.offsetWidth; glide.style.transition=''; }
+    // Squash and stretch while the pill travels, 8 to 12 percent
+    // along whichever axis dominates, so a wrapped row on a phone
+    // stretches downward instead of sideways. The standalone scale
+    // property keeps this clear of the translate transition, and it
+    // always settles back to exactly 1 on the target chip.
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(stretchAnim){ stretchAnim.cancel(); stretchAnim=null; }
+    if(!instant&&!reduced&&glidePos&&glide.animate){
+      var dx=target.x-glidePos.x,dy=target.y-glidePos.y;
+      var dist=Math.hypot(dx,dy);
+      if(dist>4){
+        var stretch=1.08+Math.min(.04,dist/4000);
+        var squash=1-(stretch-1)*.45;
+        var peak=Math.abs(dx)>=Math.abs(dy)?stretch+' '+squash:squash+' '+stretch;
+        stretchAnim=glide.animate(
+          [{scale:'1 1'},{scale:peak,offset:.3},{scale:peak,offset:.55},{scale:'1 1'}],
+          {duration:300,easing:'cubic-bezier(.25,.46,.45,.94)'});
+      }
+    }
+    glidePos=target;
   }
   var filterGeneration=0;
   function clearFilterStyles(card){
@@ -797,4 +870,158 @@ function closeCertificateOverlay() {
     });
   },{threshold:0.4});
   els.forEach(function(el){ observer.observe(el); });
+})();
+
+// Arrow hovers: one arrow inside each action link or button, moved
+// by transform only on hover and keyboard focus, so nothing shifts.
+(function(){
+  function addArrow(el,glyph,extra,before){
+    if(!el||el.querySelector('.link-arrow')) return;
+    var span=document.createElement('span');
+    span.className='link-arrow'+(extra?' '+extra:'');
+    span.setAttribute('aria-hidden','true');
+    span.textContent=glyph;
+    if(before) el.insertBefore(span,el.firstChild); else el.appendChild(span);
+  }
+  // Links that leave the site get a diagonal arrow.
+  document.querySelectorAll('.links a, .roadmap-link a').forEach(function(a){ addArrow(a,'↗','link-arrow-diag'); });
+  document.querySelectorAll('.details-btn, .archive-link a, .cert-view-btn').forEach(function(el){ addArrow(el,'→'); });
+  // The repo and back links already carry an arrow in their text.
+  // Lift it into a span so it can move, keeping the wording identical.
+  document.querySelectorAll('.section-intro a').forEach(function(a){
+    var node=a.lastChild;
+    if(node&&node.nodeType===3&&/↗\s*$/.test(node.textContent)){
+      node.textContent=node.textContent.replace(/\s*↗\s*$/,'');
+      addArrow(a,'↗','link-arrow-diag');
+    }
+  });
+  document.querySelectorAll('.back-link a').forEach(function(a){
+    var node=a.firstChild;
+    if(node&&node.nodeType===3&&/^\s*←/.test(node.textContent)){
+      node.textContent=node.textContent.replace(/^\s*←\s*/,'');
+      addArrow(a,'←','link-arrow-left',true);
+    }
+  });
+})();
+
+// Cursor edge glow, fine pointers only. A bright segment of the card
+// border follows the cursor, with a faint halo behind the content.
+// Both layers ignore the pointer, so links inside the card keep
+// every click, and the card itself does not move.
+(function(){
+  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var cards=document.querySelectorAll('.selected-grid > .card, .experience-card, #all-projects-grid > .card');
+  cards.forEach(function(card){
+    card.classList.add('has-edge-glow');
+    ['card-glow-halo','card-glow-edge'].forEach(function(cls){
+      var layer=document.createElement('span');
+      layer.className=cls;
+      layer.setAttribute('aria-hidden','true');
+      card.appendChild(layer);
+    });
+    var frame=null,last=null;
+    function paint(){
+      frame=null;
+      if(!last) return;
+      var r=card.getBoundingClientRect();
+      if(!r.width||!r.height) return;
+      // Percentages, so html zoom needs no correction.
+      card.style.setProperty('--mx',((last.x-r.left)/r.width*100).toFixed(2)+'%');
+      card.style.setProperty('--my',((last.y-r.top)/r.height*100).toFixed(2)+'%');
+    }
+    card.addEventListener('pointermove',function(e){
+      if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen') return;
+      last={x:e.clientX,y:e.clientY};
+      card.classList.add('is-glowing');
+      if(!frame) frame=requestAnimationFrame(paint);
+    });
+    card.addEventListener('pointerleave',function(){
+      last=null;
+      card.classList.remove('is-glowing');
+    });
+  });
+})();
+
+// Copy email in Contact, with a drawn check. The Clipboard API goes
+// first and a hidden textarea covers older or restricted contexts.
+// If both fail the button says so, rather than pretending.
+(function(){
+  var btn=document.querySelector('.copy-email-btn');
+  if(!btn) return;
+  var label=btn.querySelector('.copy-email-label');
+  var status=document.getElementById('copy-email-status');
+  var email=btn.getAttribute('data-copy-email');
+  var timer=null;
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=email;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0,email.length);
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    btn.focus();
+    return ok;
+  }
+  function show(state){
+    clearTimeout(timer);
+    btn.classList.toggle('is-copied',state==='copied');
+    btn.classList.toggle('is-failed',state==='failed');
+    if(state==='copied'){
+      label.textContent='Copied';
+      if(status) status.textContent='Email address copied: '+email;
+    }else if(state==='failed'){
+      label.textContent='Copy failed';
+      if(status) status.textContent='Copy failed. The email address is '+email;
+    }else{
+      label.textContent='Copy';
+      if(status) status.textContent='';
+      return;
+    }
+    timer=setTimeout(function(){ show('idle'); },state==='copied'?2200:3200);
+  }
+  btn.addEventListener('click',function(){
+    function done(ok){ show(ok?'copied':'failed'); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(function(){ done(true); },function(){ done(fallback()); });
+    }else done(fallback());
+  });
+})();
+
+// Expanding rows arrive in a short cascade, 30ms apart with the
+// delay capped, so a long list never keeps the reader waiting.
+// Transform and opacity only: the layout lands once, nothing janks.
+(function(){
+  function reduced(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function cascade(rows,cap){
+    if(reduced()||!rows.length||!rows[0].animate) return;
+    rows.forEach(function(row,i){
+      row.animate(
+        [{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:260,delay:Math.min(i,cap)*30,easing:'cubic-bezier(.25,.46,.45,.94)',fill:'backwards'});
+    });
+  }
+  document.querySelectorAll('.learn-expand').forEach(function(details){
+    details.addEventListener('toggle',function(){
+      if(details.open) cascade(Array.from(details.querySelectorAll('li')),6);
+    });
+  });
+  var toggle=document.getElementById('cert-toggle');
+  var more=document.getElementById('cert-grid-more');
+  if(toggle&&more){
+    // Registered after the show/hide handler, so `hidden` is already
+    // settled here. The extra cards also carry the scroll fade-in;
+    // that transition is parked during the cascade so the two
+    // transforms do not fight, then handed back.
+    toggle.addEventListener('click',function(){
+      if(more.hidden) return;
+      var cards=Array.from(more.querySelectorAll('.cert-card'));
+      cards.forEach(function(c){ c.classList.add('visible'); c.style.transition='none'; });
+      void more.offsetHeight;
+      cascade(cards,7);
+      setTimeout(function(){ cards.forEach(function(c){ c.style.transition=''; }); },reduced()?0:520);
+    });
+  }
 })();
