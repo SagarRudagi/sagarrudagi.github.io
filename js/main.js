@@ -522,13 +522,27 @@ function seTryOpenSheet(modal, contentSel, card, closeSel, b){
 function seCloseSheet(st){
   seAnimateClose(st, function(){
     var modal = st.root;
+    // By now the shared-element close has already faded the sheet
+    // out and landed the anchor back in its card. Removing .se-mode
+    // restores the plain modal transitions (root opacity and
+    // visibility, content scale to .85), so without this guard the
+    // browser replays them from the fully open state: the whole
+    // modal pops back at full size and shrinks a second time. Hold
+    // transitions off while the classes come off, commit that final
+    // state with a reflow, then hand the transitions back for the
+    // archive and reduced-motion paths.
+    modal.style.transition = 'none';
+    if(st.content) st.content.style.transition = 'none';
     modal.classList.remove('active', 'se-mode');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if(currentModal === modal) currentModal = null;
     var band = modal.querySelector('.se-band');
     if(band) band.remove();
     if(st.content) st.content.classList.remove('se-sheet');
+    void modal.offsetWidth;
+    modal.style.transition = '';
+    if(st.content) st.content.style.transition = '';
+    document.body.style.overflow = '';
+    if(currentModal === modal) currentModal = null;
   });
 }
 
