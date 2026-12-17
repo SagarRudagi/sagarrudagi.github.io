@@ -751,12 +751,59 @@ function closeCertificateOverlay() {
 (function(){
   var links=Array.from(document.querySelectorAll('.site-nav a'));
   if(!links.length) return;
+  var nav=document.getElementById('site-nav');
+  // One pill glides behind the active link. It stretches in the
+  // direction of travel, squashes slightly when it lands, then
+  // settles exactly behind the selected link. The standalone scale
+  // property keeps squash and stretch clear of the translate
+  // transition, the same approach as the archive filter pill.
+  var pill=document.createElement('span');
+  pill.className='nav-pill';
+  pill.setAttribute('aria-hidden','true');
+  nav.insertBefore(pill,nav.firstChild);
+  var current=null,pillPos=null,pillAnim=null;
+  function movePill(instant){
+    if(!current||window.matchMedia('(max-width: 820px)').matches) return;
+    var target={x:current.offsetLeft,y:current.offsetTop};
+    if(!pillPos) instant=true;
+    if(instant) pill.style.transition='none';
+    pill.style.width=current.offsetWidth+'px';
+    pill.style.height=current.offsetHeight+'px';
+    pill.style.transform='translate('+target.x+'px,'+target.y+'px)';
+    pill.classList.add('is-ready');
+    if(instant){ void pill.offsetWidth; pill.style.transition=''; }
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(pillAnim){ pillAnim.cancel(); pillAnim=null; }
+    if(!instant&&!reduced&&pillPos&&pill.animate){
+      var dx=target.x-pillPos.x,dy=target.y-pillPos.y;
+      var dist=Math.hypot(dx,dy);
+      if(dist>4){
+        var stretch=1.09+Math.min(.03,dist/6000);
+        var thin=1-(stretch-1)*.5;
+        var horiz=Math.abs(dx)>=Math.abs(dy);
+        var peak=horiz?stretch+' '+thin:thin+' '+stretch;
+        var landing=horiz?'0.95 1.07':'1.07 0.95';
+        pillAnim=pill.animate(
+          [{scale:'1 1'},{scale:peak,offset:.28},{scale:peak,offset:.55},
+           {scale:landing,offset:.84},{scale:'1 1'}],
+          {duration:470,easing:'cubic-bezier(.25,.46,.45,.94)'});
+      }
+    }
+    pillPos=target;
+  }
+  window.addEventListener('resize',function(){ movePill(true); });
+  window.addEventListener('load',function(){ movePill(true); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ movePill(true); });
   function setActive(link){
+    if(!link) return;
+    var changed=link!==current;
+    current=link;
     links.forEach(function(a){
       var on=a===link;
       a.classList.toggle('is-active',on);
       if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
     });
+    if(changed) movePill(false);
   }
   if(/projects\.html$/.test(location.pathname)){
     setActive(links.find(function(a){return /#projects$/.test(a.getAttribute('href'));}));

@@ -22,7 +22,7 @@ html{zoom:0.9}
   html{transform:scale(0.9);transform-origin:top left;width:111.12%}
   body{overflow-x:hidden}
 }
-section[id]{scroll-margin-top:72px}
+section[id]{scroll-margin-top:94px}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
