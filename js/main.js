@@ -380,6 +380,15 @@ function seAnimateClose(st, done){
     if(l.shadow) to.boxShadow = '0 20px 60px rgba(0,0,0,0)';
     seAnim(st, l.el, [panelNow[i], to], {delay: 70, duration: 150, easing: 'ease-out'});
   });
+  // The panel box itself leaves early and as one piece. Fading only
+  // its background left an empty black box (borders, band line,
+  // shadow) hanging on screen while the anchor flew home, which
+  // then vanished abruptly on landing. Content opacity takes every
+  // trace of the box with it well before mid-flight; the clone lives
+  // on body, so it is unaffected.
+  if(st.content) seAnim(st, st.content,
+    [{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(.985)'}],
+    {delay: 25, duration: 135, easing: 'ease-out'});
   seAnim(st, st.target, [{opacity: targetNow.opacity}, {opacity: 0}],
     {duration: 95, easing: 'ease-out'});
   seAnim(st, st.clone, [{opacity: cloneOpacity}, {opacity: 1}],
@@ -391,7 +400,7 @@ function seAnimateClose(st, done){
       {borderRadius: '6px'}],
       {delay: 115, duration: 325, easing: 'cubic-bezier(.4,.1,.25,1)'});
   seAnim(st, st.root, [{backgroundColor: rootNow.backgroundColor}, {backgroundColor: 'rgba(0,0,0,0)'}],
-    {delay: 130, duration: 310, easing: 'ease-out'});
+    {delay: 40, duration: 300, easing: 'ease-out'});
   st.timer = setTimeout(function(){
     if(seState !== st) return;
     seClearAnims(st);
@@ -399,6 +408,7 @@ function seAnimateClose(st, done){
     st.src.style.visibility = '';
     st.target.style.opacity = '';
     st.root.style.backgroundColor = '';
+    if(st.content){ st.content.style.opacity = ''; st.content.style.transform = ''; }
     if(st.bandBg) st.bandBg.style.opacity = '';
     st.groups.forEach(function(g){ g.el.style.opacity = ''; g.el.style.transform = ''; });
     st.panelLayers.forEach(function(l){
