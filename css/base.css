@@ -28,3 +28,36 @@ section[id]{scroll-margin-top:94px}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .fade-in-up{opacity:1;transform:none}
 }
+
+/* Custom scrollbars, matched to the page. Fine pointers only: touch
+   devices keep their natural overlay bars, so no gutter appears on phones.
+   The track is transparent, so the same bar blends into the page, the
+   modal panels and the certificate overlay without per-container colors. */
+@media (hover:hover) and (pointer:fine){
+  html{scrollbar-gutter:stable}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#2f5b45;border:3px solid transparent;border-radius:999px;background-clip:padding-box}
+  ::-webkit-scrollbar-thumb:hover{background:#00c86f;border-width:2px;background-clip:padding-box}
+  ::-webkit-scrollbar-thumb:active{background:var(--accent);border-width:2px;background-clip:padding-box}
+  ::-webkit-scrollbar-corner{background:transparent}
+  ::-webkit-scrollbar-button{display:none;width:0;height:0}
+  /* Inside panels the bar can sit a little slimmer than the page bar */
+  .sheet-body::-webkit-scrollbar,
+  .cert-card.expanded::-webkit-scrollbar,
+  .modal .modal-card::-webkit-scrollbar{width:9px;height:9px}
+  .sheet-body::-webkit-scrollbar-thumb,
+  .cert-card.expanded::-webkit-scrollbar-thumb,
+  .modal .modal-card::-webkit-scrollbar-thumb{border-width:2px}
+  .sheet-body::-webkit-scrollbar-thumb:hover,
+  .cert-card.expanded::-webkit-scrollbar-thumb:hover,
+  .modal .modal-card::-webkit-scrollbar-thumb:hover{border-width:1px}
+}
+/* Firefox: standard properties only, since setting them in Chromium
+   would switch off the WebKit styling above */
+@supports (scrollbar-color:auto) and (not selector(::-webkit-scrollbar)){
+  @media (hover:hover) and (pointer:fine){
+    *{scrollbar-width:thin;scrollbar-color:#2f5b45 transparent}
+    html{scrollbar-gutter:stable}
+  }
+}
