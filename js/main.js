@@ -703,7 +703,8 @@ function openExperienceModal(expCard) {
   foot.innerHTML = '';
   const resume = sheetEl('a', 'sheet-btn sheet-btn-quiet', 'Download Resume');
   resume.href = 'assets/documents/resume/SagarRudagi_Resume.pdf';
-  resume.setAttribute('download', '');
+  resume.target = '_blank';
+  resume.rel = 'noopener noreferrer';
   foot.appendChild(resume);
 
   if(!seTryOpenSheet(modal, '.experience-modal-content', expCard, '.experience-modal-close', se))
@@ -799,7 +800,8 @@ function expandCertificate(certCard, pdfUrl) {
   
   const downloadBtn = document.createElement('a');
   downloadBtn.href = pdfUrl;
-  downloadBtn.download = certName + '.pdf';
+  downloadBtn.target = '_blank';
+  downloadBtn.rel = 'noopener noreferrer';
   downloadBtn.innerHTML = '⬇ Download PDF';
   downloadBtn.title = 'Download certificate as PDF';
   downloadBtn.style.cssText = 'background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:#00FF88;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:500;cursor:pointer;transition:all 0.2s ease;font-size:0.9rem;display:flex;align-items:center;gap:4px;';
