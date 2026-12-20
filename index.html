@@ -23,7 +23,7 @@
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap' rel='stylesheet'>
   <link rel="stylesheet" href="css/base.css?v=20261218-2035">
   <link rel="stylesheet" href="css/layout.css?v=20261211-1414">
-  <link rel="stylesheet" href="css/components.css?v=20261217-1400">
+  <link rel="stylesheet" href="css/components.css?v=20261220-1650">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -111,12 +111,18 @@
         <div class="selected-grid">
 
           <article class="card project project-wide" data-anchor="diagram" data-title="Movie Recommender System" data-description="<li>Indexed <strong>22,998 titles</strong> from five catalogs into persisted <strong>FAISS</strong> vector stores for sub-second similarity search</li><li>Built an <strong>Ollama</strong> embedding pipeline with L2-normalized vectors</li><li>Streamlit frontend for searching similar titles</li>" data-tech="FAISS,Ollama,Streamlit,Python,Vector Search" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/Movie-Recommender-System"}]' data-highlights="22,998|titles indexed;Sub-second|similarity search;Minutes to seconds|preparation" data-decision="Replaced an O(N) per-item loop with a single-query embed plus FAISS search, eliminating about 23k model calls and cutting preparation from minutes to seconds.">
+            <div class="movie-text">
             <p class="card-eyebrow">AI · Vector Search</p>
             <h3>Movie Recommender System</h3>
             <p class="outcome">Semantic movie search over five catalogs with local embeddings</p>
-            <p class="metric-line"><span class="odometer" data-odometer="22998" data-decimals="0"><span class="sr-only">22,998</span><span class="odometer-value" aria-hidden="true">22,998</span></span> titles indexed · sub-second search · preparation cut from minutes to seconds</p>
             <p>Full-stack recommender indexing titles from Netflix, Amazon, Hulu and Disney catalogs into FAISS. One query embed plus a FAISS lookup replaced about 23k per-item model calls.</p>
-            <svg class="arch-diagram" viewBox="0 30 560 60" role="img" aria-label="Architecture diagram: five movie catalogs feed an Ollama embedding pipeline into a FAISS index that a Streamlit app queries">
+            <p class="status-label">Personal project</p>
+            <p class="stack-line">Python · Ollama · FAISS · Streamlit</p>
+            <div class="links"><a href="https://github.com/SagarRudagi/Movie-Recommender-System" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span></a><button type="button" class="details-btn" aria-label="View details for Movie Recommender System">Details</button></div>
+            </div>
+            <div class="movie-visual">
+              <p class="movie-visual-label">Architecture</p>
+              <svg class="arch-diagram" viewBox="0 30 560 60" role="img" aria-label="Architecture diagram: five movie catalogs feed an Ollama embedding pipeline into a FAISS index that a Streamlit app queries">
               <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3a3a3"/></marker></defs>
               <g font-family="ui-monospace, monospace" font-size="11" fill="#ffffff">
                 <rect x="2" y="38" width="104" height="44" rx="8" fill="#1c1c1c" stroke="rgba(255,255,255,.18)"/>
@@ -138,18 +144,25 @@
                 <line x1="396" y1="60" x2="430" y2="60" marker-end="url(#arr)"/>
               </g>
             </svg>
-            <p class="arch-flow">5 catalogs → Ollama embeddings → FAISS index → Streamlit</p>
-            <p class="status-label">Personal project</p>
-            <p class="stack-line">Python · Ollama · FAISS · Streamlit</p>
-            <div class="links"><a href="https://github.com/SagarRudagi/Movie-Recommender-System" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span></a><button type="button" class="details-btn" aria-label="View details for Movie Recommender System">Details</button></div>
+              <p class="arch-flow">5 catalogs → Ollama embeddings → FAISS index → Streamlit</p>
+              <div class="metric-line movie-stats">
+                <span class="movie-stat"><strong><span class="odometer" data-odometer="22998" data-decimals="0"><span class="sr-only">22,998</span><span class="odometer-value" aria-hidden="true">22,998</span></span></strong><span>titles indexed</span></span>
+                <span class="movie-stat"><strong>Sub-second</strong><span>similarity search</span></span>
+                <span class="movie-stat"><strong>Minutes → seconds</strong><span>preparation</span></span>
+              </div>
+            </div>
           </article>
 
           <article class="card project" data-anchor="metric" data-title="Quora Question Pairs" data-description="<li>Identified duplicate questions on Quora using feature engineering and multiple ML models</li><li>Compared classical models including <strong>XGBoost</strong> ensembles</li><li>Implemented <strong>LSTM networks</strong> for a deep learning approach</li><li>Achieved <strong>79.29% accuracy</strong></li>" data-tech="NLP,NLTK,Spacy,XGBoost,TensorFlow,LSTM" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/QuoraQuestionPairs"}]' data-highlights="79.29%|accuracy;XGBoost + LSTM|classical and deep compared">
             <p class="card-eyebrow">NLP · Machine Learning</p>
             <h3>Quora Question Pairs</h3>
             <p class="outcome">Spotting duplicate questions before they split answers</p>
-            <p class="metric-line"><span class="odometer" data-odometer="79.29" data-decimals="2" data-suffix="%"><span class="sr-only">79.29%</span><span class="odometer-value" aria-hidden="true">79.29%</span></span> accuracy</p>
             <p>Duplicate question detection with feature engineering, XGBoost ensembles and LSTM networks. Classical ML and deep learning compared on the same task.</p>
+
+            <div class="metric-line card-metric">
+              <span class="card-metric-value"><span class="odometer" data-odometer="79.29" data-decimals="2" data-suffix="%"><span class="sr-only">79.29%</span><span class="odometer-value" aria-hidden="true">79.29%</span></span></span>
+              <span class="card-metric-note"><strong>accuracy</strong><span>XGBoost + LSTM · classical and deep compared</span></span>
+            </div>
             <p class="status-label">Coursework</p>
             <p class="stack-line">NLTK · Spacy · XGBoost · TensorFlow</p>
             <div class="links"><a href="https://github.com/SagarRudagi/QuoraQuestionPairs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span></a><button type="button" class="details-btn" aria-label="View details for Quora Question Pairs">Details</button></div>
@@ -399,15 +412,10 @@
         
         <div class="contact-primary">
           <a href="https://www.linkedin.com/in/sagarrudagi" target="_blank" rel="noopener noreferrer" class="contact-link contact-link-primary"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg><span>LinkedIn</span></a>
-          <a href="mailto:sagarrudagi@gmail.com" class="contact-link contact-link-primary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg><span>Email</span></a>
+          <div class="contact-link contact-link-primary contact-email-tile"><a class="contact-email-address" href="mailto:sagarrudagi@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg><span>sagarrudagi@gmail.com</span></a><button type="button" class="copy-email-btn" data-copy-email="sagarrudagi@gmail.com" aria-label="Copy email address sagarrudagi@gmail.com"><svg class="copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="copy-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5.2 5.2L20 6.8"/></svg><span class="copy-email-label">Copy</span></button><span class="sr-only" role="status" aria-live="polite" id="copy-email-status"></span></div>
           <a href="https://github.com/SagarRudagi" target="_blank" rel="noopener noreferrer" class="contact-link contact-link-primary"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>GitHub</span></a>
           <a href="assets/documents/resume/SagarRudagi_Resume.pdf" download class="contact-link contact-link-primary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span>Download Resume</span></a>
         </div>
-        <p class="contact-email">
-          <a class="contact-email-address" href="mailto:sagarrudagi@gmail.com">sagarrudagi@gmail.com</a>
-          <button type="button" class="copy-email-btn" data-copy-email="sagarrudagi@gmail.com" aria-label="Copy email address sagarrudagi@gmail.com"><svg class="copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="copy-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5.2 5.2L20 6.8"/></svg><span class="copy-email-label">Copy</span></button>
-          <span class="sr-only" role="status" aria-live="polite" id="copy-email-status"></span>
-        </p>
         <div class="contact-secondary" aria-label="More profiles">
           <a href="https://public.tableau.com/app/profile/sagar.rudagi3488/vizzes" target="_blank" rel="noopener noreferrer">Tableau</a>
           <a href="https://leetcode.com/CodingRook/" target="_blank" rel="noopener noreferrer">LeetCode</a>
@@ -422,7 +430,6 @@
     <div class="container">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <div>&copy; Sagar Rudagi 2026 · Last updated December 2026</div>
-        <div style="color:var(--muted)">Email: <a href="mailto:sagarrudagi@gmail.com">sagarrudagi@gmail.com</a></div>
       </div>
     </div>
   </footer>

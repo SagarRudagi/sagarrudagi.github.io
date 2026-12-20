@@ -695,3 +695,158 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
   #certificates .cert-view-btn{margin:0;max-width:96px;white-space:normal;text-align:center;line-height:1.35;padding:10px 10px;justify-self:end}
 }
 @media(max-width:760px){#certificates .cert-view-btn .link-arrow{display:none}}
+
+/* Design bundles A and B: layout balance on laptop, compaction on
+   phones. Colors, scale, section order, hierarchy (bundle C) and the
+   degree rows are untouched, and so is every shared-element anchor:
+   the diagram, the 79.29% odometer, the PDF flow, the certificate
+   thumbnails and the experience company all keep their classes. */
+
+/* A1 Movie: text left, architecture right on laptop, so the diagram
+   no longer stops two thirds across an empty card. The proof numbers
+   move under the diagram as a stats row inside the same panel; they
+   are the old metric line, split up, nothing new. */
+.movie-text{display:flex;flex-direction:column;min-width:0}
+.movie-text .links{margin-top:auto;padding-top:14px}
+.movie-visual{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:radial-gradient(120% 180% at 88% -10%,rgba(0,255,136,.10),rgba(0,255,136,.02) 45%,transparent 65%),linear-gradient(120deg,#1a201c,#161616 58%,#141716);padding:20px 22px}
+.movie-visual-label{margin:0 0 14px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.movie-visual .arch-diagram{width:100%;max-width:none;margin:0}
+.movie-stats{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:14px;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:.92rem}
+.movie-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.movie-stat strong{color:var(--accent);font-size:1.08rem;font-weight:700;line-height:1.25}
+.movie-stat>span{color:var(--muted);font-size:.82rem;font-weight:400;line-height:1.35}
+.movie-stat .odometer{min-width:0;text-align:left}
+@media(min-width:1020px){
+  .selected-grid>.project-wide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:36px;align-items:center}
+}
+@media(max-width:1019px){
+  /* Stacked, the panel belongs between the description and the
+     status line, not below the buttons. */
+  .movie-text{display:contents}
+  .movie-visual{order:1;margin:14px 0 6px}
+  .movie-text .status-label{order:2}
+  .movie-text .stack-line{order:3}
+  .movie-text .links{order:4;margin-top:0}
+  .movie-visual .arch-diagram{max-width:640px}
+}
+@media(max-width:700px){
+  .movie-visual{padding:16px}
+  .movie-visual .arch-flow{margin:0;border:0;padding:0;background:none}
+  .movie-stats{gap:10px}
+  .movie-stat strong{font-size:.98rem}
+}
+
+/* A1 Quora: the 79.29% it already had in its modal becomes the card's
+   visual anchor, in the same band the PDF card gives its flow, so the
+   two cards carry comparable weight and no dead band sits above the
+   buttons. The odometer still counts once, and the number still
+   travels into the modal header, just from a larger start. */
+.card-metric{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;margin:14px 0 4px;padding:20px 22px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:radial-gradient(120% 180% at 88% -10%,rgba(0,255,136,.12),rgba(0,255,136,.03) 45%,transparent 65%),linear-gradient(120deg,#1b221d,#171717 58%,#141816)}
+.card-metric-value{color:var(--accent);font-size:3.1rem;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.card-metric-value .odometer{min-width:0;text-align:left}
+.card-metric-note{display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-metric-note strong{color:var(--text);font-size:1rem;line-height:1.35}
+.card-metric-note span{color:var(--muted);font-size:.9rem;font-weight:400;line-height:1.45}
+@media(min-width:760px){.card-metric{flex:1;align-content:center}}
+@media(max-width:700px){.card-metric{padding:16px}.card-metric-value{font-size:2.6rem}}
+
+/* A2 Currently learning uses the laptop width: the date moves to a
+   right rail against the stage title, expanded topics run the full
+   width, and Code sits right beside Show topics instead of alone at
+   the far edge. */
+.learn-row .learn-expand summary{padding-right:0}
+.learn-row .roadmap-link{right:auto;left:168px;top:8px}
+@media(min-width:901px){
+  .roadmap{max-width:none}
+  .roadmap li>div{display:grid;grid-template-columns:minmax(0,680px) 1fr;column-gap:32px}
+  .roadmap li>div>.roadmap-status{grid-column:2;grid-row:1;justify-self:end;text-align:right;margin:2px 0 0;white-space:nowrap}
+  .roadmap li>div>h3{grid-column:1;grid-row:1}
+  .roadmap li>div>p:not(.roadmap-status){grid-column:1;grid-row:2}
+  .roadmap li>div>.learn-row{grid-column:1/-1;grid-row:3}
+}
+/* The rotating strip gets two ends instead of an empty middle: the
+   topic holds the left and its date sits against the arrows. One
+   line per slide also keeps the label on the topic's baseline. */
+@media(min-width:701px){
+  .recent-slide{flex-wrap:nowrap;align-items:center;gap:18px}
+  .recent-slide a{min-width:0}
+  .recent-slide time{margin-left:auto;white-space:nowrap}
+  .recent-strip{align-items:center}
+}
+
+/* A8 Skills: Evidence is the part worth reading, so it gets the width
+   the Skills column was wasting. */
+@media(min-width:701px){
+  .skills-table{table-layout:fixed}
+  .skills-table thead th:nth-child(1){width:17%}
+  .skills-table thead th:nth-child(2){width:35%}
+  .skills-table thead th:nth-child(3){width:48%}
+}
+
+/* B3 Contact says the email once. Copy lives inside the email tile,
+   the tiles shrink to their labels, and the footer keeps only the
+   copyright line. */
+.contact-link-primary{padding:13px 14px}
+.contact-email-tile{gap:10px;justify-content:center;cursor:default}
+.contact-email-tile:hover{transform:none}
+.contact-email-tile .contact-email-address{display:inline-flex;align-items:center;gap:9px;color:var(--text);font-weight:600;font-size:.96rem;min-width:0}
+.contact-email-tile .contact-email-address:hover{color:var(--accent);opacity:1}
+.contact-email-tile .contact-email-address span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact-email-tile .copy-email-btn{min-width:0;padding:7px 12px;flex-shrink:0}
+@media(min-width:1020px){
+  .contact-primary{grid-template-columns:.85fr 1.75fr .85fr 1.15fr}
+}
+@media(min-width:760px) and (max-width:1019px){
+  .contact-primary{grid-template-columns:repeat(3,1fr)}
+  .contact-email-tile{grid-column:1/-1;order:4}
+}
+@media(max-width:759px){
+  .contact-primary{grid-template-columns:1fr 1fr;gap:12px}
+  .contact-primary>*:nth-child(2){grid-column:1/-1;order:3}
+  .contact-primary>*:nth-child(4){grid-column:1/-1;order:4}
+}
+
+/* B4 Phone certificates: the whole strip already opens the
+   certificate, so the button becomes a chevron and the titles get
+   their width back. Laptop keeps the centered button. */
+@media(max-width:760px){
+  #certificates .cert-card{grid-template-columns:60px minmax(0,1fr) 28px;grid-template-areas:"thumb title btn" "thumb meta btn";column-gap:14px;row-gap:3px;align-items:center;padding:12px 14px !important}
+  #certificates .cert-view-btn{max-width:none;width:28px;height:44px;padding:0;border:0;background:transparent;font-size:0;justify-self:end;display:flex;align-items:center;justify-content:center}
+  #certificates .cert-view-btn::after{content:"›";font-size:1.7rem;line-height:1;color:var(--muted);font-weight:400}
+  #certificates .cert-view-btn:hover{background:transparent}
+  #certificates .cert-view-btn:hover::after{color:var(--accent)}
+  #certificates .cert-meta{gap:2px 12px}
+}
+
+/* B5 The eyebrow keeps one line beside the portrait on phones, and at
+   tablet width the portrait rises to the text instead of hanging low
+   against it. */
+@media(max-width:700px){
+  .hero-inner .eyebrow{font-size:.74rem;letter-spacing:.09em;white-space:nowrap}
+}
+@media(min-width:701px) and (max-width:900px){
+  .hero-portrait{align-self:start;margin-top:6px}
+}
+
+/* B7 Archive: the laptop stack column starts at one place, and phone
+   rows stop repeating a Details box. Details becomes a chevron at
+   the row's edge while Code stays a real, tappable link. */
+@media(min-width:1020px){
+  #all-projects-grid>.card{grid-template-columns:minmax(0,1fr) 270px 224px}
+  #all-projects-grid .card .links{justify-content:flex-end}
+}
+@media(max-width:760px){
+  #all-projects-grid{gap:8px}
+  #all-projects-grid>.card{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title links" "outcome outcome" "stack stack";column-gap:12px;row-gap:3px;padding:12px 14px;align-items:center}
+  #all-projects-grid .card h3{font-size:1.02rem;line-height:1.35}
+  #all-projects-grid .outcome{font-size:.92rem;line-height:1.45}
+  #all-projects-grid .stack-line{font-size:.78rem;line-height:1.5;margin-top:2px}
+  #all-projects-grid .card .links{margin:0;gap:6px;align-self:center}
+  #all-projects-grid .links a{padding:7px 10px;font-size:.85rem;white-space:nowrap}
+  #all-projects-grid .private-label{padding:5px 9px;font-size:.8rem;white-space:nowrap}
+  #all-projects-grid .details-btn{width:30px;height:44px;padding:0;border:0;background:transparent;font-size:0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  #all-projects-grid .details-btn::after{content:"›";font-size:1.7rem;line-height:1;color:var(--muted);font-weight:400}
+  #all-projects-grid .details-btn:hover{background:transparent}
+  #all-projects-grid .details-btn:hover::after{color:var(--accent)}
+  #all-projects-grid .details-btn .link-arrow{display:none}
+}
