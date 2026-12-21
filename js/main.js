@@ -1358,7 +1358,7 @@ function closeCertificateOverlay() {
     if(before) el.insertBefore(span,el.firstChild); else el.appendChild(span);
   }
   // Links that leave the site get a diagonal arrow.
-  document.querySelectorAll('.links a, .roadmap-link a').forEach(function(a){ addArrow(a,'↗','link-arrow-diag'); });
+  document.querySelectorAll('.links a, .roadmap-link a, .t-code').forEach(function(a){ addArrow(a,'↗','link-arrow-diag'); });
   document.querySelectorAll('.details-btn, .archive-link a, .cert-view-btn').forEach(function(el){ addArrow(el,'→'); });
   // The repo and back links already carry an arrow in their text.
   // Lift it into a span so it can move, keeping the wording identical.
@@ -1478,7 +1478,10 @@ function closeCertificateOverlay() {
     });
   }
   document.querySelectorAll('.learn-expand').forEach(function(details){
+    var summary=details.querySelector('summary');
+    if(summary) summary.setAttribute('aria-expanded',details.open?'true':'false');
     details.addEventListener('toggle',function(){
+      if(summary) summary.setAttribute('aria-expanded',details.open?'true':'false');
       if(details.open) cascade(Array.from(details.querySelectorAll('li')),6);
     });
   });

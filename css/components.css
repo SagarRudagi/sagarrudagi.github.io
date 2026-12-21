@@ -850,3 +850,52 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
   #all-projects-grid .details-btn:hover::after{color:var(--accent)}
   #all-projects-grid .details-btn .link-arrow{display:none}
 }
+
+/* Show topics, option C: each stage gets a full-width accordion
+   strip in the certificate language, topic names previewed before
+   a click, and every topic line carries its own Code link. The
+   timeline rail no longer leaks into the rows as stray lines. */
+.learn-row.t-strip-wrap{position:relative;margin-top:14px}
+.t-strip-wrap .learn-expand{margin:0}
+.t-strip-wrap .learn-expand summary{cursor:pointer;list-style:none;padding:0;width:auto;color:inherit}
+.t-strip-wrap .learn-expand summary::-webkit-details-marker{display:none}
+.t-strip-wrap .learn-expand summary:before{content:none}
+.t-strip{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px 158px 14px 18px;min-height:56px;transition:border-color .2s ease}
+.t-strip:hover{border-color:rgba(0,255,136,.35)}
+.t-strip-wrap details[open] .t-strip{border-radius:12px 12px 0 0;border-bottom-color:transparent}
+.t-strip-wrap summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+.t-strip-title{color:var(--text);font-weight:700;font-size:.96rem;white-space:nowrap}
+.t-preview{color:var(--muted);font-size:.9rem;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.t-strip-all{position:absolute;right:60px;top:0;height:56px;display:flex;align-items:center;z-index:2}
+.t-code{color:var(--accent);font-weight:700;font-size:.88rem;white-space:nowrap;padding:6px 2px}
+.t-all{font-size:.9rem}
+.t-circle{position:absolute;right:14px;top:11px;width:34px;height:34px;border:1px solid rgba(255,255,255,.16);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.t-chev{display:inline-flex;font-size:1.25rem;line-height:1;color:var(--muted);transition:transform .25s cubic-bezier(.22,1,.36,1),color .2s ease}
+.t-strip-wrap details[open] ~ .t-circle .t-chev{transform:rotate(90deg);color:var(--accent)}
+.t-strip-wrap details[open] ~ .t-circle{border-color:rgba(0,255,136,.4)}
+.t-panel{border:1px solid rgba(255,255,255,.09);border-top:1px solid rgba(255,255,255,.07);border-radius:0 0 12px 12px;background:#151515;overflow:hidden}
+.t-strip-wrap .learn-expand ul.t-rows{list-style:none;margin:0;padding:0;border-left:0}
+.roadmap .t-rows li{position:relative;display:grid;grid-template-columns:44px 252px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px}
+.roadmap .t-rows li:before{display:none}
+.t-rows li+li{border-top:1px solid rgba(255,255,255,.06)}
+.t-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);font-size:.8rem}
+.t-rows strong{color:var(--text);font-size:.96rem;line-height:1.4}
+.t-rows .t-desc{color:var(--muted);font-size:.94rem;line-height:1.5}
+@media(max-width:900px) and (min-width:701px){
+  .roadmap .t-rows li{grid-template-columns:36px 200px minmax(0,1fr) auto}
+}
+@media(max-width:700px){
+  .t-preview{display:none}
+  .t-strip{gap:12px;padding:13px 132px 13px 15px}
+  .t-strip-all{right:56px}
+  .roadmap .t-rows li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t c" "x x";gap:3px 12px;padding:13px 15px}
+  .t-rows .t-num{display:none}
+  .t-rows strong{grid-area:t}
+  .t-rows .t-desc{grid-area:x}
+  .t-rows .t-code{grid-area:c;padding:6px 0 6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .t-chev,.t-strip{transition:none}
+}
+.t-strip-wrap .t-strip-title{color:var(--text)}
+.t-strip-wrap .t-code .link-arrow{color:inherit}
