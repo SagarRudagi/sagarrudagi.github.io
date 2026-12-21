@@ -1135,44 +1135,6 @@ function closeCertificateOverlay() {
 })();
 
 
-// Recent learning strip: seamless loop, rotate every 5 seconds, pause on hover or focus
-(function(){
-  var strip=document.querySelector('.recent-strip'); if(!strip) return;
-  var track=strip.querySelector('.recent-track');
-  var slides=Array.from(strip.querySelectorAll('.recent-slide')); if(!slides.length) return;
-  track.appendChild(slides[0].cloneNode(true));
-  var i=0, timer=null;
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(n){
-    i=n;
-    track.style.transition='';
-    track.style.transform='translateX(-'+(i*100)+'%)';
-    if(i===slides.length){
-      setTimeout(function(){
-        track.style.transition='none';
-        i=0;
-        track.style.transform='translateX(0)';
-      },700);
-    }
-  }
-  function next(){ go(i+1); }
-  function prev(){
-    if(i===0){
-      track.style.transition='none';
-      i=slides.length;
-      track.style.transform='translateX(-'+(i*100)+'%)';
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ go(i-1); }); });
-    } else go(i-1);
-  }
-  function start(){ if(reduced||timer) return; timer=setInterval(next,5000); }
-  function stop(){ clearInterval(timer); timer=null; }
-  strip.querySelector('.recent-prev').addEventListener('click',prev);
-  strip.querySelector('.recent-next').addEventListener('click',next);
-  strip.addEventListener('mouseenter',stop); strip.addEventListener('mouseleave',start);
-  strip.addEventListener('focusin',stop); strip.addEventListener('focusout',start);
-  start();
-})();
-
 // Active nav state: highlight the section in view on the homepage,
 // and Work on the archive page.
 (function(){
@@ -1358,7 +1320,7 @@ function closeCertificateOverlay() {
     if(before) el.insertBefore(span,el.firstChild); else el.appendChild(span);
   }
   // Links that leave the site get a diagonal arrow.
-  document.querySelectorAll('.links a, .roadmap-link a, .t-code').forEach(function(a){ addArrow(a,'↗','link-arrow-diag'); });
+  document.querySelectorAll('.links a').forEach(function(a){ addArrow(a,'↗','link-arrow-diag'); });
   document.querySelectorAll('.details-btn, .archive-link a, .cert-view-btn').forEach(function(el){ addArrow(el,'→'); });
   // The repo and back links already carry an arrow in their text.
   // Lift it into a span so it can move, keeping the wording identical.
@@ -1477,14 +1439,6 @@ function closeCertificateOverlay() {
         {duration:260,delay:Math.min(i,cap)*30,easing:'cubic-bezier(.25,.46,.45,.94)',fill:'backwards'});
     });
   }
-  document.querySelectorAll('.learn-expand').forEach(function(details){
-    var summary=details.querySelector('summary');
-    if(summary) summary.setAttribute('aria-expanded',details.open?'true':'false');
-    details.addEventListener('toggle',function(){
-      if(summary) summary.setAttribute('aria-expanded',details.open?'true':'false');
-      if(details.open) cascade(Array.from(details.querySelectorAll('li')),6);
-    });
-  });
   var toggle=document.getElementById('cert-toggle');
   var more=document.getElementById('cert-grid-more');
   if(toggle&&more){
