@@ -594,11 +594,6 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 .se-band-label{margin:0 0 12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .se-band .arch-diagram{width:100%;max-width:none;margin:0}
 .se-flow{margin:0;max-width:620px;color:#d6d6d6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.98rem;line-height:1.7;border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:16px 18px;background:rgba(0,0,0,.24)}
-.se-metric-row{display:flex;align-items:flex-end;gap:18px 26px;flex-wrap:wrap}
-.se-metric-value{color:var(--accent);font-size:3.6rem;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.se-metric-note{padding-bottom:4px}
-.se-metric-note strong{display:block;color:var(--text);font-size:1rem;line-height:1.35}
-.se-metric-note span{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
 .se-exp-anchor{width:fit-content;max-width:100%}
 .se-exp-company{margin:0;color:var(--text);font-size:1.55rem;font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .se-exp-proof{margin:7px 0 0;color:var(--accent);font-weight:600;font-size:1rem;line-height:1.5}
@@ -622,7 +617,6 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 @media(max-width:640px){
   .se-band{padding:18px 18px 16px}
   .se-sheet .sheet-head{padding:16px 18px 12px}
-  .se-metric-value{font-size:3rem}
   .se-exp-company{font-size:1.4rem}
   .se-flow{font-size:.92rem;padding:13px 15px}
 }
@@ -643,7 +637,7 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 /* Design bundles A and B: layout balance on laptop, compaction on
    phones. Colors, scale, section order, hierarchy (bundle C) and the
    degree rows are untouched, and so is every shared-element anchor:
-   the diagram, the 79.29% odometer, the PDF flow, the certificate
+   the Movie and Blog diagrams, the PDF flow, the certificate
    thumbnails and the experience company all keep their classes. */
 
 /* A1 Movie: text left, architecture right on laptop, so the diagram
@@ -680,19 +674,14 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
   .movie-stat strong{font-size:.98rem}
 }
 
-/* A1 Quora: the 79.29% it already had in its modal becomes the card's
-   visual anchor, in the same band the PDF card gives its flow, so the
-   two cards carry comparable weight and no dead band sits above the
-   buttons. The odometer still counts once, and the number still
-   travels into the modal header, just from a larger start. */
-.card-metric{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;margin:14px 0 4px;padding:20px 22px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:radial-gradient(120% 180% at 88% -10%,rgba(0,255,136,.12),rgba(0,255,136,.03) 45%,transparent 65%),linear-gradient(120deg,#1b221d,#171717 58%,#141816)}
-.card-metric-value{color:var(--accent);font-size:3.1rem;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.card-metric-value .odometer{min-width:0;text-align:left}
-.card-metric-note{display:flex;flex-direction:column;gap:2px;min-width:0}
-.card-metric-note strong{color:var(--text);font-size:1rem;line-height:1.35}
-.card-metric-note span{color:var(--muted);font-size:.9rem;font-weight:400;line-height:1.45}
-@media(min-width:760px){.card-metric{flex:1;align-content:center}}
-@media(max-width:700px){.card-metric{padding:16px}.card-metric-value{font-size:2.6rem}}
+/* Blog Writing Agent: the architecture diagram sits in the same
+   green-wash panel as the Movie card and travels into the modal
+   header. On phones the diagram stands down and the text flow
+   travels instead, the same trade the Movie card makes. */
+.blog-visual{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:radial-gradient(120% 180% at 88% -10%,rgba(0,255,136,.10),rgba(0,255,136,.02) 45%,transparent 65%),linear-gradient(120deg,#1a201c,#161616 58%,#141716);padding:10px 14px;margin:12px 0 4px}
+.blog-visual .arch-diagram{width:100%;max-width:none;margin:0}
+.blog-visual .arch-flow{display:none;border:0;padding:0;margin:0}
+@media(max-width:700px){.blog-visual .arch-flow{display:block;margin:0}}
 
 /* A8 Skills: Evidence is the part worth reading, so it gets the width
    the Skills column was wasting. */
@@ -775,7 +764,7 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
    observability down to foundations, each with a capability line,
    its proof and code links. Nothing sits behind a click, and the
    layer he is on now carries the same green wash as the Movie
-   panel and Quora's number band. */
+   panel and the Blog diagram panel. */
 #now .section-title{margin-bottom:10px}
 .lr-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:0 0 22px}
 .lr-sub{margin:0;color:var(--muted);font-size:.98rem;max-width:810px;line-height:1.55}

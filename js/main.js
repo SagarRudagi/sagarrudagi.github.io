@@ -238,15 +238,6 @@ function seMakeClone(st){
   clone.removeAttribute('id');
   clone.setAttribute('aria-hidden', 'true');
   clone.classList.add('se-clone');
-  // A proof number caught mid-odometer lands on its final value.
-  if(clone.getAttribute && clone.getAttribute('data-odometer')){
-    var out = clone.querySelector('.odometer-value');
-    var v = parseFloat(clone.getAttribute('data-odometer'));
-    var dec = parseInt(clone.getAttribute('data-decimals') || '0', 10);
-    if(out && !isNaN(v)) out.textContent =
-      v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) +
-      (clone.getAttribute('data-suffix') || '');
-  }
   // The clone lives on body, so anything it inherited from the card
   // (the green of a proof number, say) has to come with it.
   var cs = getComputedStyle(st.src);
@@ -449,30 +440,6 @@ function seProjectBand(card){
     b.inner.appendChild(b.target);
     return b;
   }
-  if(kind === 'metric'){
-    b.src = card.querySelector('.odometer');
-    if(!b.src) return null;
-    var v = parseFloat(b.src.getAttribute('data-odometer'));
-    var dec = parseInt(b.src.getAttribute('data-decimals') || '0', 10);
-    var value = isNaN(v) ? b.src.textContent.trim() :
-      v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) +
-      (b.src.getAttribute('data-suffix') || '');
-    var cells = (card.getAttribute('data-highlights') || '').split(';').map(function(c){
-      var p = c.split('|'); return {value: (p[0] || '').trim(), label: (p[1] || '').trim()};
-    }).filter(function(c){ return c.value; });
-    var row = sheetEl('div', 'se-metric-row');
-    b.target = sheetEl('span', 'se-metric-value', value);
-    row.appendChild(b.target);
-    var note = sheetEl('div', 'se-metric-note');
-    if(cells.length && cells[0].label) note.appendChild(sheetEl('strong', '', cells[0].label));
-    cells.slice(1).forEach(function(c){
-      note.appendChild(sheetEl('span', '', [c.value, c.label].filter(Boolean).join(' · ')));
-    });
-    if(note.childNodes.length){ row.appendChild(note); b.extras.push(note); }
-    b.inner.appendChild(row);
-    b.skipProof = true; // the number is the header now, not a strip below it
-    return b;
-  }
   return null;
 }
 function seExperienceBand(card){
@@ -592,6 +559,11 @@ function openProjectModal(projectCard) {
   const decision = projectCard.getAttribute('data-decision');
   if(decision) {
     sheetSection(body, 'Key decision').appendChild(sheetEl('p', 'sheet-decision', decision));
+  }
+
+  const limitations = projectCard.getAttribute('data-limitations');
+  if(limitations) {
+    sheetSection(body, 'Limitations').appendChild(sheetEl('p', 'sheet-overview', limitations));
   }
 
   const svg = projectCard.querySelector('svg.arch-diagram');

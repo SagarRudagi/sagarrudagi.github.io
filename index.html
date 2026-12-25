@@ -23,7 +23,7 @@
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap' rel='stylesheet'>
   <link rel="stylesheet" href="css/base.css?v=20261218-2035">
   <link rel="stylesheet" href="css/layout.css?v=20261211-1414">
-  <link rel="stylesheet" href="css/components.css?v=20261220-2345">
+  <link rel="stylesheet" href="css/components.css?v=20261225-1206">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -173,19 +173,49 @@
             </div>
           </article>
 
-          <article class="card project" data-anchor="metric" data-title="Quora Question Pairs" data-description="<li>Identified duplicate questions on Quora using feature engineering and multiple ML models</li><li>Compared classical models including <strong>XGBoost</strong> ensembles</li><li>Implemented <strong>LSTM networks</strong> for a deep learning approach</li><li>Achieved <strong>79.29% accuracy</strong></li>" data-tech="NLP,NLTK,Spacy,XGBoost,TensorFlow,LSTM" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/QuoraQuestionPairs"}]' data-highlights="79.29%|accuracy;XGBoost + LSTM|classical and deep compared">
-            <p class="card-eyebrow">NLP · Machine Learning</p>
-            <h3>Quora Question Pairs</h3>
-            <p class="outcome">Spotting duplicate questions before they split answers</p>
-            <p>Duplicate question detection with feature engineering, XGBoost ensembles and LSTM networks. Classical ML and deep learning compared on the same task.</p>
-
-            <div class="metric-line card-metric">
-              <span class="card-metric-value"><span class="odometer" data-odometer="79.29" data-decimals="2" data-suffix="%"><span class="sr-only">79.29%</span><span class="odometer-value" aria-hidden="true">79.29%</span></span></span>
-              <span class="card-metric-note"><strong>accuracy</strong><span>XGBoost + LSTM · classical and deep compared</span></span>
+          <article class="card project" data-anchor="diagram" data-flow="Router → research if needed → typed plan → 5–9 parallel workers → reducer → Markdown" data-title="Blog Writing Agent" data-description="<li>A router decides whether the topic needs web research and sets the mode: closed book, hybrid or open book</li><li>Tavily research is deduplicated into cited evidence when the topic needs current sources</li><li>An orchestrator returns a typed <strong>Pydantic plan</strong> of 5 to 9 sections, each with a goal, bullets and a word target</li><li>Parallel <strong>LangGraph Send workers</strong> write one section each and a reducer subgraph orders them, then plans up to three generated diagrams</li><li>Streamlit UI streams graph progress and exports the blog as Markdown</li>" data-tech="LangGraph,OpenAI,Tavily,Pydantic,Streamlit" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Projects/Blog%20Agent"}]' data-highlights="5–9|sections in parallel;32|citations in the news roundup;2,695|words in the longest draft" data-decision="Research is conditional. The router sends evergreen topics straight to planning and only spends Tavily calls when the topic needs current sources." data-limitations="No tests or evals yet. Generated diagrams are a reducer capability and are not in the committed sample outputs.">
+            <p class="card-eyebrow">AI Agents · LangGraph</p>
+            <h3>Blog Writing Agent</h3>
+            <p class="outcome">Technical blogs researched and written in parallel</p>
+            <p class="metric-line">5–9 parallel workers · cited research · Markdown out</p>
+            <p>Routes a topic to web research only when it needs current sources, plans 5 to 9 sections as a typed schema and writes them in parallel. A reducer orders the sections and can place generated diagrams.</p>
+            <div class="blog-visual">
+              <svg class="arch-diagram blog-diagram" viewBox="0 18 560 178" role="img" aria-label="Architecture diagram: a router decides whether the topic needs Tavily research, an orchestrator plans five to nine sections, parallel workers write them, and a reducer orders the sections and plans generated images">
+              <defs><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3a3a3"/></marker></defs>
+              <g font-family="ui-monospace, monospace" font-size="12" fill="#ffffff">
+                <rect x="2" y="52" width="104" height="52" rx="8" fill="#1c1c1c" stroke="rgba(255,255,255,.18)"/>
+                <text x="54" y="74" text-anchor="middle">Router</text>
+                <text x="54" y="92" text-anchor="middle" fill="#a3a3a3" font-size="10.5">research?</text>
+                <rect x="146" y="52" width="104" height="52" rx="8" fill="#1c1c1c" stroke="rgba(255,255,255,.18)"/>
+                <text x="198" y="74" text-anchor="middle">Orchestrator</text>
+                <text x="198" y="92" text-anchor="middle" fill="#a3a3a3" font-size="10.5">typed plan</text>
+                <rect x="298" y="30" width="104" height="40" rx="8" fill="#1c1c1c" stroke="rgba(0,255,136,.45)"/>
+                <rect x="298" y="78" width="104" height="40" rx="8" fill="#1c1c1c" stroke="rgba(0,255,136,.45)"/>
+                <text x="350" y="55" text-anchor="middle" fill="#00FF88">Worker</text>
+                <text x="350" y="103" text-anchor="middle" fill="#00FF88">Worker</text>
+                <text x="350" y="140" text-anchor="middle" fill="#a3a3a3" font-size="10.5">5–9 in parallel · Send</text>
+                <rect x="442" y="52" width="112" height="52" rx="8" fill="#1c1c1c" stroke="rgba(255,255,255,.18)"/>
+                <text x="498" y="74" text-anchor="middle">Reducer</text>
+                <text x="498" y="92" text-anchor="middle" fill="#a3a3a3" font-size="10.5">order + images</text>
+                <rect x="146" y="146" width="104" height="40" rx="8" fill="none" stroke="rgba(255,255,255,.28)" stroke-dasharray="4 4"/>
+                <text x="198" y="164" text-anchor="middle" fill="#a3a3a3">Tavily</text>
+                <text x="198" y="179" text-anchor="middle" fill="#a3a3a3" font-size="10.5">cited evidence</text>
+              </g>
+              <g stroke="#a3a3a3" stroke-width="1.5" fill="none">
+                <line x1="108" y1="78" x2="142" y2="78" marker-end="url(#arrb)"/>
+                <path d="M252 66 L294 50" marker-end="url(#arrb)"/>
+                <path d="M252 90 L294 98" marker-end="url(#arrb)"/>
+                <path d="M404 50 L438 66" marker-end="url(#arrb)"/>
+                <path d="M404 98 L438 90" marker-end="url(#arrb)"/>
+                <path d="M54 106 L54 166 L142 166" stroke-dasharray="4 4" marker-end="url(#arrb)"/>
+                <path d="M198 144 L198 108" stroke-dasharray="4 4" marker-end="url(#arrb)"/>
+              </g>
+            </svg>
+              <p class="arch-flow">Router → research if needed → typed plan → 5–9 parallel workers → reducer → Markdown</p>
             </div>
-            <p class="status-label">Coursework</p>
-            <p class="stack-line">NLTK · Spacy · XGBoost · TensorFlow</p>
-            <div class="links"><a href="https://github.com/SagarRudagi/QuoraQuestionPairs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span></a><button type="button" class="details-btn" aria-label="View details for Quora Question Pairs">Details</button></div>
+            <p class="status-label">Personal project</p>
+            <p class="stack-line">LangGraph · OpenAI · Tavily · Pydantic · Streamlit</p>
+            <div class="links"><a href="https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Projects/Blog%20Agent" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.09-.01 1.97-.01 2.24 0 .22.15.46.55.38A8.013 8.013 0 0016 8c0-3.58-3.58-8-8-8z"/></svg><span>View code</span></a><button type="button" class="details-btn" aria-label="View details for Blog Writing Agent">Details</button></div>
           </article>
 
           <article class="card project" data-anchor="flow" data-title="PDF Chatbot with Tools and Memory" data-description="<li>Per-thread PDF upload indexed into a thread-specific in-memory <strong>FAISS</strong> store</li><li><strong>LangGraph</strong> routing between the model and a ToolNode for document search, web search, calculator or stock tools</li><li><strong>SQLite checkpointing</strong> by thread ID restores past conversations</li><li>Streamlit UI with streamed responses and tool activity</li>" data-tech="LangGraph,LangChain,FAISS,OpenAI,SQLite,Streamlit" data-links='[{"text":"Code","url":"https://github.com/SagarRudagi/NLP-Learning/tree/main/LangGraph/Projects/Chatbot/RAG"}]' data-highlights="Per-thread|FAISS store;ToolNode|document, web, calculator, stocks;SQLite|restores conversations" data-flow="PDF upload → FAISS index → LangGraph routing → tools or answer → Streamlit">
@@ -484,6 +514,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=20261220-2345"></script>
+  <script src="js/main.js?v=20261225-1206"></script>
 </body>
 </html>
