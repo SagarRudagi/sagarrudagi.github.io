@@ -443,7 +443,7 @@ a:hover .link-arrow-left,a:focus-visible .link-arrow-left{transform:translateX(-
 .cert-overlay-card{transition:transform .3s cubic-bezier(.25,.46,.45,.94)}
 .cert-overlay-card.is-open{transition-duration:.4s}
 
-button,.cta,.sheet-btn,.project .links a,.contact-link{transition:transform .12s ease,background-color .2s ease,background .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease,box-shadow .2s ease}
+button,.cta,.sheet-btn,.project .links a,.contact-link{transition:transform .09s cubic-bezier(.22,1,.36,1),background-color .16s ease-out,background .16s ease-out,border-color .16s ease-out,color .12s ease-out,opacity .13s ease-out,box-shadow .16s ease-out}
 button:active,.cta:active,.sheet-btn:active,.project .links a:active,.contact-link:active,.filter-bar.has-glide .filter-chip:active{transform:scale(.97)}
 
 @keyframes sheet-settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -467,7 +467,7 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 .site-header .brand-mark{width:36px;height:36px;border-radius:11px;box-shadow:0 4px 14px rgba(0,255,136,.28)}
 .site-header .brand .name{letter-spacing:.2px;font-size:1.02rem}
 .site-nav{position:relative;gap:2px}
-.site-nav a{position:relative;z-index:1;padding:10px 15px;font-size:.96rem;font-weight:500;border-radius:999px;transition:color .18s ease,background .18s ease,transform .12s ease}
+.site-nav a{position:relative;z-index:1;padding:10px 15px;font-size:.96rem;font-weight:500;border-radius:999px;transition:color .14s ease-out,background .14s ease-out,transform .09s cubic-bezier(.22,1,.36,1)}
 .site-nav a:hover,.site-nav a:focus-visible{color:var(--text);background:rgba(255,255,255,.06);opacity:1}
 .site-nav a:active{transform:scale(.97)}
 .site-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -808,50 +808,59 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 
 /* Fill sweep on secondary outline buttons. Fine pointers only, so a
    phone tap never triggers it and the press feedback carries the tap.
-   The text flip is delayed a beat so the fill reaches the words
-   before they turn dark. */
+   The fill is a composited scaleX layer with a fast-start ease-out,
+   so it moves the instant the pointer lands instead of easing in
+   slowly, and the text flips with it, no delay. Exits run faster
+   than entrances so leaving never feels like trailing lag. */
 @media(hover:hover) and (pointer:fine){
-  .cta-secondary,.sheet-btn-quiet,.details-btn,.cert-view-btn,.cert-toggle,.copy-email-btn{
-    background-image:linear-gradient(#00c86f,#00c86f);
-    background-repeat:no-repeat;
-    background-position:left center;
-    background-size:0% 100%;
-    transition:background-size .2s ease,color .12s ease,transform .12s ease,border-color .2s ease,opacity .2s ease;
+  .cta-secondary,.sheet-btn,.details-btn,.cert-view-btn,.cert-toggle,.copy-email-btn{
+    position:relative;
+    isolation:isolate;
+    transition:color .1s ease-out,transform .09s cubic-bezier(.22,1,.36,1),border-color .13s ease-out,opacity .13s ease-out;
+  }
+  .cta-secondary::after,.sheet-btn::after,.details-btn::after,.cert-view-btn::after,.cert-toggle::after,.copy-email-btn::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    border-radius:inherit;
+    background:#00c86f;
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .13s cubic-bezier(.4,0,.2,1);
+    pointer-events:none;
   }
   .cta-secondary:hover,.sheet-btn-quiet:hover,.details-btn:hover,.cert-view-btn:hover,.cert-toggle:hover,.copy-email-btn:hover{
-    /* Restated because older hover shorthands would wipe the image. */
-    background-image:linear-gradient(#00c86f,#00c86f);
-    background-repeat:no-repeat;
-    background-position:left center;
-    background-size:100% 100%;
     color:#111111;
     border-color:#00c86f;
     opacity:1;
-    transition:background-size .2s ease,color .12s ease .08s,transform .12s ease,border-color .2s ease,opacity .2s ease;
+    transition:color .12s ease-out,transform .09s cubic-bezier(.22,1,.36,1),border-color .18s ease-out,opacity .13s ease-out;
+  }
+  .cta-secondary:hover::after,.sheet-btn-quiet:hover::after,.details-btn:hover::after,.cert-view-btn:hover::after,.cert-toggle:hover::after,.copy-email-btn:hover::after{
+    transform:scaleX(1);
+    transition:transform .18s cubic-bezier(.22,1,.36,1);
   }
   /* Modal View code is the solid primary in its sheet, so the sweep
      runs the other way: the scrollbar muted green fills over the
      accent and the text flips light. Same motion, inverse colors. */
-  .sheet-btn:not(.sheet-btn-quiet){
-    background-image:linear-gradient(#2f5b45,#2f5b45);
-    background-repeat:no-repeat;
-    background-position:left center;
-    background-size:0% 100%;
-    transition:background-size .2s ease,color .12s ease,transform .12s ease,border-color .2s ease,opacity .2s ease;
-  }
+  .sheet-btn:not(.sheet-btn-quiet)::after{background:#2f5b45}
   .sheet-btn:not(.sheet-btn-quiet):hover{
     background-color:#00FF88;
-    background-size:100% 100%;
     color:#eafff3;
     border-color:#2f5b45;
     opacity:1;
-    transition:background-size .2s ease,color .12s ease .08s,transform .12s ease,border-color .2s ease,opacity .2s ease;
+  }
+  .sheet-btn:not(.sheet-btn-quiet):hover::after{
+    transform:scaleX(1);
+    transition:transform .18s cubic-bezier(.22,1,.36,1);
   }
 }
 /* Phone chevrons are borderless glyphs, not outline buttons, so no
-   fill box appears behind them. */
+   fill layer appears behind them. */
 @media(max-width:760px){
-  #certificates .cert-view-btn,#all-projects-grid .details-btn{background-image:none}
+  #certificates .cert-view-btn::after,#all-projects-grid .details-btn::after{
+    position:static;inset:auto;z-index:auto;background:transparent;transform:none;transition:none;
+  }
   #certificates .cert-view-btn:hover,#all-projects-grid .details-btn:hover{color:var(--accent)}
 }
 
@@ -892,7 +901,7 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
     mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     mask-composite:exclude;
     pointer-events:none;
-    animation:focus-draw .38s ease forwards;
+    animation:focus-draw .26s cubic-bezier(.22,1,.36,1) forwards;
   }
   .site-nav a:focus-visible::before,.filter-chip:focus-visible::before{border-radius:999px}
   @keyframes focus-draw{from{--focus-draw:0deg}to{--focus-draw:360deg}}
@@ -904,6 +913,7 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 
 @media(prefers-reduced-motion:reduce){
   .cta-secondary,.sheet-btn,.details-btn,.cert-view-btn,.cert-toggle,.copy-email-btn{transition:none}
+  .cta-secondary::after,.sheet-btn::after,.details-btn::after,.cert-view-btn::after,.cert-toggle::after,.copy-email-btn::after{transition:none}
   .cta:focus-visible::before,.sheet-btn:focus-visible::before,.details-btn:focus-visible::before,
   .cert-view-btn:focus-visible::before,.cert-toggle:focus-visible::before,.copy-email-btn:focus-visible::before,
   .filter-chip:focus-visible::before,.site-nav a:focus-visible::before,.nav-toggle:focus-visible::before,
