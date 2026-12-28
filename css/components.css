@@ -800,3 +800,117 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
   .lr-layer-name p{margin:0}
   .lr-links i{margin:0 5px}
 }
+
+/* Button bundle (Dec 28 reel review): one coherent system.
+   Solid primary, filling secondary, arrow text links. The fill is a
+   flat muted green sweeping left to right, no liquid edge, and the
+   border draw is keyboard-focus feedback only, never hover. */
+
+/* Fill sweep on secondary outline buttons. Fine pointers only, so a
+   phone tap never triggers it and the press feedback carries the tap.
+   The text flip is delayed a beat so the fill reaches the words
+   before they turn dark. */
+@media(hover:hover) and (pointer:fine){
+  .cta-secondary,.sheet-btn-quiet,.details-btn,.cert-view-btn,.cert-toggle,.copy-email-btn{
+    background-image:linear-gradient(#00c86f,#00c86f);
+    background-repeat:no-repeat;
+    background-position:left center;
+    background-size:0% 100%;
+    transition:background-size .2s ease,color .12s ease,transform .12s ease,border-color .2s ease,opacity .2s ease;
+  }
+  .cta-secondary:hover,.sheet-btn-quiet:hover,.details-btn:hover,.cert-view-btn:hover,.cert-toggle:hover,.copy-email-btn:hover{
+    /* Restated because older hover shorthands would wipe the image. */
+    background-image:linear-gradient(#00c86f,#00c86f);
+    background-repeat:no-repeat;
+    background-position:left center;
+    background-size:100% 100%;
+    color:#111111;
+    border-color:#00c86f;
+    opacity:1;
+    transition:background-size .2s ease,color .12s ease .08s,transform .12s ease,border-color .2s ease,opacity .2s ease;
+  }
+  /* Modal View code is the solid primary in its sheet, so the sweep
+     runs the other way: the scrollbar muted green fills over the
+     accent and the text flips light. Same motion, inverse colors. */
+  .sheet-btn:not(.sheet-btn-quiet){
+    background-image:linear-gradient(#2f5b45,#2f5b45);
+    background-repeat:no-repeat;
+    background-position:left center;
+    background-size:0% 100%;
+    transition:background-size .2s ease,color .12s ease,transform .12s ease,border-color .2s ease,opacity .2s ease;
+  }
+  .sheet-btn:not(.sheet-btn-quiet):hover{
+    background-color:#00FF88;
+    background-size:100% 100%;
+    color:#eafff3;
+    border-color:#2f5b45;
+    opacity:1;
+    transition:background-size .2s ease,color .12s ease .08s,transform .12s ease,border-color .2s ease,opacity .2s ease;
+  }
+}
+/* Phone chevrons are borderless glyphs, not outline buttons, so no
+   fill box appears behind them. */
+@media(max-width:760px){
+  #certificates .cert-view-btn,#all-projects-grid .details-btn{background-image:none}
+  #certificates .cert-view-btn:hover,#all-projects-grid .details-btn:hover{color:var(--accent)}
+}
+
+/* Border draw on keyboard focus. A conic mask traces the outline
+   around the control instead of snapping it on. Where the mask is
+   unsupported the plain 2px outline from base.css stays. */
+@property --focus-draw{syntax:'<angle>';inherits:false;initial-value:0deg}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .cta:focus-visible,.sheet-btn:focus-visible,.details-btn:focus-visible,
+  .cert-view-btn:focus-visible,.cert-toggle:focus-visible,.copy-email-btn:focus-visible,
+  .filter-chip:focus-visible,.site-nav a:focus-visible,.nav-toggle:focus-visible,
+  .hero-links a:focus-visible,.project .links a:focus-visible,
+  .archive-link a:focus-visible,.back-link a:focus-visible,
+  .lr-links a:focus-visible,.lr-repo:focus-visible,.lr-foot a:focus-visible,
+  .contact-link:focus-visible,.contact-secondary a:focus-visible,
+  .contact-email-address:focus-visible,.project-modal-close:focus-visible,
+  .experience-modal-close:focus-visible{
+    outline:none;
+    position:relative;
+  }
+  .cta:focus-visible::before,.sheet-btn:focus-visible::before,.details-btn:focus-visible::before,
+  .cert-view-btn:focus-visible::before,.cert-toggle:focus-visible::before,.copy-email-btn:focus-visible::before,
+  .filter-chip:focus-visible::before,.site-nav a:focus-visible::before,.nav-toggle:focus-visible::before,
+  .hero-links a:focus-visible::before,.project .links a:focus-visible::before,
+  .archive-link a:focus-visible::before,.back-link a:focus-visible::before,
+  .lr-links a:focus-visible::before,.lr-repo:focus-visible::before,.lr-foot a:focus-visible::before,
+  .contact-link:focus-visible::before,.contact-secondary a:focus-visible::before,
+  .contact-email-address:focus-visible::before,.project-modal-close:focus-visible::before,
+  .experience-modal-close:focus-visible::before{
+    content:"";
+    position:absolute;
+    inset:-4px;
+    border-radius:10px;
+    padding:2px;
+    background:conic-gradient(from -90deg,var(--accent) var(--focus-draw),transparent var(--focus-draw));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+    pointer-events:none;
+    animation:focus-draw .38s ease forwards;
+  }
+  .site-nav a:focus-visible::before,.filter-chip:focus-visible::before{border-radius:999px}
+  @keyframes focus-draw{from{--focus-draw:0deg}to{--focus-draw:360deg}}
+}
+
+/* Primary press: the existing 0.97 scale plus a 1px drop, so solid
+   green buttons depress rather than only shrink. */
+.cta:not(.cta-secondary):active,.site-nav a.nav-resume:active{transform:translateY(1px) scale(.97)}
+
+@media(prefers-reduced-motion:reduce){
+  .cta-secondary,.sheet-btn,.details-btn,.cert-view-btn,.cert-toggle,.copy-email-btn{transition:none}
+  .cta:focus-visible::before,.sheet-btn:focus-visible::before,.details-btn:focus-visible::before,
+  .cert-view-btn:focus-visible::before,.cert-toggle:focus-visible::before,.copy-email-btn:focus-visible::before,
+  .filter-chip:focus-visible::before,.site-nav a:focus-visible::before,.nav-toggle:focus-visible::before,
+  .hero-links a:focus-visible::before,.project .links a:focus-visible::before,
+  .archive-link a:focus-visible::before,.back-link a:focus-visible::before,
+  .lr-links a:focus-visible::before,.lr-repo:focus-visible::before,.lr-foot a:focus-visible::before,
+  .contact-link:focus-visible::before,.contact-secondary a:focus-visible::before,
+  .contact-email-address:focus-visible::before,.project-modal-close:focus-visible::before,
+  .experience-modal-close:focus-visible::before{animation:none;--focus-draw:360deg}
+}
