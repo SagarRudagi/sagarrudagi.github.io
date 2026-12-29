@@ -25,7 +25,7 @@ let currentModal = null;
 let trapHandler = null;
 
 // smooth scroll for nav
-document.querySelectorAll('.site-nav a[href^="#"]').forEach(function(a){
+document.querySelectorAll('.site-nav a[href^="#"],.bottom-nav a[href^="#"]').forEach(function(a){
   a.addEventListener('click', function(e){
     e.preventDefault();
     var t = document.querySelector(this.getAttribute('href'));
@@ -1108,35 +1108,42 @@ function closeCertificateOverlay() {
 
 
 // Active nav state: highlight the section in view on the homepage,
-// and Work on the archive page.
+// and Work on the archive page. The same state drives the laptop top
+// navbar and the mobile bottom pill bar, so both stay in sync.
 (function(){
   var links=Array.from(document.querySelectorAll('.site-nav a'));
   if(!links.length) return;
   var nav=document.getElementById('site-nav');
-  // One pill glides behind the active link. It stretches in the
-  // direction of travel, squashes slightly when it lands, then
+  var bottomNav=document.querySelector('.bottom-nav');
+  var bottomLinks=bottomNav?Array.from(bottomNav.querySelectorAll('a')):[];
+  // One pill glides behind the active link in each bar. It stretches
+  // in the direction of travel, squashes slightly when it lands, then
   // settles exactly behind the selected link. The standalone scale
   // property keeps squash and stretch clear of the translate
   // transition, the same approach as the archive filter pill.
-  var pill=document.createElement('span');
-  pill.className='nav-pill';
-  pill.setAttribute('aria-hidden','true');
-  nav.insertBefore(pill,nav.firstChild);
-  var current=null,pillPos=null,pillAnim=null;
-  function movePill(instant){
-    if(!current||window.matchMedia('(max-width: 820px)').matches) return;
-    var target={x:current.offsetLeft,y:current.offsetTop};
-    if(!pillPos) instant=true;
-    if(instant) pill.style.transition='none';
-    pill.style.width=current.offsetWidth+'px';
-    pill.style.height=current.offsetHeight+'px';
-    pill.style.transform='translate('+target.x+'px,'+target.y+'px)';
-    pill.classList.add('is-ready');
-    if(instant){ void pill.offsetWidth; pill.style.transition=''; }
+  function makePill(bar,cls){
+    var pill=document.createElement('span');
+    pill.className=cls;
+    pill.setAttribute('aria-hidden','true');
+    bar.insertBefore(pill,bar.firstChild);
+    return {el:pill,pos:null,anim:null};
+  }
+  var topPill=makePill(nav,'nav-pill');
+  var bnPill=bottomNav?makePill(bottomNav,'bn-pill'):null;
+  function movePill(state,link,instant){
+    if(!state||!link||!link.offsetWidth) return;
+    var target={x:link.offsetLeft,y:link.offsetTop};
+    if(!state.pos) instant=true;
+    if(instant) state.el.style.transition='none';
+    state.el.style.width=link.offsetWidth+'px';
+    state.el.style.height=link.offsetHeight+'px';
+    state.el.style.transform='translate('+target.x+'px,'+target.y+'px)';
+    state.el.classList.add('is-ready');
+    if(instant){ void state.el.offsetWidth; state.el.style.transition=''; }
     var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(pillAnim){ pillAnim.cancel(); pillAnim=null; }
-    if(!instant&&!reduced&&pillPos&&pill.animate){
-      var dx=target.x-pillPos.x,dy=target.y-pillPos.y;
+    if(state.anim){ state.anim.cancel(); state.anim=null; }
+    if(!instant&&!reduced&&state.pos&&state.el.animate){
+      var dx=target.x-state.pos.x,dy=target.y-state.pos.y;
       var dist=Math.hypot(dx,dy);
       if(dist>4){
         var stretch=1.09+Math.min(.03,dist/6000);
@@ -1144,38 +1151,60 @@ function closeCertificateOverlay() {
         var horiz=Math.abs(dx)>=Math.abs(dy);
         var peak=horiz?stretch+' '+thin:thin+' '+stretch;
         var landing=horiz?'0.95 1.07':'1.07 0.95';
-        pillAnim=pill.animate(
+        state.anim=state.el.animate(
           [{scale:'1 1'},{scale:peak,offset:.28},{scale:peak,offset:.55},
            {scale:landing,offset:.84},{scale:'1 1'}],
           {duration:470,easing:'cubic-bezier(.25,.46,.45,.94)'});
       }
     }
-    pillPos=target;
+    state.pos=target;
   }
-  window.addEventListener('resize',function(){ movePill(true); });
-  window.addEventListener('load',function(){ movePill(true); });
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ movePill(true); });
-  function setActive(link){
-    if(!link) return;
-    var changed=link!==current;
-    current=link;
-    links.forEach(function(a){
-      var on=a===link;
-      a.classList.toggle('is-active',on);
-      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+  function mobile(){ return window.matchMedia('(max-width: 820px)').matches; }
+  var currentId=null;
+  function linkFor(list,id){
+    return list.find(function(a){
+      return a.getAttribute('data-section')===id||new RegExp('#'+id+'$').test(a.getAttribute('href')||'');
     });
-    if(changed) movePill(false);
   }
+  function placePills(instant){
+    if(!currentId) return;
+    var list=mobile()?bottomLinks:links;
+    var link=linkFor(list,currentId);
+    // Only place a pill behind a link that is actually marked active,
+    // so the laptop bar looks exactly as before at the top of the page.
+    if(link&&link.classList.contains('is-active'))
+      movePill(mobile()?bnPill:topPill,link,instant);
+  }
+  function setActive(id){
+    if(!id) return;
+    var changed=id!==currentId;
+    currentId=id;
+    [links,bottomLinks].forEach(function(list){
+      list.forEach(function(a){
+        var on=a===linkFor(list,id);
+        a.classList.toggle('is-active',on);
+        if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+      });
+    });
+    if(changed) placePills(false);
+  }
+  window.addEventListener('resize',function(){ placePills(true); });
+  window.addEventListener('load',function(){ placePills(true); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ placePills(true); });
   if(/projects\.html$/.test(location.pathname)){
-    setActive(links.find(function(a){return /#projects$/.test(a.getAttribute('href'));}));
+    setActive('projects');
+    placePills(true);
     return;
   }
-  var pairs=links.map(function(a){
-    var href=a.getAttribute('href')||'';
-    var id=href.charAt(0)==='#'?href.slice(1):null;
-    return id?{link:a,section:document.getElementById(id)}:null;
+  var pairs=bottomLinks.map(function(a){
+    var id=a.getAttribute('data-section');
+    return id?{id:id,section:document.getElementById(id)}:null;
   }).filter(function(x){return x&&x.section;});
   if(!pairs.length||!('IntersectionObserver' in window)) return;
+  // Default to Learning so the mobile pill has a home at the top of
+  // the page; the observer takes over as soon as a section is in view.
+  currentId=pairs[0].id;
+  placePills(true);
   // Clicking a nav item locks the highlight on that item until the
   // smooth scroll settles, so it does not travel through the
   // intermediate sections on the way. Manual scrolling cancels the
@@ -1183,13 +1212,13 @@ function closeCertificateOverlay() {
   var lock=null, lockTimer=null, settleTimer=null;
   function computeActive(){
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
-      setActive(pairs[pairs.length-1].link); return;
+      setActive(pairs[pairs.length-1].id); return;
     }
     var band=window.innerHeight*0.35, chosen=pairs[0];
     pairs.forEach(function(x){
       if(x.section.getBoundingClientRect().top<=band) chosen=x;
     });
-    setActive(chosen.link);
+    setActive(chosen.id);
   }
   function endLock(recompute){
     lock=null;
@@ -1199,7 +1228,7 @@ function closeCertificateOverlay() {
   function startLock(pair){
     endLock(false);
     lock=pair;
-    setActive(pair.link);
+    setActive(pair.id);
     var lastY=window.scrollY, lastChange=Date.now(), moved=false, started=Date.now();
     settleTimer=setInterval(function(){
       var y=window.scrollY;
@@ -1210,7 +1239,9 @@ function closeCertificateOverlay() {
     lockTimer=setTimeout(function(){ endLock(true); },3000);
   }
   pairs.forEach(function(x){
-    x.link.addEventListener('click',function(){ startLock(x); });
+    [linkFor(links,x.id),linkFor(bottomLinks,x.id)].forEach(function(a){
+      if(a) a.addEventListener('click',function(){ startLock(x); });
+    });
   });
   ['wheel','touchmove'].forEach(function(type){
     window.addEventListener(type,function(){ if(lock) endLock(true); },{passive:true});
@@ -1223,7 +1254,7 @@ function closeCertificateOverlay() {
     entries.forEach(function(entry){
       if(!entry.isIntersecting) return;
       var pair=pairs.find(function(x){return x.section===entry.target;});
-      if(pair) setActive(pair.link);
+      if(pair) setActive(pair.id);
     });
   },{rootMargin:'-30% 0px -60% 0px'});
   pairs.forEach(function(x){observer.observe(x.section);});
@@ -1232,9 +1263,21 @@ function closeCertificateOverlay() {
   window.addEventListener('scroll',function(){
     if(lock) return;
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
-      setActive(pairs[pairs.length-1].link);
+      setActive(pairs[pairs.length-1].id);
     }
   },{passive:true});
+})();
+
+// Fade the mobile bottom bar out while any modal or the certificate
+// overlay is open, so it never ghosts through the backdrop.
+(function(){
+  if(!document.querySelector('.bottom-nav')||!('MutationObserver' in window)) return;
+  function sync(){
+    var open=document.querySelector('.project-modal.active,.experience-modal.active,.cert-overlay');
+    document.body.classList.toggle('modal-open',!!open);
+  }
+  new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  sync();
 })();
 
 // Proof-number odometer: existing Selected Work metrics only, once,
