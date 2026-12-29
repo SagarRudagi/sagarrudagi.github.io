@@ -213,6 +213,7 @@
 
 /* Design polish: typography, rhythm, quiet borders */
 h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
+.hero h1{letter-spacing:-.03em}
 .section-title{letter-spacing:-.02em}
 .card p{margin:0 0 10px}
 .card-grid,.now-grid{gap:18px}
