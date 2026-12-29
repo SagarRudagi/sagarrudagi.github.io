@@ -809,15 +809,18 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 
 /* Fill sweep on secondary outline buttons. Fine pointers only, so a
    phone tap never triggers it and the press feedback carries the tap.
-   The fill is a composited scaleX layer with a fast-start ease-out,
-   so it moves the instant the pointer lands instead of easing in
-   slowly, and the text flips with it, no delay. Exits run faster
-   than entrances so leaving never feels like trailing lag. */
+   The fill is a composited scaleX layer on a symmetric ease-in-out
+   over 300ms, identical in and out, so it accelerates and settles
+   gently with no front-loaded snap and no trailing exit. Text and
+   border ride the same curve and duration, flipping gradually with
+   the fill rather than snapping ahead of it. */
 @media(hover:hover) and (pointer:fine){
+  .cta{transition:transform .3s cubic-bezier(.42,0,.58,1),color .3s cubic-bezier(.42,0,.58,1),border-color .3s cubic-bezier(.42,0,.58,1),opacity .3s cubic-bezier(.42,0,.58,1)}
+  .cta:active{transition-duration:.09s}
   .cta-secondary,.sheet-btn,.details-btn,.cert-view-btn,.cert-toggle,.copy-email-btn{
     position:relative;
     isolation:isolate;
-    transition:color .1s ease-out,transform .09s cubic-bezier(.22,1,.36,1),border-color .13s ease-out,opacity .13s ease-out;
+    transition:color .3s cubic-bezier(.42,0,.58,1),transform .3s cubic-bezier(.42,0,.58,1),border-color .3s cubic-bezier(.42,0,.58,1),opacity .3s cubic-bezier(.42,0,.58,1);
   }
   .cta-secondary::after,.sheet-btn::after,.details-btn::after,.cert-view-btn::after,.cert-toggle::after,.copy-email-btn::after{
     content:"";
@@ -825,21 +828,19 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
     inset:0;
     z-index:-1;
     border-radius:inherit;
-    background:#00c86f;
+    background:#00bd68;
     transform:scaleX(0);
     transform-origin:left center;
-    transition:transform .13s cubic-bezier(.4,0,.2,1);
+    transition:transform .3s cubic-bezier(.42,0,.58,1);
     pointer-events:none;
   }
   .cta-secondary:hover,.sheet-btn-quiet:hover,.details-btn:hover,.cert-view-btn:hover,.cert-toggle:hover,.copy-email-btn:hover{
     color:#111111;
-    border-color:#00c86f;
+    border-color:#00bd68;
     opacity:1;
-    transition:color .12s ease-out,transform .09s cubic-bezier(.22,1,.36,1),border-color .18s ease-out,opacity .13s ease-out;
   }
   .cta-secondary:hover::after,.sheet-btn-quiet:hover::after,.details-btn:hover::after,.cert-view-btn:hover::after,.cert-toggle:hover::after,.copy-email-btn:hover::after{
     transform:scaleX(1);
-    transition:transform .18s cubic-bezier(.22,1,.36,1);
   }
   /* Modal View code is the solid primary in its sheet, so the sweep
      runs the other way: the scrollbar muted green fills over the
@@ -853,7 +854,10 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
   }
   .sheet-btn:not(.sheet-btn-quiet):hover::after{
     transform:scaleX(1);
-    transition:transform .18s cubic-bezier(.22,1,.36,1);
+  }
+  /* Press feedback stays immediate; only the hover flow is 300ms. */
+  .cta-secondary:active,.sheet-btn:active,.details-btn:active,.cert-view-btn:active,.cert-toggle:active,.copy-email-btn:active{
+    transition-duration:.3s,.09s,.3s,.3s;
   }
 }
 /* Phone chevrons are borderless glyphs, not outline buttons, so no
