@@ -176,7 +176,7 @@
 .outcome{color:var(--text);font-weight:600;margin:0 0 6px}
 .metric-line{color:var(--accent);font-weight:600;font-size:.92rem;margin:0 0 8px}
 .status-label{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:12px 0 4px}
-.stack-line{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);font-size:.8rem;margin:0}
+.stack-line{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);font-size:.8rem;margin:0}
 .private-label{color:var(--muted);font-size:.9rem;border:1px dashed rgba(255,255,255,.25);padding:6px 12px;border-radius:6px}
 .details-btn,.cert-view-btn,.cert-toggle{background:transparent;color:var(--accent);border:1px solid rgba(0,255,136,.4);border-radius:6px;padding:6px 12px;font-size:.9rem;font-weight:600}
 .details-btn:hover,.cert-view-btn:hover,.cert-toggle:hover{background:rgba(0,255,136,.1)}
@@ -223,7 +223,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .project-modal .project-links a,.project-modal .project-links a:hover{box-shadow:none}
 .contact-group:hover{box-shadow:none;transform:translateY(-2px)}
 .contact-link:hover{box-shadow:none;transform:translateY(-2px)}
-.stack-line,.status-label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.stack-line,.status-label{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 
 /* Middle whitespace: more air, same fonts and scale */
 .section{padding:64px 0}
@@ -260,7 +260,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .project-modal .sheet-head h2,.experience-modal .sheet-head h2{margin:0;color:var(--text);font-size:1.55rem;line-height:1.2;padding-right:0}
 .sheet-outcome{margin:6px 0 0;color:var(--muted);font-size:.98rem}
 .sheet-company{margin:6px 0 0;color:var(--text);font-weight:600}
-.sheet-meta{margin:2px 0 0;color:var(--muted);font-size:.9rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.sheet-meta{margin:2px 0 0;color:var(--muted);font-size:.9rem;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 .sheet-body{overflow-y:auto;padding:20px 28px 24px;min-height:0}
 .sheet-foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 28px;border-top:1px solid rgba(255,255,255,.08);flex-shrink:0}
 .sheet-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;background:#00FF88;color:#111111;border:1px solid #00FF88;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
@@ -282,10 +282,10 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .sheet-bullets strong,.sheet-overview strong{color:var(--text);font-weight:600}
 .sheet-overview{margin:0;color:var(--muted);line-height:1.65}
 .sheet-decision{margin:0;color:var(--text);line-height:1.6;border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;background:rgba(255,255,255,.02)}
-.sheet-flow{margin:0;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px 16px}
+.sheet-flow{margin:0;color:var(--muted);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px 16px}
 .sheet-body .arch-diagram{margin:0}
 .sheet-chips{display:flex;flex-wrap:wrap;gap:8px}
-.sheet-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.04);color:var(--muted);padding:5px 11px;border-radius:999px;font-size:.8rem;border:1px solid rgba(255,255,255,.12)}
+.sheet-chip{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.04);color:var(--muted);padding:5px 11px;border-radius:999px;font-size:.8rem;border:1px solid rgba(255,255,255,.12)}
 @media(max-width:640px){
   .project-modal,.experience-modal{padding:12px}
   .sheet-head{padding:18px 18px 14px}
@@ -320,7 +320,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .selected-grid .links a svg{flex-shrink:0}
 @media(max-width:700px){
   .selected-grid .arch-diagram{display:none}
-  .arch-flow{display:block;margin:12px 0 4px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:12px 14px}
+  .arch-flow{display:block;margin:12px 0 4px;color:var(--muted);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:12px 14px}
   .skills-table-wrap{overflow-x:visible}
   .skills-table,.skills-table tbody,.skills-table tr,.skills-table th,.skills-table td{display:block;width:100%}
   .skills-table thead{display:none}
@@ -571,7 +571,7 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
    everything else fades in as the anchor lands, and closing runs
    the same sequence backwards. The archive keeps the sheet above,
    untouched, because these rules need .se-mode or the new anchors. */
-.card-flow{margin:12px 0 4px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:11px 13px}
+.card-flow{margin:12px 0 4px;color:var(--muted);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;line-height:1.7;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:11px 13px}
 .exp-anchor{margin:0 0 8px;width:fit-content;max-width:100%}
 .exp-company{margin:0;color:var(--text);font-weight:650;font-size:1.08rem;line-height:1.35}
 .experience-card .exp-anchor .metric-line{margin:3px 0 0}
@@ -592,9 +592,9 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 .se-band{position:relative;flex-shrink:0;overflow:hidden;padding:24px 28px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
 .se-band-bg{position:absolute;inset:0;background:radial-gradient(120% 180% at 88% -10%,rgba(0,255,136,.12),rgba(0,255,136,.03) 45%,transparent 65%),linear-gradient(120deg,#1b221d,#171717 58%,#141816)}
 .se-band-inner{position:relative}
-.se-band-label{margin:0 0 12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.se-band-label{margin:0 0 12px;color:var(--muted);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .se-band .arch-diagram{width:100%;max-width:none;margin:0}
-.se-flow{margin:0;max-width:620px;color:#d6d6d6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.98rem;line-height:1.7;border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:16px 18px;background:rgba(0,0,0,.24)}
+.se-flow{margin:0;max-width:620px;color:#d6d6d6;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.98rem;line-height:1.7;border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:16px 18px;background:rgba(0,0,0,.24)}
 .se-exp-anchor{width:fit-content;max-width:100%}
 .se-exp-company{margin:0;color:var(--text);font-size:1.55rem;font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .se-exp-proof{margin:7px 0 0;color:var(--accent);font-weight:600;font-size:1rem;line-height:1.5}
@@ -648,7 +648,7 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 .movie-text{display:flex;flex-direction:column;min-width:0}
 .movie-text .links{margin-top:auto;padding-top:14px}
 .movie-visual{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:radial-gradient(120% 180% at 88% -10%,rgba(0,255,136,.10),rgba(0,255,136,.02) 45%,transparent 65%),linear-gradient(120deg,#1a201c,#161616 58%,#141716);padding:20px 22px}
-.movie-visual-label{margin:0 0 14px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.movie-visual-label{margin:0 0 14px;color:var(--muted);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .movie-visual .arch-diagram{width:100%;max-width:none;margin:0}
 .movie-stats{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:14px;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:.92rem}
 .movie-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -784,10 +784,10 @@ header.site-header{position:sticky;top:0;z-index:40;background:transparent;borde
 .lr-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
 .is-now .lr-dot{box-shadow:0 0 0 5px rgba(0,255,136,.18);background:var(--bg);border:2px solid var(--accent)}
 .lr-layer-name h3{margin:0;font-size:1.02rem;line-height:1.3}
-.lr-layer-name p{margin:3px 0 0;color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;letter-spacing:.08em}
+.lr-layer-name p{margin:3px 0 0;color:var(--accent);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;letter-spacing:.08em}
 .lr-cap{margin:0;color:#fff;font-size:.99rem;font-weight:600;line-height:1.45}
 .lr-proof{margin:4px 0 0;color:var(--muted);font-size:.92rem;line-height:1.5}
-.lr-proof span{color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;margin-right:9px}
+.lr-proof span{color:var(--accent);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;margin-right:9px}
 @media(max-width:700px){
   .lr-head{display:block;margin-bottom:14px}
   .lr-repo{display:inline-block;margin-top:7px}
