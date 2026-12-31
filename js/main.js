@@ -1359,9 +1359,18 @@ function closeCertificateOverlay() {
 // border follows the cursor, with a faint halo behind the content.
 // Both layers ignore the pointer, so links inside the card keep
 // every click, and the card itself does not move.
+//
+// The last pointer position is tracked globally and re-applied on
+// scroll, so the glow keeps following a stationary cursor while the
+// page moves under it, and a card scrolling under the cursor lights
+// up without waiting for the next pointermove. One rAF-throttled
+// update serves every card; elementFromPoint means a modal or the
+// sticky navbar over a card correctly clears its glow.
 (function(){
   if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var cards=document.querySelectorAll('.selected-grid > .card, .experience-card, #all-projects-grid > .card');
+  var SELECTOR='.selected-grid > .card, .experience-card, #all-projects-grid > .card';
+  var cards=document.querySelectorAll(SELECTOR);
+  if(!cards.length) return;
   cards.forEach(function(card){
     card.classList.add('has-edge-glow');
     ['card-glow-halo','card-glow-edge'].forEach(function(cls){
@@ -1370,27 +1379,54 @@ function closeCertificateOverlay() {
       layer.setAttribute('aria-hidden','true');
       card.appendChild(layer);
     });
-    var frame=null,last=null;
-    function paint(){
-      frame=null;
-      if(!last) return;
-      var r=card.getBoundingClientRect();
-      if(!r.width||!r.height) return;
-      // Percentages, so html zoom needs no correction.
-      card.style.setProperty('--mx',((last.x-r.left)/r.width*100).toFixed(2)+'%');
-      card.style.setProperty('--my',((last.y-r.top)/r.height*100).toFixed(2)+'%');
-    }
-    card.addEventListener('pointermove',function(e){
-      if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen') return;
-      last={x:e.clientX,y:e.clientY};
-      card.classList.add('is-glowing');
-      if(!frame) frame=requestAnimationFrame(paint);
-    });
-    card.addEventListener('pointerleave',function(){
-      last=null;
-      card.classList.remove('is-glowing');
-    });
   });
+  var frame=null,last=null,active=null;
+  function paint(){
+    frame=null;
+    var hit=last?document.elementFromPoint(last.x,last.y):null;
+    var card=hit&&hit.closest?hit.closest(SELECTOR):null;
+    if(active&&active!==card) active.classList.remove('is-glowing');
+    active=card;
+    if(!card) return;
+    var r=card.getBoundingClientRect();
+    if(!r.width||!r.height) return;
+    // Percentages, so html zoom needs no correction.
+    card.style.setProperty('--mx',((last.x-r.left)/r.width*100).toFixed(2)+'%');
+    card.style.setProperty('--my',((last.y-r.top)/r.height*100).toFixed(2)+'%');
+    card.classList.add('is-glowing');
+    // A card still fading in moves under a stationary cursor with
+    // no scroll or pointer event, so keep painting until its own
+    // transition settles.
+    if(card.getAnimations&&card.getAnimations().some(function(a){return a.playState==='running';})) schedule();
+  }
+  function schedule(){
+    if(!frame) frame=requestAnimationFrame(paint);
+  }
+  function clear(){
+    last=null;
+    schedule();
+  }
+  window.addEventListener('pointermove',function(e){
+    if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen') return;
+    last={x:e.clientX,y:e.clientY};
+    schedule();
+  },{passive:true});
+  // Capture, so scrolling inside a modal or the archive also
+  // re-applies the stationary cursor position.
+  window.addEventListener('scroll',schedule,{passive:true,capture:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  // A modal closing over a stationary cursor fires no pointermove
+  // or scroll, so re-check after clicks and Escape settle.
+  function recheck(){ setTimeout(schedule,60); setTimeout(schedule,550); }
+  document.addEventListener('click',recheck,true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') recheck();
+  });
+  document.documentElement.addEventListener('pointerleave',clear);
+  window.addEventListener('blur',clear);
+  window.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='touch') clear();
+  },{passive:true});
 })();
 
 // Copy email in Contact, with a drawn check. The Clipboard API goes
